@@ -26,8 +26,8 @@
 
       --orange: #EA580C;
       --orange-dark: #C2410C;
-      --orange-bg: #FFFBF5;
-      --orange-border-bar: #FDE6D2;
+      --orange-bg: #FFF7ED;
+      --orange-border-bar: #FED7AA;
       --orange-row: #FFF7ED;
       --orange-row-hover: #FFEDD5;
       --orange-pill: #FFEDD5;
@@ -39,7 +39,7 @@
       --solo-bar: #D97706;
       --solo-text: #B45309;
 
-      --slate-bar: #475569;
+      --slate-bar: #334155;
 
       --blue-btn-bg: #EFF6FF;
       --blue-btn-text: #2563EB;
@@ -966,15 +966,15 @@
     }
 
     .legend-swatch.teal { background: var(--teal); }
-    .legend-swatch.slate { background: var(--slate-bar); }
-    .legend-swatch.solo { background: var(--solo-bar); }
+    .legend-swatch.teal { background-color: var(--teal); }
+    .legend-swatch.slate { background-color: var(--slate-bar); }
+    .legend-swatch.solo { background-color: var(--solo-bar); }
     .legend-swatch.boosted {
-      background: repeating-linear-gradient(
+      background-color: #64748B;
+      background-image: repeating-linear-gradient(
         -45deg,
-        #EA580C,
-        #EA580C 3px,
-        #F97316 3px,
-        #F97316 6px
+        rgba(255, 255, 255, 0.35) 0 3px,
+        transparent 3px 6px
       );
     }
 
@@ -1019,15 +1019,6 @@
       color: var(--text);
     }
 
-    .chart-name.solo {
-      color: var(--solo-text);
-    }
-
-    .chart-name.boosted {
-      color: var(--orange-dark);
-      font-weight: 700;
-    }
-
     .chart-mini-pill {
       display: inline-flex;
       align-items: center;
@@ -1063,28 +1054,18 @@
       transition: width 0.25s ease;
     }
 
-    .bar-fill.teal { background: var(--teal); }
-    .bar-fill.slate { background: var(--slate-bar); }
-    .bar-fill.solo { background: var(--solo-bar); }
-    .bar-fill.boosted {
-      background: repeating-linear-gradient(
-        -45deg,
-        #EA580C,
-        #EA580C 6px,
-        #F97316 6px,
-        #F97316 12px
-      );
-    }
+    /* 색상은 복합/단독 작물 구분에만 사용 */
+    .bar-fill.teal { background-color: var(--teal); }
+    .bar-fill.slate { background-color: var(--slate-bar); }
+    .bar-fill.solo { background-color: var(--solo-bar); }
 
-    .bar-fill.boosted-solo {
-      background: repeating-linear-gradient(
+    /* 빗금 오버레이는 시세 상승(+35%) 여부만 표시 */
+    .bar-fill.boosted {
+      background-image: repeating-linear-gradient(
         -45deg,
-        #EA580C,
-        #EA580C 6px,
-        #F97316 6px,
-        #F97316 12px
+        rgba(255, 255, 255, 0.28) 0 6px,
+        transparent 6px 12px
       );
-      box-shadow: inset 0 0 0 2px #B45309;
     }
 
     .chart-val {
@@ -1680,7 +1661,7 @@
       <div class="card card-pad">
         <div class="row-between">
           <h2 class="card-head-title">보유 작물 수량 입력</h2>
-          <button class="btn-reset-sm" onclick="resetOwnedCrops()">초기화</button>
+          <button class="btn-reset-sm" onclick="resetOwnedCrops()">수량 초기화</button>
         </div>
         <div id="calc-inputs" class="calc-grid"></div>
       </div>
@@ -1778,7 +1759,7 @@
         <div class="modal-foot">
           <div class="row-group">
             <button type="button" id="btn-modal-delete" class="btn-danger-outline hidden" onclick="requestDeleteEditing()">삭제</button>
-            <button type="button" class="btn-link-muted" onclick="requestResetDefaults()">기본 42종 초기화</button>
+            <button type="button" class="btn-link-muted" onclick="requestResetDefaults()">기본 42종 복원</button>
           </div>
           <div class="row-group">
             <button type="button" class="btn-outline" onclick="closeRecipeModal()">취소</button>
@@ -2376,22 +2357,19 @@
       const maxC = Math.max(...items.map(i => i.perCrop), 1);
 
       const renderChartLabel = item => {
-        const nameCls = item.isBoosted ? 'boosted' : (item.isSolo ? 'solo' : '');
         const boostPill = item.isBoosted ? '<span class="chart-mini-pill boost">+35%</span>' : '';
         const soloPill = item.isSolo ? '<span class="chart-mini-pill solo">단독</span>' : '';
         return `
           <div class="chart-label-wrap">
-            <span class="chart-name ${nameCls}" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</span>
+            <span class="chart-name" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</span>
             ${boostPill}${soloPill}
           </div>
         `;
       };
 
       const getBarClass = (item, baseClass) => {
-        if (item.isBoosted && item.isSolo) return 'boosted-solo';
-        if (item.isBoosted) return 'boosted';
-        if (item.isSolo) return 'solo';
-        return baseClass;
+        const colorCls = item.isSolo ? 'solo' : baseClass;
+        return item.isBoosted ? `${colorCls} boosted` : colorCls;
       };
 
       leftChart.innerHTML = items.map(item => {
@@ -2687,7 +2665,7 @@
         const hrs = mins / 60;
         const bCoin = +(coin * BOOST_MULT).toFixed(1);
         pvHourly.textContent = `${formatDec(coin / hrs, 1)} 코인/h`;
-        pvBHourly.textContent = `${formatDec(bCoin / hrs, 1)} 코인/h`;
+        pvBHourly.textContent = `${formatCoin(bCoin)} (${formatDec(bCoin / hrs, 1)}/h)`;
       } else {
         pvHourly.textContent = '-';
         pvBHourly.textContent = '-';
@@ -2836,9 +2814,9 @@
 
     function requestResetDefaults() {
       openConfirmModal(
-        '기본 42종 초기화',
+        '기본 42종 복원',
         '추가·수정·삭제한 내용을 모두 초기화하고 기본 42종 레시피로 복원하시겠습니까?',
-        '초기화',
+        '복원',
         () => {
           state.customRecipes = [];
           state.editedDefaults = {};
@@ -2846,7 +2824,7 @@
           saveRecipes();
           closeRecipeModal();
           renderAll();
-          showToast('기본 42종 레시피로 초기화했습니다.');
+          showToast('기본 42종 레시피로 복원했습니다.');
         }
       );
     }
