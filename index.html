@@ -6,40 +6,50 @@
   <title>아주르 프로밀리아 음식 효율</title>
   <style>
     /* =========================================================================
-       1. 디자인 토큰 및 기본 스타일 (외부 CDN 없는 순수 CSS)
+       디자인 토큰 & 리셋 (3552.png 미니멀 라이트 테마)
        ========================================================================= */
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-subtle: #f1f5f9;
-      --border: #e2e8f0;
-      --border-light: #f1f5f9;
-      --text: #1e293b;
-      --text-muted: #64748b;
-      --text-faint: #94a3b8;
-      --primary: #0f766e;
-      --primary-hover: #115e59;
-      --primary-soft: #f0fdfa;
-      --dark: #0f172a;
-      --steel: #33658a;
-      /* 시세 상승 (+35%) 강조 컬러 */
-      --boost-bg: #fff7ed;
-      --boost-hover: #ffedd5;
-      --boost-border: #fdba74;
-      --boost-text: #c2410c;
-      --boost-solid: #ea580c;
-      /* 단독 작물 / 커스텀 배지 컬러 */
-      --solo-bg: #fefce8;
-      --solo-border: #fde047;
-      --solo-text: #a16207;
-      --custom-bg: #eef2ff;
-      --custom-text: #4338ca;
-      --danger: #dc2626;
-      --danger-soft: #fef2f2;
-      --radius: 12px;
-      --radius-sm: 8px;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 12px 28px -6px rgba(15, 23, 42, 0.14), 0 4px 10px -4px rgba(15, 23, 42, 0.06);
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-sub: #F1F5F9;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text: #0F172A;
+      --text-sub: #334155;
+      --text-muted: #64748B;
+
+      --teal: #0F766E;
+      --teal-hover: #0D9488;
+      --teal-soft: #CCFBF1;
+
+      --orange: #EA580C;
+      --orange-dark: #C2410C;
+      --orange-bg: #FFFBF5;
+      --orange-row: #FFF7ED;
+      --orange-row-hover: #FFEDD5;
+      --orange-pill: #FFEDD5;
+      --orange-border: #FDBA74;
+
+      --solo-bg: #FEF3C7;
+      --solo-hover: #FDE68A;
+      --solo-border: #D97706;
+      --solo-text: #B45309;
+
+      --blue-btn-bg: #EFF6FF;
+      --blue-btn-text: #2563EB;
+      --blue-btn-hover: #DBEAFE;
+
+      --custom-bg: #E0F2FE;
+      --custom-text: #0369A1;
+
+      --danger: #DC2626;
+      --danger-soft: #FEF2F2;
+
+      --radius-card: 12px;
+      --radius-md: 8px;
+      --radius-sm: 6px;
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-modal: 0 12px 32px rgba(15, 23, 42, 0.14);
     }
 
     * {
@@ -48,13 +58,12 @@
       padding: 0;
     }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+    html, body {
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.45;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-      min-height: 100vh;
     }
 
     button, input {
@@ -68,35 +77,38 @@
       background: none;
     }
 
-    .tabular {
-      font-variant-numeric: tabular-nums;
-    }
-
     .hidden {
       display: none !important;
     }
 
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nowrap {
+      white-space: nowrap;
+    }
+
     /* =========================================================================
-       2. 헤더 & 오늘의 시세 상승 (+35%) 바
+       상단 헤더 바
        ========================================================================= */
     .header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(8px);
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
     }
 
     .header-inner {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 10px 20px;
+      padding: 12px 20px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .brand {
@@ -106,243 +118,215 @@
     }
 
     .brand-dot {
-      width: 10px;
-      height: 10px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: var(--primary);
+      background: var(--teal);
       flex-shrink: 0;
     }
 
     .brand-title {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
+      color: var(--text);
       letter-spacing: -0.02em;
-      color: var(--dark);
     }
 
-    .brand-sub {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-muted);
-      background: var(--surface-subtle);
+    .brand-count {
+      display: inline-flex;
+      align-items: center;
       padding: 2px 8px;
       border-radius: 999px;
+      background: var(--surface-sub);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 600;
     }
 
     .header-right {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .tabs {
-      display: flex;
-      background: var(--surface-subtle);
+      display: inline-flex;
+      background: var(--surface-sub);
       padding: 3px;
-      border-radius: 10px;
+      border-radius: var(--radius-md);
       gap: 2px;
     }
 
     .tab-btn {
-      padding: 6px 12px;
-      border-radius: 7px;
-      font-size: 13px;
+      padding: 6px 13px;
+      border-radius: 6px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--text-muted);
-      transition: all 0.15s ease;
-      white-space: nowrap;
+      transition: background 0.15s, color 0.15s, box-shadow 0.15s;
     }
 
     .tab-btn:hover {
-      color: var(--dark);
+      color: var(--text);
     }
 
     .tab-btn.active {
       background: var(--surface);
-      color: var(--dark);
-      box-shadow: var(--shadow-sm);
+      color: var(--text);
+      font-weight: 700;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
     }
 
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 7px 13px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      background: var(--primary);
-      color: #ffffff;
-      transition: background 0.15s ease, transform 0.1s ease;
+    .btn-add {
+      background: var(--teal);
+      color: #FFFFFF;
+      padding: 7px 14px;
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: background 0.15s;
       white-space: nowrap;
     }
 
-    .btn-primary:hover {
-      background: var(--primary-hover);
+    .btn-add:hover {
+      background: var(--teal-hover);
     }
 
-    .btn-primary:active {
-      transform: translateY(1px);
-    }
-
-    .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      background: var(--surface-subtle);
-      color: var(--text-muted);
-      transition: all 0.15s ease;
-      white-space: nowrap;
-    }
-
-    .btn-ghost:hover {
-      background: #e2e8f0;
-      color: var(--dark);
-    }
-
-    .btn-danger-ghost {
-      padding: 5px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      background: var(--danger-soft);
-      color: var(--danger);
-      transition: background 0.15s ease;
-      white-space: nowrap;
-    }
-
-    .btn-danger-ghost:hover {
-      background: #fee2e2;
-    }
-
-    /* 오늘의 시세 상승 (+35%) 바 */
+    /* =========================================================================
+       오늘의 시세 상승 (+35%) 바
+       ========================================================================= */
     .boost-bar {
-      background: #ffffff;
-      border-bottom: 1px solid var(--border);
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .boost-bar.has-boost {
-      background: linear-gradient(90deg, #fff7ed 0%, #ffffff 65%);
-      border-bottom-color: #fed7aa;
+      background: var(--orange-bg);
+      border-bottom: 1px solid var(--orange-pill);
     }
 
     .boost-inner {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 10px 20px;
+      padding: 12px 20px 14px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
     }
 
     .boost-top {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .boost-title-group {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-    }
-
-    .boost-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--dark);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .boost-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--boost-solid);
+      background: var(--orange);
+      flex-shrink: 0;
+    }
+
+    .boost-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.01em;
     }
 
     .boost-counter {
-      font-size: 11.5px;
-      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
       padding: 2px 8px;
       border-radius: 999px;
-      background: var(--surface-subtle);
+      background: var(--orange-pill);
+      color: var(--orange-dark);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .boost-applied {
+      font-size: 12px;
+      font-weight: 500;
       color: var(--text-muted);
     }
 
-    .boost-counter.active {
-      background: var(--boost-hover);
-      color: var(--boost-text);
+    .btn-reset-sm {
+      background: var(--surface-sub);
+      color: #475569;
+      padding: 5px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 0.15s, color 0.15s;
     }
 
-    .boost-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
+    .btn-reset-sm:hover {
+      background: var(--border);
+      color: var(--text);
     }
 
     .boost-pills {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
+      flex-wrap: wrap;
     }
 
     .boost-pill {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 5px 11px;
+      padding: 6px 13px;
       border-radius: 999px;
       font-size: 12.5px;
       font-weight: 600;
-      border: 1px solid var(--border);
       background: var(--surface);
-      color: var(--text-muted);
-      transition: all 0.15s ease;
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      transition: all 0.15s;
     }
 
     .boost-pill:hover {
-      border-color: var(--boost-border);
-      color: var(--boost-text);
-      background: var(--boost-bg);
+      border-color: var(--orange-border);
+      color: var(--orange-dark);
     }
 
-    .boost-pill.selected {
-      background: var(--boost-solid);
-      border-color: var(--boost-solid);
-      color: #ffffff;
-      box-shadow: 0 2px 6px rgba(234, 88, 12, 0.25);
+    .boost-pill.active {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #FFFFFF;
+      font-weight: 700;
     }
 
     .boost-pill-tag {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 0 5px;
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.24);
-      color: #ffffff;
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.4;
     }
 
     /* =========================================================================
-       3. 메인 레이아웃 및 공통 카드/컨트롤
+       메인 컨테이너 & 공통 카드
        ========================================================================= */
     .main {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 18px 20px 36px;
+      padding: 20px 20px 48px;
+    }
+
+    .stack {
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -351,55 +335,37 @@
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-sm);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
     }
 
     .card-pad {
-      padding: 15px 16px;
+      padding: 16px 18px;
     }
 
-    .control-stack {
+    .row-between {
       display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .control-row {
-      display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .control-divider {
-      padding-top: 11px;
-      border-top: 1px solid var(--border-light);
+    .row-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
+    /* =========================================================================
+       검색창, iOS 토글, 작물 필터
+       ========================================================================= */
     .search-wrap {
       position: relative;
-      flex: 1;
-      min-width: 220px;
-      max-width: 400px;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 8px 32px 8px 34px;
-      font-size: 13px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      outline: none;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .search-input:focus {
-      background: var(--surface);
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+      flex: 1 1 280px;
+      max-width: 340px;
     }
 
     .search-icon {
@@ -409,20 +375,40 @@
       transform: translateY(-50%);
       width: 15px;
       height: 15px;
-      color: var(--text-faint);
+      color: #94A3B8;
       pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 30px 8px 34px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .search-input::placeholder {
+      color: #94A3B8;
+    }
+
+    .search-input:focus {
+      background: var(--surface);
+      border-color: var(--teal);
     }
 
     .search-clear {
       position: absolute;
-      right: 8px;
+      right: 7px;
       top: 50%;
       transform: translateY(-50%);
       width: 20px;
       height: 20px;
       border-radius: 50%;
       font-size: 11px;
-      font-weight: 700;
       color: var(--text-muted);
       display: flex;
       align-items: center;
@@ -430,234 +416,226 @@
     }
 
     .search-clear:hover {
-      background: var(--surface-subtle);
-      color: var(--dark);
+      background: var(--border);
+      color: var(--text);
     }
 
-    /* 필 버튼 & 정렬 버튼 */
-    .pill-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .group-label {
+    .result-count {
       font-size: 12px;
       font-weight: 600;
       color: var(--text-muted);
-      margin-right: 2px;
+      margin-right: 4px;
     }
 
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-muted);
-      transition: all 0.15s ease;
-    }
-
-    .pill:hover {
-      border-color: #cbd5e1;
-      color: var(--dark);
-      background: var(--bg);
-    }
-
-    .pill.active {
-      background: var(--dark);
-      border-color: var(--dark);
-      color: #ffffff;
-    }
-
-    .pill.active-primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
-    }
-
-    .pill.boosted-outline {
-      border-color: var(--boost-border);
-      background: var(--boost-bg);
-      color: var(--boost-text);
-    }
-
-    .pill.active .pill-count {
-      background: rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-    }
-
-    .pill-count {
-      font-size: 10.5px;
-      padding: 0 6px;
-      border-radius: 999px;
-      background: var(--surface-subtle);
-      color: var(--text-muted);
-    }
-
-    .pill-boost-mini {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 0 5px;
-      border-radius: 999px;
-      background: var(--boost-solid);
-      color: #ffffff;
-    }
-
-    .sort-btn {
-      padding: 5px 10px;
-      border-radius: 7px;
-      font-size: 12px;
-      font-weight: 600;
-      background: var(--surface-subtle);
-      color: var(--text-muted);
-      transition: all 0.15s ease;
-    }
-
-    .sort-btn:hover {
-      background: #e2e8f0;
-      color: var(--dark);
-    }
-
-    .sort-btn.active {
-      background: var(--dark);
-      color: #ffffff;
-    }
-
-    /* 토글 스위치 */
-    .toggle-wrap {
+    /* iOS 스타일 토글 스위치 */
+    .ios-toggle {
       display: inline-flex;
       align-items: center;
       gap: 7px;
       cursor: pointer;
       user-select: none;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
-      color: var(--text);
+      color: var(--text-sub);
     }
 
-    .toggle-input {
-      position: absolute;
-      opacity: 0;
-      width: 0;
-      height: 0;
+    .ios-toggle input {
+      display: none;
     }
 
-    .toggle-track {
-      width: 32px;
-      height: 18px;
-      background: #cbd5e1;
+    .ios-track {
+      width: 34px;
+      height: 19px;
       border-radius: 999px;
+      background: #CBD5E1;
       position: relative;
-      transition: background 0.15s ease;
+      transition: background 0.18s;
       flex-shrink: 0;
     }
 
-    .toggle-track::after {
+    .ios-track::after {
       content: "";
       position: absolute;
       top: 2px;
       left: 2px;
-      width: 14px;
-      height: 14px;
+      width: 15px;
+      height: 15px;
       border-radius: 50%;
-      background: #ffffff;
-      transition: transform 0.15s ease;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+      background: #FFFFFF;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.2);
+      transition: transform 0.18s;
     }
 
-    .toggle-input:checked + .toggle-track {
-      background: var(--primary);
+    .ios-toggle input:checked + .ios-track {
+      background: var(--teal);
     }
 
-    .toggle-input:checked + .toggle-track.boost {
-      background: var(--boost-solid);
+    .ios-toggle input:checked + .ios-track.orange {
+      background: var(--orange);
     }
 
-    .toggle-input:checked + .toggle-track.amber {
-      background: #d97706;
+    .ios-toggle input:checked + .ios-track.amber {
+      background: var(--solo-border);
     }
 
-    .toggle-input:checked + .toggle-track::after {
-      transform: translateX(14px);
+    .ios-toggle input:checked + .ios-track::after {
+      transform: translateX(15px);
+    }
+
+    /* 작물 필터 바 */
+    .filter-row {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #F1F5F9;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-right: 4px;
+      white-space: nowrap;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      transition: all 0.15s;
+    }
+
+    .filter-pill:hover {
+      background: var(--surface-sub);
+    }
+
+    .filter-pill.boosted {
+      background: var(--orange-row);
+      border-color: var(--orange-border);
+      color: var(--orange-dark);
+    }
+
+    .filter-pill.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: #FFFFFF;
+    }
+
+    .filter-pill.boosted.active {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #FFFFFF;
+    }
+
+    .mini-boost-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--orange);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .filter-pill.active .mini-boost-badge {
+      background: rgba(255, 255, 255, 0.25);
     }
 
     /* =========================================================================
-       4. 데이터 테이블 및 배지
+       테이블 공통 & 전체 레시피 스타일
        ========================================================================= */
     .table-wrap {
+      width: 100%;
       overflow-x: auto;
-      border-radius: var(--radius);
+      -webkit-overflow-scrolling: touch;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
       font-size: 13px;
-      text-align: left;
     }
 
     thead th {
-      background: #f8fafc;
-      border-bottom: 1px solid var(--border);
-      padding: 10px 12px;
-      font-size: 12px;
-      font-weight: 700;
+      background: #FFFFFF;
       color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
       white-space: nowrap;
       user-select: none;
     }
 
     thead th.sortable {
       cursor: pointer;
-      transition: color 0.15s ease;
+      transition: color 0.15s;
     }
 
     thead th.sortable:hover {
-      color: var(--dark);
+      color: var(--text);
     }
 
     thead th.sorted {
-      color: var(--primary);
+      color: var(--teal);
+      font-weight: 700;
     }
 
-    tbody tr {
-      border-bottom: 1px solid var(--border-light);
-      transition: background 0.12s ease;
-    }
-
-    tbody tr:last-child {
-      border-bottom: none;
-    }
-
-    tbody tr:hover {
-      background: #f8fafc;
-    }
-
-    tbody tr.boost-row {
-      background: var(--boost-bg);
-    }
-
-    tbody tr.boost-row:hover {
-      background: var(--boost-hover);
-    }
-
-    tbody tr.solo-row {
-      background: var(--solo-bg);
-    }
-
-    tbody tr.solo-row:hover {
-      background: #fef9c3;
+    .sort-icon {
+      display: inline-block;
+      margin-left: 3px;
+      font-size: 10px;
     }
 
     tbody td {
-      padding: 10px 12px;
+      padding: 11px 14px;
+      border-bottom: 1px solid #F1F5F9;
       vertical-align: middle;
+      background: #FFFFFF;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover td {
+      background: #F8FAFC;
+    }
+
+    /* 전체 레시피: 시세 상승(+35%) 행 강조 */
+    tbody tr.boost-row td {
+      background: var(--orange-row);
+    }
+
+    tbody tr.boost-row:hover td {
+      background: var(--orange-row-hover);
+    }
+
+    /* 작물별 효율: 단독 작물 행 강조 (시세 상승 여부와 무관하게 유지) */
+    table.crop-detail-table tbody tr.solo-row td {
+      background: #FEF3C7 !important;
+    }
+
+    table.crop-detail-table tbody tr.solo-row:hover td {
+      background: #FDE68A !important;
+    }
+
+    table.crop-detail-table tbody tr.solo-row td:first-child {
+      border-left: 4px solid #D97706;
+      padding-left: 11px;
     }
 
     .align-right {
@@ -668,402 +646,407 @@
       text-align: center;
     }
 
-    .nowrap {
-      white-space: nowrap;
-    }
-
-    .food-name {
-      font-weight: 600;
-      color: var(--dark);
+    .food-cell {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      white-space: nowrap;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
-    /* 배지 스타일 */
-    .badge {
+    .food-title {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .pill-badge {
       display: inline-flex;
       align-items: center;
       padding: 1px 6px;
       border-radius: 5px;
       font-size: 10.5px;
       font-weight: 700;
+      line-height: 1.5;
       white-space: nowrap;
     }
 
-    .badge-boost {
-      background: var(--boost-hover);
-      color: var(--boost-text);
-      border: 1px solid var(--boost-border);
+    .pill-boost {
+      background: var(--orange-pill);
+      color: var(--orange-dark);
     }
 
-    .badge-solo {
-      background: #fef3c7;
+    .pill-solo {
+      background: var(--solo-bg);
       color: var(--solo-text);
     }
 
-    .badge-custom {
+    .pill-custom {
       background: var(--custom-bg);
       color: var(--custom-text);
     }
 
-    .crop-badges {
+    /* 사용 작물 칩 */
+    .crop-chips {
       display: flex;
+      align-items: center;
+      gap: 5px;
       flex-wrap: wrap;
-      gap: 4px;
     }
 
     .crop-chip {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
-      padding: 2px 7px;
-      border-radius: 6px;
+      padding: 2px 8px;
+      border-radius: 5px;
       font-size: 11.5px;
       font-weight: 600;
-      background: var(--surface-subtle);
-      color: var(--text);
-      white-space: nowrap;
-    }
-
-    .crop-chip.highlight {
-      background: #ccfbf1;
-      color: var(--primary);
+      background: var(--surface-sub);
+      color: var(--text-sub);
     }
 
     .crop-chip.boosted {
-      background: var(--boost-hover);
-      color: var(--boost-text);
-      border: 1px solid var(--boost-border);
+      background: var(--orange-pill);
+      color: var(--orange-dark);
+      font-weight: 700;
     }
 
-    /* 코인 셀 (시세 상승 시 원가 취소선 + 적용가) */
-    .coin-cell {
+    /* 코인 셀 (기본 / 시세 상승 스택) */
+    .coin-plain {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .coin-stack {
       display: inline-flex;
       flex-direction: column;
       align-items: flex-end;
       line-height: 1.2;
     }
 
-    .coin-eff {
+    .coin-stack-eff {
       font-weight: 800;
-      color: var(--dark);
+      color: var(--orange-dark);
+      font-size: 13px;
     }
 
-    .coin-eff.boosted {
-      color: var(--boost-text);
-    }
-
-    .coin-base {
+    .coin-stack-base {
       font-size: 11px;
-      color: var(--text-faint);
+      color: #94A3B8;
       text-decoration: line-through;
     }
 
-    /* 시간당 코인 히트맵 배지 */
-    .heat-top {
-      background: #d1fae5;
-      color: #065f46;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 12.5px;
-    }
-
-    .heat-high {
-      background: #e6f4f1;
-      color: #0f766e;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 12.5px;
-    }
-
-    .heat-mid {
-      background: #f1f5f9;
-      color: #334155;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 12.5px;
-    }
-
-    .heat-low {
-      background: #f8fafc;
-      color: #64748b;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 12.5px;
-    }
-
-    .heat-boost {
-      background: #ffedd5;
-      color: #9a3412;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 12.5px;
-    }
-
-    .row-actions {
+    /* 시간당 코인 배지 */
+    .hourly-badge {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-    }
-
-    .action-btn {
-      padding: 3px 7px;
+      justify-content: center;
+      min-width: 54px;
+      padding: 3px 9px;
       border-radius: 6px;
-      font-size: 11px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .hourly-boost {
+      background: var(--orange-pill);
+      color: var(--orange-dark);
+    }
+
+    .hourly-top {
+      background: #CCFBF1;
+      color: #0F766E;
+    }
+
+    .hourly-high {
+      background: #D1FAE5;
+      color: #047857;
+    }
+
+    .hourly-mid {
+      background: #E0F2FE;
+      color: #0369A1;
+    }
+
+    .hourly-low {
+      background: #F1F5F9;
+      color: #475569;
+    }
+
+    .extra-text {
+      font-size: 12px;
       color: var(--text-muted);
-      background: var(--surface-subtle);
-      transition: all 0.12s ease;
     }
 
-    .action-btn:hover {
-      background: #e2e8f0;
-      color: var(--dark);
+    .btn-edit {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--blue-btn-bg);
+      color: var(--blue-btn-text);
+      transition: background 0.15s;
     }
 
-    .action-btn.del:hover {
-      background: #fee2e2;
-      color: var(--danger);
-    }
-
-    .empty-state {
-      padding: 40px 16px;
-      text-align: center;
-      font-size: 13px;
-      color: var(--text-faint);
+    .btn-edit:hover {
+      background: var(--blue-btn-hover);
     }
 
     /* =========================================================================
-       5. 작물별 효율 비교 차트 (CSS 가로 막대)
+       TAB 2: 작물별 효율
        ========================================================================= */
+    .crop-select-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      transition: all 0.15s;
+    }
+
+    .crop-select-pill:hover {
+      background: var(--surface-sub);
+    }
+
+    .crop-select-pill.boosted {
+      background: var(--orange-row);
+      border-color: var(--orange-border);
+      color: var(--orange-dark);
+    }
+
+    .crop-select-pill.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #FFFFFF;
+    }
+
+    .crop-select-pill .cnt {
+      font-size: 11px;
+      opacity: 0.78;
+    }
+
+    .sort-pill {
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      transition: all 0.15s;
+    }
+
+    .sort-pill:hover {
+      background: var(--surface-sub);
+      color: var(--text);
+    }
+
+    .sort-pill.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: #FFFFFF;
+    }
+
     .charts-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 860px) {
       .charts-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .chart-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      gap: 8px;
-    }
-
     .chart-title {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
-      color: var(--dark);
-    }
-
-    .chart-sub {
-      font-size: 11px;
-      color: var(--text-faint);
+      color: var(--text);
+      margin-bottom: 14px;
     }
 
     .chart-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
     }
 
-    .bar-row {
+    .chart-row {
       display: grid;
-      grid-template-columns: 138px 1fr 68px;
+      grid-template-columns: 136px 1fr 64px;
       align-items: center;
       gap: 10px;
-      font-size: 12px;
+      font-size: 12.5px;
     }
 
-    @media (max-width: 480px) {
-      .bar-row {
-        grid-template-columns: 108px 1fr 58px;
-        gap: 8px;
+    @media (max-width: 520px) {
+      .chart-row {
+        grid-template-columns: 102px 1fr 54px;
+        gap: 6px;
+        font-size: 12px;
       }
     }
 
-    .bar-label {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-weight: 600;
-      color: var(--text);
-      overflow: hidden;
-    }
-
-    .bar-label span.txt {
+    .chart-name {
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+      font-weight: 600;
+      color: var(--text);
     }
 
-    .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      flex-shrink: 0;
+    .chart-name.solo {
+      color: var(--solo-text);
     }
 
-    .dot.boost { background: var(--boost-solid); }
-    .dot.solo { background: #eab308; }
-
-    .bar-track {
-      height: 20px;
-      background: var(--surface-subtle);
-      border-radius: 6px;
+    .bar-bg {
+      height: 15px;
+      background: var(--surface-sub);
+      border-radius: 5px;
       overflow: hidden;
     }
 
     .bar-fill {
       height: 100%;
-      border-radius: 6px;
+      border-radius: 5px;
+      min-width: 4px;
       transition: width 0.25s ease;
     }
 
-    .bar-fill.primary { background: var(--primary); }
-    .bar-fill.steel { background: var(--steel); }
-    .bar-fill.boost { background: var(--boost-solid); }
+    .bar-fill.teal { background: #0F766E; }
+    .bar-fill.slate { background: #334155; }
+    .bar-fill.solo { background: #D97706; }
 
-    .bar-val {
+    .chart-val {
       text-align: right;
       font-weight: 700;
-      color: var(--dark);
+      color: var(--text);
     }
 
-    .bar-val.boost {
-      color: var(--boost-text);
+    .chart-val.boosted {
+      color: var(--orange-dark);
+    }
+
+    .card-head {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-head-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
     }
 
     /* =========================================================================
-       6. 보유 작물 계산기
+       TAB 3: 보유 작물 계산기
        ========================================================================= */
     .calc-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 9px;
+      gap: 10px;
+      margin-top: 12px;
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 860px) {
       .calc-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
-    .crop-input-box {
+    .calc-input-card {
+      padding: 9px 11px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .calc-input-card.boosted {
+      background: var(--orange-row);
+      border-color: var(--orange-border);
+    }
+
+    .calc-input-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      padding: 8px 10px;
-      background: var(--bg);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .num-input {
+      width: 100%;
+      padding: 6px 8px;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .crop-input-box.boosted {
-      background: var(--boost-bg);
-      border-color: var(--boost-border);
-    }
-
-    .crop-input-box:focus-within {
       background: var(--surface);
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
-    }
-
-    .crop-input-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
-      color: var(--text);
-      white-space: nowrap;
-    }
-
-    .crop-input-box input {
-      width: 62px;
-      border: none;
-      background: transparent;
       text-align: right;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--dark);
       outline: none;
     }
 
-    input[type="number"]::-webkit-inner-spin-button,
-    input[type="number"]::-webkit-outer-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
+    .num-input:focus {
+      border-color: var(--teal);
     }
 
-    input[type="number"] {
-      -moz-appearance: textfield;
-    }
-
-    .summary-grid-2 {
+    .summary-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 14px;
     }
 
-    @media (max-width: 768px) {
-      .summary-grid-2 {
+    @media (max-width: 700px) {
+      .summary-grid {
         grid-template-columns: 1fr;
       }
     }
 
     .summary-card {
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      padding: 15px 18px;
+      border-radius: var(--radius-card);
       border: 1px solid var(--border);
       background: var(--surface);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
-    .summary-card.emerald {
-      background: var(--primary-soft);
-      border-color: #99f6e4;
+    .summary-card.teal {
+      border-color: #99F6E4;
+      background: #F0FDFA;
     }
 
-    .summary-card.amber {
-      background: var(--boost-bg);
-      border-color: var(--boost-border);
+    .summary-card.orange {
+      border-color: var(--orange-border);
+      background: var(--orange-row);
     }
 
-    .summary-eyebrow {
-      font-size: 11px;
+    .summary-label {
+      font-size: 11.5px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-      margin-bottom: 3px;
     }
 
-    .summary-card.emerald .summary-eyebrow { color: var(--primary); }
-    .summary-card.amber .summary-eyebrow { color: var(--boost-text); }
+    .summary-card.teal .summary-label { color: var(--teal); }
+    .summary-card.orange .summary-label { color: var(--orange-dark); }
 
-    .summary-name {
-      font-size: 15px;
+    .summary-title {
+      font-size: 16px;
       font-weight: 800;
-      color: var(--dark);
+      color: var(--text);
       display: flex;
       align-items: center;
       gap: 6px;
@@ -1071,37 +1054,33 @@
     }
 
     .summary-meta {
-      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    .summary-meta strong {
+      color: var(--text);
+    }
+
+    .empty-cell {
+      padding: 36px 16px;
+      text-align: center;
       color: var(--text-muted);
-      margin-top: 3px;
-    }
-
-    .summary-metric {
-      text-align: right;
-      flex-shrink: 0;
-    }
-
-    .summary-metric-val {
-      font-size: 19px;
-      font-weight: 800;
-      color: var(--dark);
-    }
-
-    .summary-metric-unit {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-muted);
+      font-size: 13px;
     }
 
     /* =========================================================================
-       7. 모달 (음식 추가/수정 & 확인 다이얼로그) & 토스트
+       모달 (음식 추가/수정 & 확인 모달)
        ========================================================================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 50;
       background: rgba(15, 23, 42, 0.45);
-      backdrop-filter: blur(2px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1110,22 +1089,22 @@
 
     .modal {
       width: 100%;
-      max-width: 580px;
+      max-width: 530px;
       max-height: 92vh;
       overflow-y: auto;
       background: var(--surface);
-      border-radius: 14px;
-      box-shadow: var(--shadow-md);
+      border-radius: var(--radius-card);
       border: 1px solid var(--border);
+      box-shadow: var(--shadow-modal);
     }
 
-    .modal-sm {
-      max-width: 400px;
+    .modal.modal-sm {
+      max-width: 380px;
     }
 
-    .modal-header {
-      padding: 15px 20px;
-      border-bottom: 1px solid var(--border-light);
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1133,147 +1112,103 @@
 
     .modal-title {
       font-size: 15px;
-      font-weight: 700;
-      color: var(--dark);
+      font-weight: 800;
+      color: var(--text);
     }
 
     .modal-close {
       width: 28px;
       height: 28px;
-      border-radius: 8px;
-      font-size: 15px;
+      border-radius: 6px;
       color: var(--text-muted);
+      font-size: 15px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .modal-close:hover {
-      background: var(--surface-subtle);
-      color: var(--dark);
+      background: var(--surface-sub);
+      color: var(--text);
     }
 
     .modal-body {
-      padding: 16px 20px;
+      padding: 16px 18px;
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
 
-    .modal-footer {
-      padding: 13px 20px;
-      border-top: 1px solid var(--border-light);
+    .modal-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
       display: flex;
       align-items: center;
-      justify-content: flex-end;
+      justify-content: space-between;
       gap: 8px;
-    }
-
-    .form-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    @media (max-width: 480px) {
-      .form-grid-2 {
-        grid-template-columns: 1fr;
-      }
+      flex-wrap: wrap;
     }
 
     .field {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
 
     .field label {
       font-size: 12px;
-      font-weight: 600;
-      color: var(--text);
+      font-weight: 700;
+      color: var(--text-sub);
     }
 
-    .field-req {
-      color: var(--danger);
-      margin-left: 2px;
+    .field-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 500px) {
+      .field-grid-2 {
+        grid-template-columns: 1fr;
+      }
     }
 
     .text-input {
       width: 100%;
       padding: 8px 11px;
-      font-size: 13.5px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      background: var(--surface);
       outline: none;
-      transition: all 0.15s ease;
     }
 
     .text-input:focus {
-      background: var(--surface);
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+      border-color: var(--teal);
     }
 
-    .seg-control {
+    .seg-bar {
       display: inline-flex;
-      background: var(--surface-subtle);
-      padding: 3px;
-      border-radius: 8px;
+      background: var(--surface-sub);
+      padding: 2px;
+      border-radius: 6px;
       gap: 2px;
     }
 
     .seg-btn {
-      padding: 4px 9px;
-      border-radius: 6px;
+      padding: 3px 9px;
+      border-radius: 4px;
       font-size: 11.5px;
       font-weight: 600;
       color: var(--text-muted);
-      transition: all 0.15s ease;
     }
 
     .seg-btn.active {
       background: var(--surface);
-      color: var(--dark);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .preview-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      padding: 11px 13px;
-      border-radius: var(--radius-sm);
-      background: var(--primary-soft);
-      border: 1px solid #ccfbf1;
-    }
-
-    @media (max-width: 520px) {
-      .preview-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .preview-item {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .preview-label {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .preview-val {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    .preview-val.boost {
-      color: var(--boost-text);
+      color: var(--teal);
+      font-weight: 700;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
     }
 
     .modal-crop-grid {
@@ -1282,56 +1217,145 @@
       gap: 8px;
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 500px) {
       .modal-crop-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
-    .form-error {
+    .modal-crop-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .modal-crop-cell span {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .preview-box {
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 14px;
+      font-size: 12.5px;
+    }
+
+    .preview-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .preview-row span {
+      color: var(--text-muted);
+    }
+
+    .preview-row strong {
+      color: var(--text);
+    }
+
+    .preview-row.boost strong {
+      color: var(--orange-dark);
+    }
+
+    .btn-outline {
+      padding: 7px 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-sub);
+      color: var(--text);
+    }
+
+    .btn-danger-outline {
+      padding: 7px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid #FECACA;
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .btn-danger-outline:hover {
+      background: #FEE2E2;
+    }
+
+    .btn-danger {
+      padding: 7px 14px;
+      border-radius: var(--radius-md);
+      background: var(--danger);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .btn-link-muted {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 5px 6px;
+      border-radius: 5px;
+    }
+
+    .btn-link-muted:hover {
+      color: var(--text);
+      background: var(--surface-sub);
+    }
+
+    .form-err {
       font-size: 12px;
       font-weight: 600;
       color: var(--danger);
-      background: var(--danger-soft);
-      padding: 8px 12px;
-      border-radius: 8px;
     }
 
+    /* 토스트 */
     .toast {
       position: fixed;
-      bottom: 22px;
+      bottom: 20px;
       left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      z-index: 60;
-      background: var(--dark);
-      color: #ffffff;
-      padding: 10px 16px;
+      transform: translateX(-50%);
+      background: var(--text);
+      color: #FFFFFF;
+      padding: 8px 16px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      box-shadow: var(--shadow-md);
+      box-shadow: var(--shadow-modal);
+      z-index: 60;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      transition: opacity 0.2s;
     }
 
     .toast.show {
       opacity: 1;
-      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
-
-  <!-- =======================================================================
-       상단 헤더
-       ======================================================================= -->
+  <!-- =========================================================================
+       상단 헤더 바
+       ========================================================================= -->
   <header class="header">
     <div class="header-inner">
       <div class="brand">
-        <span class="brand-dot"></span>
+        <span class="brand-dot" aria-hidden="true"></span>
         <h1 class="brand-title">아주르 프로밀리아 음식 효율</h1>
-        <span id="header-count-badge" class="brand-sub tabular">34종</span>
+        <span id="header-total-badge" class="brand-count tabular">42종</span>
       </div>
 
       <div class="header-right">
@@ -1341,49 +1365,37 @@
           <button id="tab-calc" class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('calc')">보유 작물 계산기</button>
         </nav>
 
-        <button class="btn-primary" onclick="openRecipeModal()">+ 음식 추가</button>
-        <button id="btn-reset-data" class="btn-danger-ghost hidden" onclick="requestResetData()" title="추가·수정한 레시피를 기본 34종으로 초기화합니다">
-          데이터 초기화
-        </button>
+        <button class="btn-add" onclick="openRecipeModal()">+ 음식 추가</button>
       </div>
     </div>
   </header>
 
-  <!-- =======================================================================
-       오늘의 시세 상승 (+35%) 상시 선택 바
-       ======================================================================= -->
-  <section id="boost-bar" class="boost-bar" aria-label="오늘의 시세 상승 선택">
+  <!-- =========================================================================
+       오늘의 시세 상승 (+35%) 선택 바
+       ========================================================================= -->
+  <section class="boost-bar" aria-label="오늘의 시세 상승">
     <div class="boost-inner">
       <div class="boost-top">
         <div class="boost-title-group">
-          <span class="boost-title">
-            <span class="boost-dot"></span>
-            오늘의 시세 상승 (+35%)
-          </span>
+          <span class="boost-dot" aria-hidden="true"></span>
+          <span class="boost-title">오늘의 시세 상승 (+35%)</span>
           <span id="boost-counter" class="boost-counter tabular">0/2 선택</span>
-          <span id="boost-affected-hint" class="group-label tabular hidden"></span>
+          <span id="boost-applied-count" class="boost-applied tabular">적용 음식 0종</span>
         </div>
-
-        <div class="boost-controls">
-          <button id="btn-boost-reset" class="btn-ghost" onclick="resetBoosts()">초기화</button>
-        </div>
+        <button class="btn-reset-sm" onclick="resetBoosts()">초기화</button>
       </div>
-
       <div id="boost-pills" class="boost-pills"></div>
     </div>
   </section>
 
-  <!-- =======================================================================
-       메인 콘텐츠
-       ======================================================================= -->
+  <!-- =========================================================================
+       메인 영역
+       ========================================================================= -->
   <main class="main">
-
-    <!-- =====================================================================
-         TAB 1: 전체 레시피
-         ===================================================================== -->
-    <section id="panel-all" class="control-stack">
-      <div class="card card-pad control-stack">
-        <div class="control-row">
+    <!-- TAB 1: 전체 레시피 -->
+    <section id="panel-all" class="stack">
+      <div class="card card-pad">
+        <div class="row-between">
           <div class="search-wrap">
             <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="11" cy="11" r="8"></circle>
@@ -1393,32 +1405,30 @@
             <button id="all-search-clear" class="search-clear hidden" onclick="clearAllSearch()" aria-label="검색어 지우기">✕</button>
           </div>
 
-          <div class="pill-group" style="gap:12px;">
-            <span id="all-result-count" class="group-label tabular">34 / 34종</span>
-            <label class="toggle-wrap">
-              <input id="all-boost-toggle" class="toggle-input" type="checkbox" onchange="renderAllTab()" />
-              <span class="toggle-track boost"></span>
+          <div class="row-group" style="gap: 14px;">
+            <span id="all-result-count" class="result-count tabular">42 / 42종</span>
+            <label class="ios-toggle">
+              <input id="all-boost-toggle" type="checkbox" onchange="renderAllTab()" />
+              <span class="ios-track orange"></span>
               <span>시세 상승(+35%)만</span>
             </label>
-            <label class="toggle-wrap">
-              <input id="all-custom-toggle" class="toggle-input" type="checkbox" onchange="renderAllTab()" />
-              <span class="toggle-track"></span>
+            <label class="ios-toggle">
+              <input id="all-custom-toggle" type="checkbox" onchange="renderAllTab()" />
+              <span class="ios-track"></span>
               <span>직접 추가만</span>
             </label>
-            <label class="toggle-wrap">
-              <input id="all-solo-toggle" class="toggle-input" type="checkbox" onchange="renderAllTab()" />
-              <span class="toggle-track amber"></span>
+            <label class="ios-toggle">
+              <input id="all-solo-toggle" type="checkbox" onchange="renderAllTab()" />
+              <span class="ios-track amber"></span>
               <span>단독 작물만</span>
             </label>
           </div>
         </div>
 
-        <div class="control-row control-divider">
-          <div class="pill-group">
-            <span class="group-label">작물 필터</span>
-            <div id="all-crop-filters" class="pill-group"></div>
-            <button id="all-filter-reset" class="btn-ghost hidden" onclick="resetAllFilters()">필터 초기화</button>
-          </div>
+        <div class="filter-row">
+          <span class="filter-label">작물 필터</span>
+          <div id="all-crop-filters" class="row-group" style="gap: 6px;"></div>
+          <button id="all-filter-reset" class="btn-link-muted hidden" onclick="resetAllFilters()">필터 해제</button>
         </div>
       </div>
 
@@ -1434,68 +1444,52 @@
       </div>
     </section>
 
-    <!-- =====================================================================
-         TAB 2: 작물별 효율 비교
-         ===================================================================== -->
-    <section id="panel-crop" class="control-stack hidden">
-      <div class="card card-pad control-stack">
-        <div id="crop-pills" class="pill-group"></div>
+    <!-- TAB 2: 작물별 효율 -->
+    <section id="panel-crop" class="stack hidden">
+      <div class="card card-pad stack">
+        <div id="crop-selector-pills" class="row-group" style="gap: 7px;"></div>
 
-        <div class="control-row control-divider">
-          <div class="pill-group">
-            <span class="group-label">정렬</span>
-            <button data-csort="perHour" class="sort-btn active" onclick="setCropSort('perHour')">시간당 코인</button>
-            <button data-csort="perCrop" class="sort-btn" onclick="setCropSort('perCrop')">작물당 코인</button>
-            <button data-csort="coin" class="sort-btn" onclick="setCropSort('coin')">판매 코인</button>
+        <div class="row-between" style="padding-top: 12px; border-top: 1px solid #F1F5F9;">
+          <div class="row-group">
+            <button data-csort="hourly" class="sort-pill active" onclick="setCropSort('hourly')">시간당 코인 순</button>
+            <button data-csort="perCrop" class="sort-pill" onclick="setCropSort('perCrop')">작물당 코인 순</button>
+            <button data-csort="coin" class="sort-pill" onclick="setCropSort('coin')">판매 코인 순</button>
           </div>
 
-          <div class="pill-group" style="gap:12px;">
-            <span class="group-label" style="display:inline-flex;align-items:center;gap:5px;">
-              <span class="dot boost"></span>시세 상승
-            </span>
-            <span class="group-label" style="display:inline-flex;align-items:center;gap:5px;">
-              <span class="dot solo"></span>단독 작물
-            </span>
-            <label class="toggle-wrap">
-              <input id="crop-solo-toggle" class="toggle-input" type="checkbox" onchange="renderCropTab()" />
-              <span class="toggle-track amber"></span>
-              <span>단독 작물만 보기</span>
-            </label>
-          </div>
+          <label class="ios-toggle">
+            <input id="crop-solo-toggle" type="checkbox" onchange="renderCropTab()" />
+            <span class="ios-track amber"></span>
+            <span>단독 작물만</span>
+          </label>
         </div>
       </div>
 
-      <!-- 가로 막대 차트 2개 -->
       <div class="charts-grid">
         <div class="card card-pad">
-          <div class="chart-head">
-            <h2 class="chart-title">시간당 코인 (코인/h)</h2>
-            <span class="chart-sub">작업량 1 = 15분 · 시세 반영</span>
-          </div>
-          <div id="chart-per-hour" class="chart-list"></div>
+          <h2 class="chart-title">시간당 코인 (코인/h)</h2>
+          <div id="chart-hourly" class="chart-list"></div>
         </div>
 
         <div class="card card-pad">
-          <div class="chart-head">
-            <h2 id="chart-crop-title" class="chart-title">밀 1개당 코인 (코인/개)</h2>
-            <span class="chart-sub">시세 반영 효율</span>
-          </div>
+          <h2 id="chart-per-crop-title" class="chart-title">밀 1개당 코인</h2>
           <div id="chart-per-crop" class="chart-list"></div>
         </div>
       </div>
 
-      <!-- 작물별 상세 테이블 -->
       <div class="card">
+        <div class="card-head">
+          <h2 id="crop-table-title" class="card-head-title">밀 사용 레시피</h2>
+        </div>
         <div class="table-wrap">
-          <table>
+          <table class="crop-detail-table">
             <thead>
               <tr>
                 <th>음식명</th>
-                <th id="th-crop-qty" class="align-right">밀 개수</th>
+                <th id="th-crop-qty" class="align-right">밀 수량</th>
                 <th class="align-right">소요 시간</th>
-                <th class="align-right">판매 코인</th>
-                <th class="align-right" style="color:var(--primary);">시간당 코인</th>
-                <th id="th-crop-rate" class="align-right" style="color:var(--steel);">밀당 코인</th>
+                <th class="align-right">코인</th>
+                <th class="align-center">시간당 코인</th>
+                <th id="th-crop-rate" class="align-right">밀당 코인</th>
                 <th>기타 작물 / 추가 재료</th>
               </tr>
             </thead>
@@ -1505,53 +1499,36 @@
       </div>
     </section>
 
-    <!-- =====================================================================
-         TAB 3: 보유 작물 계산기
-         ===================================================================== -->
-    <section id="panel-calc" class="control-stack hidden">
-      <div class="card card-pad control-stack">
-        <div class="control-row">
-          <h2 class="chart-title">보유 작물 수량 입력</h2>
-          <div class="pill-group">
-            <button class="btn-ghost" onclick="fillSampleCrops()">예시 입력</button>
-            <button class="btn-danger-ghost" onclick="resetCalcInputs()">초기화</button>
+    <!-- TAB 3: 보유 작물 계산기 -->
+    <section id="panel-calc" class="stack hidden">
+      <div class="card card-pad">
+        <div class="row-between">
+          <h2 class="card-head-title">보유 작물 수량</h2>
+          <div class="row-group">
+            <button data-calcsort="hourly" class="sort-pill active" onclick="setCalcSort('hourly')">시간당 코인 순</button>
+            <button data-calcsort="totalCoin" class="sort-pill" onclick="setCalcSort('totalCoin')">총 획득 코인 순</button>
+            <button class="btn-reset-sm" onclick="resetOwnedCrops()">초기화</button>
           </div>
         </div>
-
-        <div id="calc-inputs-grid" class="calc-grid"></div>
-
-        <div class="control-row control-divider">
-          <div class="pill-group">
-            <span class="group-label">정렬</span>
-            <button data-calcsort="perHour" class="sort-btn active" onclick="setCalcSort('perHour')">시간당 코인 순</button>
-            <button data-calcsort="totalCoin" class="sort-btn" onclick="setCalcSort('totalCoin')">총 예상 코인 순</button>
-          </div>
-
-          <label class="toggle-wrap">
-            <input id="calc-no-extra-toggle" class="toggle-input" type="checkbox" onchange="renderCalcTab()" />
-            <span class="toggle-track"></span>
-            <span>추가 재료 없는 음식만</span>
-          </label>
-        </div>
+        <div id="calc-inputs" class="calc-grid"></div>
       </div>
 
-      <!-- 최고 효율 & 최고 총 수익 요약 카드 -->
-      <div id="calc-summary-cards" class="summary-grid-2 hidden"></div>
+      <div id="calc-summary" class="summary-grid hidden"></div>
 
-      <!-- 제작 가능 레시피 테이블 -->
       <div class="card">
-        <div id="calc-empty" class="empty-state">
-          보유 중인 작물 수량을 입력하면 제작 가능한 레시피와 오늘의 시세가 반영된 예상 코인을 계산합니다.
+        <div class="card-head">
+          <h2 class="card-head-title">제작 가능 레시피</h2>
+          <span id="calc-count" class="result-count tabular">0종</span>
         </div>
-        <div id="calc-table-wrap" class="table-wrap hidden">
+        <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>음식명</th>
                 <th class="align-right">제작 가능 수량</th>
                 <th class="align-right">총 소요 시간</th>
-                <th class="align-right">총 예상 코인</th>
-                <th class="align-right" style="color:var(--primary);">시간당 코인</th>
+                <th class="align-right">총 획득 코인</th>
+                <th class="align-center">시간당 코인</th>
                 <th>총 필요 추가 재료</th>
               </tr>
             </thead>
@@ -1562,90 +1539,101 @@
     </section>
   </main>
 
-  <!-- =======================================================================
-       모달 1: 직접 음식 추가 / 수정
-       ======================================================================= -->
-  <div id="recipe-modal-backdrop" class="modal-backdrop hidden" onclick="onBackdropClick(event, 'recipe')">
+  <!-- =========================================================================
+       모달 1: 음식 추가 / 수정
+       ========================================================================= -->
+  <div id="recipe-modal" class="modal-backdrop hidden" onclick="onBackdropClick(event, 'recipe-modal')">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="recipe-modal-title">
-      <div class="modal-header">
-        <h3 id="recipe-modal-title" class="modal-title">새 음식 추가</h3>
+      <div class="modal-head">
+        <h2 id="recipe-modal-title" class="modal-title">음식 추가</h2>
         <button class="modal-close" onclick="closeRecipeModal()" aria-label="닫기">✕</button>
       </div>
 
-      <form id="recipe-form" class="modal-body" onsubmit="submitRecipeForm(event)">
-        <div id="form-error" class="form-error hidden"></div>
-
-        <div class="form-grid-2">
-          <div class="field">
-            <label for="f-name">음식명<span class="field-req">*</span></label>
-            <input id="f-name" class="text-input" type="text" placeholder="예: 특제 황금 스튜" required maxlength="40" />
-          </div>
-          <div class="field">
-            <label for="f-coin">기본 코인<span class="field-req">*</span></label>
-            <input id="f-coin" class="text-input tabular" type="number" min="1" step="1" placeholder="예: 350" required oninput="updateModalPreview()" />
-          </div>
-        </div>
-
-        <div class="field">
-          <div class="control-row">
-            <label for="f-time">소요 시간<span class="field-req">*</span></label>
-            <div class="seg-control">
-              <button type="button" id="mode-work" class="seg-btn active" onclick="setTimeInputMode('work')">작업량 입력 (1 = 15분)</button>
-              <button type="button" id="mode-min" class="seg-btn" onclick="setTimeInputMode('min')">분(min) 입력</button>
+      <form onsubmit="saveRecipeForm(event)">
+        <div class="modal-body">
+          <div class="field-grid-2">
+            <div class="field">
+              <label for="f-name">음식명</label>
+              <input id="f-name" class="text-input" type="text" placeholder="예: 황금 밀빵" required />
+            </div>
+            <div class="field">
+              <label for="f-coin">기본 판매 코인</label>
+              <input id="f-coin" class="text-input tabular" type="number" min="1" step="any" placeholder="예: 520" required oninput="updateModalPreview()" />
             </div>
           </div>
-          <input id="f-time" class="text-input tabular" type="number" min="0.1" step="any" placeholder="예: 6 (90분)" required oninput="updateModalPreview()" />
-        </div>
 
-        <!-- 실시간 미리보기 (기본 + 시세 +35% 적용) -->
-        <div class="preview-grid">
-          <div class="preview-item">
-            <span class="preview-label">계산된 소요 시간</span>
-            <span id="preview-duration" class="preview-val tabular">-</span>
+          <div class="field">
+            <div class="row-between">
+              <label for="f-time">소요 시간</label>
+              <div class="seg-bar">
+                <button type="button" id="mode-work" class="seg-btn active" onclick="setTimeMode('work')">작업량</button>
+                <button type="button" id="mode-min" class="seg-btn" onclick="setTimeMode('min')">분(min)</button>
+              </div>
+            </div>
+            <input id="f-time" class="text-input tabular" type="number" min="0.1" step="any" placeholder="예: 12" required oninput="updateModalPreview()" />
           </div>
-          <div class="preview-item">
-            <span class="preview-label">기본 시간당 코인</span>
-            <span id="preview-rate" class="preview-val tabular">-</span>
+
+          <div class="field">
+            <label>사용 작물 수량</label>
+            <div id="modal-crop-grid" class="modal-crop-grid"></div>
           </div>
-          <div class="preview-item">
-            <span class="preview-label">+35% 시세 적용 시</span>
-            <span id="preview-boost" class="preview-val boost tabular">-</span>
+
+          <div class="field">
+            <label for="f-extra">추가 재료</label>
+            <input id="f-extra" class="text-input" type="text" placeholder="예: 고기 2 우유 1" />
           </div>
+
+          <div class="preview-box tabular">
+            <div class="preview-row">
+              <span>소요 시간</span>
+              <strong id="pv-time">-</strong>
+            </div>
+            <div class="preview-row">
+              <span>시간당 코인</span>
+              <strong id="pv-hourly">-</strong>
+            </div>
+            <div class="preview-row boost">
+              <span>+35% 시세 코인</span>
+              <strong id="pv-boost-coin">-</strong>
+            </div>
+            <div class="preview-row boost">
+              <span>+35% 시간당 코인</span>
+              <strong id="pv-boost-hourly">-</strong>
+            </div>
+          </div>
+
+          <div id="form-err" class="form-err hidden"></div>
         </div>
 
-        <div class="field">
-          <label>사용 작물 수량 (비워두거나 0이면 미사용)</label>
-          <div id="modal-crops-grid" class="modal-crop-grid"></div>
-        </div>
-
-        <div class="field">
-          <label for="f-extra">추가 재료 (선택)</label>
-          <input id="f-extra" class="text-input" type="text" placeholder="예: 고기 2, 설탕 1" maxlength="80" />
-        </div>
-
-        <div class="modal-footer" style="padding: 12px 0 0; margin-top: 2px;">
-          <button type="button" class="btn-ghost" onclick="closeRecipeModal()">취소</button>
-          <button type="submit" id="recipe-submit-btn" class="btn-primary">저장하기</button>
+        <div class="modal-foot">
+          <div class="row-group">
+            <button type="button" id="btn-modal-delete" class="btn-danger-outline hidden" onclick="requestDeleteEditing()">삭제</button>
+            <button type="button" class="btn-link-muted" onclick="requestResetDefaults()">기본 42종 복원</button>
+          </div>
+          <div class="row-group">
+            <button type="button" class="btn-outline" onclick="closeRecipeModal()">취소</button>
+            <button type="submit" class="btn-add">저장</button>
+          </div>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- =======================================================================
-       모달 2: 인앱 확인 다이얼로그
-       ======================================================================= -->
-  <div id="confirm-modal-backdrop" class="modal-backdrop hidden" onclick="onBackdropClick(event, 'confirm')">
+  <!-- =========================================================================
+       모달 2: 인앱 확인 모달
+       ========================================================================= -->
+  <div id="confirm-modal" class="modal-backdrop hidden" onclick="onBackdropClick(event, 'confirm-modal')">
     <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
-      <div class="modal-header">
-        <h3 id="confirm-title" class="modal-title">확인</h3>
+      <div class="modal-head">
+        <h2 id="confirm-title" class="modal-title">확인</h2>
         <button class="modal-close" onclick="closeConfirmModal()" aria-label="닫기">✕</button>
       </div>
       <div class="modal-body">
-        <p id="confirm-message" style="font-size:13.5px; color:var(--text);"></p>
+        <p id="confirm-msg" style="font-size: 13px; color: var(--text-sub);"></p>
       </div>
-      <div class="modal-footer">
-        <button type="button" class="btn-ghost" onclick="closeConfirmModal()">취소</button>
-        <button type="button" id="confirm-ok-btn" class="btn-danger-ghost" style="background:var(--danger);color:#fff;">확인</button>
+      <div class="modal-foot" style="justify-content: flex-end;">
+        <button type="button" class="btn-outline" onclick="closeConfirmModal()">취소</button>
+        <button type="button" id="confirm-ok" class="btn-danger" onclick="executeConfirm()">확인</button>
       </div>
     </div>
   </div>
@@ -1654,224 +1642,221 @@
 
   <script>
     // =========================================================================
-    // 1. 상수 및 기본 34종 레시피 데이터
+    // 1. 상수 & 기본 42종 레시피 데이터
     // =========================================================================
-    const STORAGE_KEYS = {
-      custom: 'azur_promilia_custom_recipes_v2',
-      overrides: 'azur_promilia_edited_defaults_v2',
-      boost: 'azur_promilia_daily_boost_v2'
+    const CROPS = ['밀', '감자', '옥수수', '당근', '토마토', '양배추', '고추', '수박', '단호박', '파파이'];
+    const MINUTES_PER_WORK = 15;
+    const BOOST_MULT = 1.35;
+
+    const KEYS = {
+      recipes: 'ap_recipes_v3',
+      boost: 'ap_boosted_v3',
+      owned: 'ap_owned_v3'
     };
 
-    const CROPS = ['밀', '감자', '옥수수', '당근', '토마토', '양배추', '고추', '수박', '단호박', '파파이'];
-
     const DEFAULT_RECIPES = [
-      { id: 'def_1',  name: '옥수수 팬케이크',       crops: { 밀: 6, 옥수수: 6 }, work: 4.5, coin: 113, extra: '' },
-      { id: 'def_2',  name: '팝콘',                  crops: { 옥수수: 6 }, work: 3, coin: 75, extra: '' },
-      { id: 'def_3',  name: '새고기 케밥',            crops: { 옥수수: 4 }, work: 2, coin: 65, extra: '새고기 1' },
-      { id: 'def_4',  name: '자이언트 숯불 바비큐',   crops: { 감자: 2 }, work: 2, coin: 60, extra: '고기 2' },
-      { id: 'def_5',  name: '달콤 절임반찬',          crops: { 당근: 6 }, work: 4.5, coin: 83, extra: '설탕 1' },
-      { id: 'def_6',  name: '당근 갈비탕',            crops: { 당근: 4 }, work: 3, coin: 81, extra: '우유 1 고기 2' },
-      { id: 'def_7',  name: '산뜻 샐러드',            crops: { 양배추: 6 }, work: 6, coin: 111, extra: '설탕 1' },
-      { id: 'def_8',  name: '구름 사탕',              crops: { 수박: 2 }, work: 8, coin: 148, extra: '설탕 1' },
-      { id: 'def_9',  name: '듀오 파파이 캔디',       crops: { 수박: 2, 단호박: 2, 파파이: 2 }, work: 19, coin: 350, extra: '설탕 1' },
-      { id: 'def_10', name: '우정 삼색경단',          crops: { 밀: 4 }, work: 1, coin: 21, extra: '우유 1' },
-      { id: 'def_11', name: '루루카표 영양식',        crops: { 당근: 2 }, work: 1.5, coin: 46, extra: '고기 1 호손베리 3' },
-      { id: 'def_12', name: '성림자 비건 완자',       crops: { 감자: 1, 토마토: 1, 고추: 1 }, work: 4.5, coin: 113, extra: '' },
-      { id: 'def_13', name: '토마토청',               crops: { 토마토: 2 }, work: 4, coin: 103, extra: '꿀 1' },
-      { id: 'def_14', name: '허니소스 반달 감자',     crops: { 감자: 4 }, work: 4, coin: 76, extra: '꿀 1' },
-      { id: 'def_15', name: '보보파이',               crops: { 밀: 4 }, work: 1, coin: 18, extra: '' },
-      { id: 'def_16', name: '크림 매쉬드 포테이토',   crops: { 감자: 12 }, work: 12, coin: 365, extra: '우유 2' },
-      { id: 'def_17', name: '반달 고기 스튜',         crops: { 감자: 12 }, work: 12, coin: 385, extra: '고기 2' },
-      { id: 'def_18', name: '매운 감자 튀김',         crops: { 감자: 4, 고추: 6 }, work: 13, coin: 350, extra: '' },
-      { id: 'def_19', name: '샤루루퐁 꼬치구이',      crops: { 고추: 6 }, work: 9, coin: 298, extra: '꿀 1 고기 2' },
-      { id: 'def_20', name: '밀밭 파이',              crops: { 옥수수: 18, 토마토: 4 }, work: 13, coin: 507, extra: '고기 2' },
-      { id: 'def_21', name: '통통 호박빵',            crops: { 옥수수: 12, 단호박: 2 }, work: 14, coin: 497, extra: '우유 1 고기 2' },
-      { id: 'def_22', name: '럭키 디저트',            crops: { 옥수수: 18, 토마토: 2 }, work: 11, coin: 421, extra: '설탕 1' },
-      { id: 'def_23', name: '육즙 스튜',              crops: { 고추: 6 }, work: 9, coin: 308, extra: '제비꽃 1' },
-      { id: 'def_24', name: '스피드런',               crops: { 고추: 6 }, work: 9, coin: 298, extra: '새고기 2 꿀 1' },
-      { id: 'def_25', name: '칠리칠리 호손베리',      crops: { 고추: 8 }, work: 12, coin: 338, extra: '호손베리 2 꿀 1' },
-      { id: 'def_26', name: '풍성한 곡창',            crops: { 밀: 4, 감자: 4, 옥수수: 4, 단호박: 2 }, work: 15, coin: 405, extra: '' },
-      { id: 'def_27', name: '황금밀 우유',            crops: { 밀: 2, 감자: 3 }, work: 3.5, coin: 106, extra: '설탕 2 우유 2' },
-      { id: 'def_28', name: '황금 밀빵',              crops: { 밀: 18 }, work: 4.5, coin: 135, extra: '' },
-      { id: 'def_29', name: '에그롤',                 crops: { 밀: 18 }, work: 4.5, coin: 140, extra: '소금 1 알 1' },
-      { id: 'def_30', name: '토마토소스 스테이크',    crops: { 토마토: 6 }, work: 12, coin: 520, extra: '고기 2' },
-      { id: 'def_31', name: '계란빵',                 crops: { 밀: 6, 토마토: 6 }, work: 13.5, coin: 410, extra: '알 2 제비꽃 1' },
-      { id: 'def_32', name: '하베스트 파이',          crops: { 밀: 18, 단호박: 2 }, work: 12.5, coin: 296, extra: '설탕 1' },
-      { id: 'def_33', name: '파파이 쿠키',            crops: { 밀: 18, 파파이: 6 }, work: 13.5, coin: 316, extra: '설탕 1' },
-      { id: 'def_34', name: '하루 숙성 황금 밀',      crops: { 밀: 4, 파파이: 3 }, work: 5.5, coin: 160, extra: '우유 2' }
+      { id: 'def-1', name: '옥수수 팬케이크', crops: { 밀: 6, 옥수수: 6 }, work: 4.5, coin: 113, extra: '' },
+      { id: 'def-2', name: '팝콘', crops: { 옥수수: 6 }, work: 3, coin: 75, extra: '' },
+      { id: 'def-3', name: '새고기 케밥', crops: { 옥수수: 4 }, work: 2, coin: 65, extra: '새고기 1' },
+      { id: 'def-4', name: '자이언트 숯불 바비큐', crops: { 감자: 2 }, work: 2, coin: 60, extra: '고기 2' },
+      { id: 'def-5', name: '달콤 절임반찬', crops: { 당근: 6 }, work: 4.5, coin: 83, extra: '설탕 1' },
+      { id: 'def-6', name: '당근 갈비탕', crops: { 당근: 4 }, work: 3, coin: 81, extra: '우유 1 고기 2' },
+      { id: 'def-7', name: '산뜻 샐러드', crops: { 양배추: 6 }, work: 6, coin: 111, extra: '설탕 1' },
+      { id: 'def-8', name: '구름 사탕', crops: { 수박: 2 }, work: 8, coin: 148, extra: '설탕 1' },
+      { id: 'def-9', name: '듀오 파파이 캔디', crops: { 수박: 2, 단호박: 2, 파파이: 2 }, work: 19, coin: 350, extra: '설탕 1' },
+      { id: 'def-10', name: '우정 삼색경단', crops: { 밀: 4 }, work: 1, coin: 21, extra: '우유 1' },
+      { id: 'def-11', name: '루루카표 영양식', crops: { 당근: 2 }, work: 1.5, coin: 46, extra: '고기 1 호손베리 3' },
+      { id: 'def-12', name: '성림자 비건 완자', crops: { 감자: 1, 토마토: 1, 고추: 1 }, work: 4.5, coin: 113, extra: '' },
+      { id: 'def-13', name: '토마토청', crops: { 토마토: 2 }, work: 4, coin: 103, extra: '꿀 1' },
+      { id: 'def-14', name: '허니소스 반달 감자', crops: { 감자: 4 }, work: 4, coin: 76, extra: '꿀 1' },
+      { id: 'def-15', name: '보보파이', crops: { 밀: 4 }, work: 1, coin: 18, extra: '' },
+      { id: 'def-16', name: '크림 매쉬드 포테이토', crops: { 감자: 12 }, work: 12, coin: 365, extra: '우유 2' },
+      { id: 'def-17', name: '반달 고기 스튜', crops: { 감자: 12 }, work: 12, coin: 385, extra: '고기 2' },
+      { id: 'def-18', name: '매운 감자 튀김', crops: { 감자: 4, 고추: 6 }, work: 13, coin: 350, extra: '' },
+      { id: 'def-19', name: '샤루루퐁 꼬치구이', crops: { 고추: 6 }, work: 9, coin: 298, extra: '꿀 1 고기 2' },
+      { id: 'def-20', name: '밀밭 파이', crops: { 옥수수: 18, 토마토: 4 }, work: 13, coin: 507, extra: '고기 2' },
+      { id: 'def-21', name: '통통 호박빵', crops: { 옥수수: 12, 단호박: 2 }, work: 14, coin: 497, extra: '우유 1 고기 2' },
+      { id: 'def-22', name: '럭키 디저트', crops: { 옥수수: 18, 토마토: 2 }, work: 11, coin: 421, extra: '설탕 1' },
+      { id: 'def-23', name: '육즙 스튜', crops: { 고추: 6 }, work: 9, coin: 308, extra: '제비꽃 1' },
+      { id: 'def-24', name: '스피드런', crops: { 고추: 6 }, work: 9, coin: 298, extra: '새고기 2 꿀 1' },
+      { id: 'def-25', name: '칠리칠리 호손베리', crops: { 고추: 8 }, work: 12, coin: 338, extra: '호손베리 2 꿀 1' },
+      { id: 'def-26', name: '풍성한 곡창', crops: { 밀: 4, 감자: 4, 옥수수: 4, 단호박: 2 }, work: 15, coin: 405, extra: '' },
+      { id: 'def-27', name: '황금밀 우유', crops: { 밀: 2, 감자: 3 }, work: 3.5, coin: 106, extra: '설탕 2 우유 2' },
+      { id: 'def-28', name: '황금 밀빵', crops: { 밀: 18 }, work: 4.5, coin: 135, extra: '' },
+      { id: 'def-29', name: '에그롤', crops: { 밀: 18 }, work: 4.5, coin: 140, extra: '소금 1 알 1' },
+      { id: 'def-30', name: '토마토소스 스테이크', crops: { 토마토: 6 }, work: 12, coin: 520, extra: '고기 2' },
+      { id: 'def-31', name: '계란빵', crops: { 밀: 6, 토마토: 6 }, work: 13.5, coin: 410, extra: '알 2 제비꽃 1' },
+      { id: 'def-32', name: '하베스트 파이', crops: { 밀: 18, 단호박: 2 }, work: 12.5, coin: 296, extra: '설탕 1' },
+      { id: 'def-33', name: '파파이 쿠키', crops: { 밀: 18, 파파이: 6 }, work: 13.5, coin: 316, extra: '설탕 1' },
+      { id: 'def-34', name: '하루 숙성 황금 밀', crops: { 밀: 4, 파파이: 3 }, work: 5.5, coin: 160, extra: '우유 2' },
+      { id: 'def-35', name: '토마토 주스', crops: { 토마토: 6, 고추: 6 }, work: 21, coin: 1025, extra: '설탕 1' },
+      { id: 'def-36', name: '토마토 미트볼', crops: { 토마토: 6, 양배추: 4 }, work: 16, coin: 823, extra: '소금 2 고기 5' },
+      { id: 'def-37', name: '토마토 스파게티', crops: { 밀: 18, 토마토: 6 }, work: 16.5, coin: 827, extra: '제비꽃 1 우유 1' },
+      { id: 'def-38', name: '수확 축제', crops: { 밀: 12, 토마토: 6, 양배추: 4 }, work: 19, coin: 900, extra: '새고기 2' },
+      { id: 'def-39', name: '잭 오 랜턴 케이크', crops: { 밀: 6, 옥수수: 6, 단호박: 2 }, work: 12.5, coin: 482, extra: '알 1' },
+      { id: 'def-40', name: '진주 매쉬드 포테이토', crops: { 감자: 18, 옥수수: 18 }, work: 27, coin: 1317, extra: '우유 1' },
+      { id: 'def-41', name: '따뜻한 스튜', crops: { 옥수수: 6, 토마토: 12, 양배추: 2, 고추: 6 }, work: 38, coin: 3024, extra: '' },
+      { id: 'def-42', name: '햄 샌드위치', crops: { 밀: 18, 감자: 12, 파파이: 12 }, work: 34.5, coin: 2829, extra: '고기 1' }
     ];
 
     // =========================================================================
-    // 2. 애플리케이션 상태
+    // 2. 앱 상태
     // =========================================================================
     const state = {
       activeTab: 'all',
       customRecipes: [],
-      editedDefaults: {}, // { def_1: { name, coin, minutes, crops, extra } }
-      // 오늘의 시세 상승 (+35%)
-      boostedCrops: [],   // 최대 2개 (FIFO)
-      // 탭 1: 전체 레시피
+      editedDefaults: {},
+      deletedDefaultIds: [],
+      boostedCrops: [], // 최대 2개 (FIFO, 중복 적용 없음)
       allFilterCrops: new Set(),
-      allSortKey: 'coinPerHour',
+      allSortKey: 'hourlyCoin',
       allSortDir: 'desc',
-      // 탭 2: 작물별 효율
       selectedCrop: '밀',
-      cropSort: 'perHour',
-      // 탭 3: 보유 작물 계산기
+      cropSort: 'hourly',
       ownedCrops: Object.fromEntries(CROPS.map(c => [c, 0])),
-      calcSort: 'perHour',
-      // 모달 상태
+      calcSort: 'hourly',
       editingId: null,
-      timeInputMode: 'work',
-      confirmAction: null
+      timeMode: 'work',
+      confirmFn: null
     };
 
     // =========================================================================
-    // 3. localStorage 로드/저장 및 계산 유틸리티
+    // 3. localStorage 동기화
     // =========================================================================
-    function loadPersistedState() {
+    function loadState() {
       try {
-        const rawCustom = localStorage.getItem(STORAGE_KEYS.custom);
-        if (rawCustom) {
-          const parsed = JSON.parse(rawCustom);
-          if (Array.isArray(parsed)) {
-            state.customRecipes = parsed.filter(r => r && r.id && r.name && r.coin > 0 && r.minutes > 0);
+        const raw = localStorage.getItem(KEYS.recipes);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.customRecipes)) state.customRecipes = parsed.customRecipes;
+          if (parsed.editedDefaults && typeof parsed.editedDefaults === 'object') state.editedDefaults = parsed.editedDefaults;
+          if (Array.isArray(parsed.deletedDefaultIds)) state.deletedDefaultIds = parsed.deletedDefaultIds;
+        }
+      } catch (e) { console.error(e); }
+
+      try {
+        const rawB = localStorage.getItem(KEYS.boost);
+        if (rawB) {
+          const arr = JSON.parse(rawB);
+          if (Array.isArray(arr)) state.boostedCrops = arr.filter(c => CROPS.includes(c)).slice(0, 2);
+        }
+      } catch (e) { console.error(e); }
+
+      try {
+        const rawO = localStorage.getItem(KEYS.owned);
+        if (rawO) {
+          const obj = JSON.parse(rawO);
+          if (obj && typeof obj === 'object') {
+            CROPS.forEach(c => {
+              const v = Math.floor(Number(obj[c]));
+              state.ownedCrops[c] = Number.isFinite(v) && v > 0 ? v : 0;
+            });
           }
         }
-        const rawOverrides = localStorage.getItem(STORAGE_KEYS.overrides);
-        if (rawOverrides) {
-          const parsed = JSON.parse(rawOverrides);
-          if (parsed && typeof parsed === 'object') {
-            state.editedDefaults = parsed;
-          }
-        }
-        const rawBoost = localStorage.getItem(STORAGE_KEYS.boost);
-        if (rawBoost) {
-          const parsed = JSON.parse(rawBoost);
-          if (parsed && Array.isArray(parsed.crops)) {
-            state.boostedCrops = parsed.crops.filter(c => CROPS.includes(c)).slice(0, 2);
-          }
-        }
-      } catch (err) {
-        console.error('localStorage 읽기 실패:', err);
-      }
+      } catch (e) { console.error(e); }
     }
 
-    function saveRecipesData() {
+    function saveRecipes() {
       try {
-        localStorage.setItem(STORAGE_KEYS.custom, JSON.stringify(state.customRecipes));
-        localStorage.setItem(STORAGE_KEYS.overrides, JSON.stringify(state.editedDefaults));
-      } catch (err) {
-        console.error('localStorage 저장 실패:', err);
-        showToast('브라우저 저장소에 저장할 수 없습니다.');
-      }
-    }
-
-    function saveBoostData() {
-      try {
-        localStorage.setItem(STORAGE_KEYS.boost, JSON.stringify({
-          crops: state.boostedCrops
+        localStorage.setItem(KEYS.recipes, JSON.stringify({
+          customRecipes: state.customRecipes,
+          editedDefaults: state.editedDefaults,
+          deletedDefaultIds: state.deletedDefaultIds
         }));
-      } catch (err) {
-        console.error('시세 설정 저장 실패:', err);
-      }
+      } catch (e) { console.error(e); }
     }
 
-    /** 기본 34종(+수정분) 및 커스텀 레시피 통합 + 오늘의 시세(+35%, 중복 불가) 반영 */
-    function getAllRecipes() {
-      const defaults = DEFAULT_RECIPES.map(r => {
-        const override = state.editedDefaults[r.id];
-        if (override) {
-          return enrichRecipe({
-            id: r.id,
-            name: override.name,
-            crops: override.crops || {},
-            minutes: override.minutes,
-            coin: override.coin,
-            extra: override.extra || '',
-            isCustom: false,
-            isEdited: true
-          });
-        }
-        return enrichRecipe({
-          id: r.id,
-          name: r.name,
-          crops: r.crops,
-          minutes: r.work * 15,
-          coin: r.coin,
-          extra: r.extra || '',
-          isCustom: false,
-          isEdited: false
-        });
+    function saveBoosts() {
+      try { localStorage.setItem(KEYS.boost, JSON.stringify(state.boostedCrops)); } catch (e) { console.error(e); }
+    }
+
+    function saveOwned() {
+      try { localStorage.setItem(KEYS.owned, JSON.stringify(state.ownedCrops)); } catch (e) { console.error(e); }
+    }
+
+    // =========================================================================
+    // 4. 데이터 계산 & 포맷 유틸리티
+    // =========================================================================
+    function getCropEntries(cropsObj) {
+      if (!cropsObj || typeof cropsObj !== 'object') return [];
+      return CROPS
+        .map(c => [c, Number(cropsObj[c] || 0)])
+        .filter(([, qty]) => qty > 0);
+    }
+
+    function enrichRecipe(raw, isCustom) {
+      const crops = {};
+      CROPS.forEach(c => {
+        const q = Number(raw.crops && raw.crops[c] ? raw.crops[c] : 0);
+        if (q > 0) crops[c] = q;
       });
 
-      const customs = state.customRecipes.map(r => enrichRecipe({
-        ...r,
-        isCustom: true,
-        isEdited: false
-      }));
+      const entries = getCropEntries(crops);
+      const isSolo = entries.length === 1;
+      const minutes = raw.minutes !== undefined
+        ? Number(raw.minutes)
+        : Number(raw.work || 0) * MINUTES_PER_WORK;
+      const hours = minutes / 60;
+      const baseCoin = Number(raw.coin || 0);
 
-      return [...defaults, ...customs];
-    }
-
-    function enrichRecipe(r) {
-      const cropKeys = Object.keys(r.crops || {});
-      const isBoosted = cropKeys.some(c => state.boostedCrops.includes(c));
-      const boostPct = isBoosted ? 35 : 0;
-      const effectiveCoin = isBoosted ? r.coin * 1.35 : r.coin;
-      const coinPerHour = r.minutes > 0 ? (effectiveCoin / (r.minutes / 60)) : 0;
+      // 시세 상승: 선택 작물 중 1종 이상 포함 시 1회(+35%)만 적용 (중복 불가)
+      const isBoosted = state.boostedCrops.some(c => (crops[c] || 0) > 0);
+      const effectiveCoin = isBoosted ? +(baseCoin * BOOST_MULT).toFixed(1) : baseCoin;
+      const hourlyCoin = hours > 0 ? effectiveCoin / hours : 0;
 
       return {
-        ...r,
-        isSolo: cropKeys.length === 1,
-        boostPct,
-        isBoosted,
+        id: raw.id,
+        name: String(raw.name || ''),
+        crops,
+        extra: String(raw.extra || '').trim(),
+        minutes,
+        work: minutes / MINUTES_PER_WORK,
+        coin: baseCoin,
         effectiveCoin,
-        coinPerHour
+        hourlyCoin,
+        isSolo,
+        isBoosted,
+        isCustom: Boolean(isCustom)
       };
     }
 
-    function formatNum(n, digits = 0) {
-      return Number(n).toLocaleString('ko-KR', {
-        minimumFractionDigits: digits,
-        maximumFractionDigits: digits
-      });
+    function getAllRecipes() {
+      const deleted = new Set(state.deletedDefaultIds);
+      const defaults = DEFAULT_RECIPES
+        .filter(r => !deleted.has(r.id))
+        .map(r => {
+          const edited = state.editedDefaults[r.id];
+          return enrichRecipe(edited ? { ...r, ...edited, id: r.id } : r, false);
+        });
+      const customs = state.customRecipes.map(r => enrichRecipe(r, true));
+      return [...defaults, ...customs];
     }
 
-    /** 코인 표시: 정수면 정수로, 소수면 소수 1자리까지 깔끔하게 표시 */
-    function formatCoin(n) {
+    function formatCoin(val) {
+      const n = Number(val);
+      if (!Number.isFinite(n)) return '-';
       const rounded = Math.round(n * 10) / 10;
-      const isInt = Math.abs(rounded - Math.round(rounded)) < 1e-6;
-      return formatNum(rounded, isInt ? 0 : 1);
+      if (Math.abs(rounded - Math.round(rounded)) < 1e-9) {
+        return Math.round(rounded).toLocaleString('ko-KR');
+      }
+      return rounded.toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     }
 
-    function cleanDecimal(val) {
-      return Number(val.toFixed(2)).toString();
+    function formatDec(val, digits = 1) {
+      const n = Number(val);
+      if (!Number.isFinite(n)) return '-';
+      return n.toLocaleString('ko-KR', { minimumFractionDigits: digits, maximumFractionDigits: digits });
     }
 
     function formatDuration(minutes) {
-      if (!minutes || minutes <= 0) return '0분';
-      const rounded = Math.round(minutes * 100) / 100;
-      if (rounded < 60) return `${cleanDecimal(rounded)}분`;
-      const hours = Math.floor(rounded / 60);
-      const rem = Math.round((rounded - hours * 60) * 100) / 100;
-      return rem === 0 ? `${hours}시간` : `${hours}시간 ${cleanDecimal(rem)}분`;
-    }
-
-    function getHeatClass(coinPerHour, isBoosted) {
-      if (isBoosted && coinPerHour >= 140) return 'heat-boost';
-      if (coinPerHour >= 140) return 'heat-top';
-      if (coinPerHour >= 115) return 'heat-high';
-      if (coinPerHour >= 90) return 'heat-mid';
-      return 'heat-low';
-    }
-
-    function scaleExtraMaterials(extraStr, count) {
-      if (!extraStr || !extraStr.trim()) return '-';
-      return extraStr.replace(/(\d+(?:\.\d+)?)/g, match => {
-        const num = parseFloat(match);
-        return isNaN(num) ? match : formatNum(num * count);
-      });
+      const m = Number(minutes);
+      if (!Number.isFinite(m) || m <= 0) return '0분';
+      const total = Math.round(m * 10) / 10;
+      const h = Math.floor(total / 60);
+      const rem = Math.round((total - h * 60) * 10) / 10;
+      if (h === 0) return `${rem}분`;
+      if (rem === 0) return `${h}시간`;
+      return `${h}시간 ${rem}분`;
     }
 
     function escapeHtml(str) {
@@ -1883,155 +1868,122 @@
         .replace(/'/g, '&#39;');
     }
 
-    function renderBoostBadge(boostPct) {
-      if (!boostPct) return '';
-      return '<span class="badge badge-boost">+35%</span>';
+    function getHourlyBadgeClass(hourly, isBoosted) {
+      if (isBoosted) return 'hourly-badge hourly-boost';
+      if (hourly >= 200) return 'hourly-badge hourly-top';
+      if (hourly >= 145) return 'hourly-badge hourly-high';
+      if (hourly >= 110) return 'hourly-badge hourly-mid';
+      return 'hourly-badge hourly-low';
     }
 
     function renderCoinCell(baseCoin, effectiveCoin, isBoosted) {
       if (!isBoosted) {
-        return `<span class="coin-eff tabular">${formatCoin(baseCoin)}</span>`;
+        return `<span class="coin-plain tabular">${formatCoin(baseCoin)}</span>`;
       }
       return `
-        <div class="coin-cell tabular">
-          <span class="coin-eff boosted">${formatCoin(effectiveCoin)}</span>
-          <span class="coin-base">${formatCoin(baseCoin)}</span>
-        </div>
+        <span class="coin-stack tabular">
+          <span class="coin-stack-eff">${formatCoin(effectiveCoin)}</span>
+          <span class="coin-stack-base">${formatCoin(baseCoin)}</span>
+        </span>
       `;
     }
 
-    let toastTimer = null;
+    function multiplyExtra(extraStr, count) {
+      if (!extraStr || count <= 0) return '-';
+      const tokens = extraStr.trim().split(/\s+/);
+      const out = [];
+      for (let i = 0; i < tokens.length; i++) {
+        const cur = tokens[i];
+        const next = tokens[i + 1];
+        if (next !== undefined && /^\d+(\.\d+)?$/.test(next)) {
+          const qty = Math.round(Number(next) * count * 10) / 10;
+          out.push(`${cur} ${qty.toLocaleString('ko-KR')}`);
+          i++;
+        } else {
+          out.push(cur);
+        }
+      }
+      return out.join(' ');
+    }
+
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
     }
 
     // =========================================================================
-    // 4. 오늘의 시세 상승 (+35%) 컨트롤
+    // 5. 헤더, 탭 전환, 시세 상승 바
     // =========================================================================
-    function toggleBoostCrop(crop) {
-      const idx = state.boostedCrops.indexOf(crop);
-      if (idx !== -1) {
-        state.boostedCrops.splice(idx, 1);
-      } else {
-        if (state.boostedCrops.length >= 2) {
-          // 가장 오래된 선택을 자동 교체하여 2클릭 전환 지원
-          state.boostedCrops.shift();
-        }
-        state.boostedCrops.push(crop);
-      }
-      saveBoostData();
-      renderEverything();
+    function switchTab(tab) {
+      state.activeTab = tab;
+      ['all', 'crop', 'calc'].forEach(t => {
+        const active = t === tab;
+        const btn = document.getElementById(`tab-${t}`);
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', String(active));
+        document.getElementById(`panel-${t}`).classList.toggle('hidden', !active);
+      });
+      renderActiveTab();
     }
 
-    function toggleBoostStack() {
-      state.stackBoost = document.getElementById('boost-stack-toggle').checked;
-      saveBoostData();
-      renderEverything();
-    }
+    function renderHeaderAndBoost() {
+      const recipes = getAllRecipes();
+      document.getElementById('header-total-badge').textContent = `${recipes.length}종`;
 
-    function resetBoosts() {
-      if (state.boostedCrops.length === 0) return;
-      state.boostedCrops = [];
-      saveBoostData();
-      renderEverything();
-    }
-
-    function renderBoostBar() {
-      const count = state.boostedCrops.length;
-      const bar = document.getElementById('boost-bar');
-      bar.classList.toggle('has-boost', count > 0);
-
-      const counter = document.getElementById('boost-counter');
-      counter.textContent = `${count}/2 선택`;
-      counter.classList.toggle('active', count > 0);
-
-      const affectedCount = getAllRecipes().filter(r => r.isBoosted).length;
-      const hint = document.getElementById('boost-affected-hint');
-      if (count > 0) {
-        hint.textContent = `적용 음식 ${affectedCount}종`;
-        hint.classList.remove('hidden');
-      } else {
-        hint.classList.add('hidden');
-      }
+      const appliedCnt = recipes.filter(r => r.isBoosted).length;
+      document.getElementById('boost-counter').textContent = `${state.boostedCrops.length}/2 선택`;
+      document.getElementById('boost-applied-count').textContent = `적용 음식 ${appliedCnt}종`;
 
       document.getElementById('boost-pills').innerHTML = CROPS.map(crop => {
-        const selected = state.boostedCrops.includes(crop);
+        const active = state.boostedCrops.includes(crop);
         return `
-          <button type="button" class="boost-pill ${selected ? 'selected' : ''}" onclick="toggleBoostCrop('${crop}')">
+          <button class="boost-pill ${active ? 'active' : ''}" onclick="toggleBoostCrop('${crop}')">
             <span>${crop}</span>
-            ${selected ? '<span class="boost-pill-tag">+35%</span>' : ''}
+            ${active ? '<span class="boost-pill-tag">+35%</span>' : ''}
           </button>
         `;
       }).join('');
     }
 
-    // =========================================================================
-    // 5. 전체 화면 동기화 및 탭 전환
-    // =========================================================================
-    function renderEverything() {
-      const recipes = getAllRecipes();
-      const hasCustomOrEdited = state.customRecipes.length > 0 || Object.keys(state.editedDefaults).length > 0;
-
-      document.getElementById('header-count-badge').textContent = `${recipes.length}종`;
-      document.getElementById('btn-reset-data').classList.toggle('hidden', !hasCustomOrEdited);
-
-      renderBoostBar();
-      renderAllCropFilters();
-      renderAllTableHead();
-      renderAllTab();
-      renderCropPills();
-      renderCropTab();
-      renderCalcInputs();
-      renderCalcTab();
+    function toggleBoostCrop(crop) {
+      const idx = state.boostedCrops.indexOf(crop);
+      if (idx >= 0) {
+        state.boostedCrops.splice(idx, 1);
+      } else {
+        if (state.boostedCrops.length >= 2) {
+          state.boostedCrops.shift();
+        }
+        state.boostedCrops.push(crop);
+      }
+      saveBoosts();
+      renderAll();
     }
 
-    function switchTab(tab) {
-      state.activeTab = tab;
-      ['all', 'crop', 'calc'].forEach(t => {
-        document.getElementById(`panel-${t}`).classList.toggle('hidden', t !== tab);
-        const btn = document.getElementById(`tab-${t}`);
-        btn.classList.toggle('active', t === tab);
-        btn.setAttribute('aria-selected', String(t === tab));
-      });
+    function resetBoosts() {
+      state.boostedCrops = [];
+      saveBoosts();
+      renderAll();
     }
 
     // =========================================================================
     // 6. TAB 1: 전체 레시피
     // =========================================================================
-    const ALL_COLUMNS = [
-      { key: 'name',          label: '음식명',       align: 'left',   sortable: true },
-      { key: 'crops',         label: '사용 작물',     align: 'left',   sortable: false },
-      { key: 'minutes',       label: '소요 시간',     align: 'right',  sortable: true },
-      { key: 'effectiveCoin', label: '코인',          align: 'right',  sortable: true },
-      { key: 'coinPerHour',   label: '시간당 코인',   align: 'right',  sortable: true },
-      { key: 'extra',         label: '추가 재료',     align: 'left',   sortable: false },
-      { key: 'actions',       label: '관리',          align: 'center', sortable: false }
+    const ALL_COLS = [
+      { key: 'name', label: '음식명', align: 'left' },
+      { key: 'crops', label: '사용 작물', align: 'left', nosort: true },
+      { key: 'minutes', label: '소요 시간', align: 'right' },
+      { key: 'effectiveCoin', label: '코인', align: 'right' },
+      { key: 'hourlyCoin', label: '시간당 코인', align: 'center' },
+      { key: 'extra', label: '추가 재료', align: 'left', nosort: true },
+      { key: 'manage', label: '관리', align: 'center', nosort: true }
     ];
-
-    function renderAllCropFilters() {
-      const wrap = document.getElementById('all-crop-filters');
-      wrap.innerHTML = CROPS.map(crop => {
-        const active = state.allFilterCrops.has(crop);
-        const boosted = state.boostedCrops.includes(crop);
-        const cls = active ? 'active-primary' : (boosted ? 'boosted-outline' : '');
-        return `
-          <button type="button" class="pill ${cls}" onclick="toggleAllCropFilter('${crop}')">
-            <span>${crop}</span>
-            ${boosted && !active ? '<span class="pill-boost-mini">+35%</span>' : ''}
-          </button>
-        `;
-      }).join('');
-      document.getElementById('all-filter-reset').classList.toggle('hidden', state.allFilterCrops.size === 0);
-    }
 
     function toggleAllCropFilter(crop) {
       if (state.allFilterCrops.has(crop)) state.allFilterCrops.delete(crop);
       else state.allFilterCrops.add(crop);
-      renderAllCropFilters();
       renderAllTab();
     }
 
@@ -2046,147 +1998,129 @@
       document.getElementById('all-boost-toggle').checked = false;
       document.getElementById('all-custom-toggle').checked = false;
       document.getElementById('all-solo-toggle').checked = false;
-      renderAllCropFilters();
       renderAllTab();
     }
 
-    function sortAllBy(key) {
+    function setAllSort(key) {
       if (state.allSortKey === key) {
         state.allSortDir = state.allSortDir === 'desc' ? 'asc' : 'desc';
       } else {
         state.allSortKey = key;
         state.allSortDir = key === 'name' ? 'asc' : 'desc';
       }
-      renderAllTableHead();
       renderAllTab();
-    }
-
-    function renderAllTableHead() {
-      document.getElementById('all-table-head').innerHTML = ALL_COLUMNS.map(col => {
-        const alignCls = col.align === 'right' ? 'align-right' : col.align === 'center' ? 'align-center' : '';
-        const isSorted = state.allSortKey === col.key;
-        const arrow = isSorted ? (state.allSortDir === 'asc' ? ' ▲' : ' ▼') : '';
-        const sortCls = col.sortable ? `sortable ${isSorted ? 'sorted' : ''}` : '';
-        const onclickAttr = col.sortable ? `onclick="sortAllBy('${col.key}')"` : '';
-        return `<th class="${alignCls} ${sortCls}" ${onclickAttr}>${col.label}${arrow}</th>`;
-      }).join('');
     }
 
     function renderAllTab() {
       const recipes = getAllRecipes();
-      const query = document.getElementById('all-search').value.trim().toLowerCase();
+      const q = document.getElementById('all-search').value.trim().toLowerCase();
+      document.getElementById('all-search-clear').classList.toggle('hidden', q === '');
+
       const boostOnly = document.getElementById('all-boost-toggle').checked;
       const customOnly = document.getElementById('all-custom-toggle').checked;
       const soloOnly = document.getElementById('all-solo-toggle').checked;
 
-      document.getElementById('all-search-clear').classList.toggle('hidden', query.length === 0);
+      // 작물 필터 버튼 렌더링
+      document.getElementById('all-crop-filters').innerHTML = CROPS.map(crop => {
+        const active = state.allFilterCrops.has(crop);
+        const boosted = state.boostedCrops.includes(crop);
+        return `
+          <button class="filter-pill ${boosted ? 'boosted' : ''} ${active ? 'active' : ''}" onclick="toggleAllCropFilter('${crop}')">
+            <span>${crop}</span>
+            ${boosted ? '<span class="mini-boost-badge">+35%</span>' : ''}
+          </button>
+        `;
+      }).join('');
+
+      const hasFilter = state.allFilterCrops.size > 0 || q !== '' || boostOnly || customOnly || soloOnly;
+      document.getElementById('all-filter-reset').classList.toggle('hidden', !hasFilter);
 
       let list = recipes.filter(r => {
         if (boostOnly && !r.isBoosted) return false;
         if (customOnly && !r.isCustom) return false;
         if (soloOnly && !r.isSolo) return false;
-        if (query) {
-          const inName = r.name.toLowerCase().includes(query);
-          const inExtra = (r.extra || '').toLowerCase().includes(query);
-          const inCrop = Object.keys(r.crops || {}).some(c => c.toLowerCase().includes(query));
-          if (!inName && !inExtra && !inCrop) return false;
-        }
         if (state.allFilterCrops.size > 0) {
-          const matchesCrop = Array.from(state.allFilterCrops).some(c => (r.crops[c] || 0) > 0);
-          if (!matchesCrop) return false;
+          for (const c of state.allFilterCrops) {
+            if (!(r.crops[c] > 0)) return false;
+          }
+        }
+        if (q) {
+          const hitName = r.name.toLowerCase().includes(q);
+          const hitExtra = r.extra.toLowerCase().includes(q);
+          const hitCrop = Object.keys(r.crops).some(c => c.toLowerCase().includes(q));
+          if (!hitName && !hitExtra && !hitCrop) return false;
         }
         return true;
       });
 
       const dir = state.allSortDir === 'asc' ? 1 : -1;
-      const key = state.allSortKey;
+      const k = state.allSortKey;
       list.sort((a, b) => {
-        if (key === 'name') return a.name.localeCompare(b.name, 'ko') * dir;
-        return ((a[key] - b[key]) * dir) || (b.coinPerHour - a.coinPerHour);
+        if (k === 'name') return a.name.localeCompare(b.name, 'ko') * dir;
+        const diff = (Number(a[k]) - Number(b[k])) * dir;
+        if (Math.abs(diff) > 1e-9) return diff;
+        const hDiff = Number(b.hourlyCoin) - Number(a.hourlyCoin);
+        if (Math.abs(hDiff) > 1e-9) return hDiff;
+        return a.name.localeCompare(b.name, 'ko');
       });
 
       document.getElementById('all-result-count').textContent = `${list.length} / ${recipes.length}종`;
 
+      // 헤더
+      document.getElementById('all-table-head').innerHTML = ALL_COLS.map(col => {
+        const align = col.align === 'right' ? 'align-right' : (col.align === 'center' ? 'align-center' : '');
+        if (col.nosort) return `<th class="${align}">${col.label}</th>`;
+        const sorted = state.allSortKey === col.key;
+        const icon = sorted ? (state.allSortDir === 'desc' ? '▼' : '▲') : '';
+        return `
+          <th class="sortable ${align} ${sorted ? 'sorted' : ''}" onclick="setAllSort('${col.key}')">
+            ${col.label}${icon ? `<span class="sort-icon">${icon}</span>` : ''}
+          </th>
+        `;
+      }).join('');
+
+      // 본문
       const tbody = document.getElementById('all-table-body');
       if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="${ALL_COLUMNS.length}" class="empty-state">조건에 맞는 레시피가 없습니다.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="empty-cell">조건에 맞는 레시피가 없습니다.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = list.map(r => {
-        const cropEntries = Object.entries(r.crops || {});
-        const cropsHtml = cropEntries.length > 0
-          ? `<div class="crop-badges">${cropEntries.map(([c, qty]) => {
-              const isBoostCrop = state.boostedCrops.includes(c);
-              const isFilterCrop = state.allFilterCrops.has(c);
-              const cls = isBoostCrop ? 'boosted' : (isFilterCrop ? 'highlight' : '');
-              return `<span class="crop-chip ${cls}">${escapeHtml(c)} <span class="tabular">${qty}</span></span>`;
-            }).join('')}</div>`
-          : `<span style="color:var(--text-faint);font-size:12px;">작물 없음</span>`;
-
         const badges = [
-          renderBoostBadge(r.boostPct),
-          r.isSolo ? '<span class="badge badge-solo">단독</span>' : '',
-          r.isCustom ? '<span class="badge badge-custom">추가</span>' : '',
-          r.isEdited ? '<span class="badge badge-custom">수정됨</span>' : ''
+          r.isBoosted ? '<span class="pill-badge pill-boost">+35%</span>' : '',
+          r.isSolo ? '<span class="pill-badge pill-solo">단독</span>' : '',
+          r.isCustom ? '<span class="pill-badge pill-custom">직접</span>' : ''
         ].join('');
 
-        let actionHtml = `<button type="button" class="action-btn" onclick="openRecipeModal('${r.id}')">수정</button>`;
-        if (r.isCustom) {
-          actionHtml = `
-            <div class="row-actions">
-              <button type="button" class="action-btn" onclick="openRecipeModal('${r.id}')">수정</button>
-              <button type="button" class="action-btn del" onclick="requestDeleteCustom('${r.id}')">삭제</button>
-            </div>`;
-        } else if (r.isEdited) {
-          actionHtml = `
-            <div class="row-actions">
-              <button type="button" class="action-btn" onclick="openRecipeModal('${r.id}')">수정</button>
-              <button type="button" class="action-btn del" onclick="requestRevertDefault('${r.id}')">복원</button>
-            </div>`;
-        }
-
-        const rowClass = r.isBoosted ? 'boost-row' : '';
+        const chips = getCropEntries(r.crops).map(([c, qty]) => {
+          const b = state.boostedCrops.includes(c);
+          return `<span class="crop-chip ${b ? 'boosted' : ''}">${c} ${qty}</span>`;
+        }).join('');
 
         return `
-          <tr class="${rowClass}">
-            <td><span class="food-name">${escapeHtml(r.name)}${badges}</span></td>
-            <td>${cropsHtml}</td>
-            <td class="align-right nowrap tabular" style="color:var(--text-muted);">${formatDuration(r.minutes)}</td>
+          <tr class="${r.isBoosted ? 'boost-row' : ''}">
+            <td><div class="food-cell"><span class="food-title">${escapeHtml(r.name)}</span>${badges}</div></td>
+            <td><div class="crop-chips">${chips || '<span class="extra-text">-</span>'}</div></td>
+            <td class="align-right nowrap tabular" style="color: var(--text-muted);">${formatDuration(r.minutes)}</td>
             <td class="align-right nowrap">${renderCoinCell(r.coin, r.effectiveCoin, r.isBoosted)}</td>
-            <td class="align-right nowrap tabular">
-              <span class="${getHeatClass(r.coinPerHour, r.isBoosted)}">${formatNum(r.coinPerHour, 1)}</span>
+            <td class="align-center nowrap tabular">
+              <span class="${getHourlyBadgeClass(r.hourlyCoin, r.isBoosted)}">${formatDec(r.hourlyCoin, 1)}</span>
             </td>
-            <td class="nowrap" style="font-size:12px;color:var(--text-muted);">${r.extra ? escapeHtml(r.extra) : '<span style="color:var(--text-faint);">-</span>'}</td>
-            <td class="align-center nowrap">${actionHtml}</td>
+            <td class="nowrap extra-text">${r.extra ? escapeHtml(r.extra) : '-'}</td>
+            <td class="align-center nowrap">
+              <button class="btn-edit" onclick="openRecipeModal('${r.id}')">수정</button>
+            </td>
           </tr>
         `;
       }).join('');
     }
 
     // =========================================================================
-    // 7. TAB 2: 작물별 효율 비교
+    // 7. TAB 2: 작물별 효율
     // =========================================================================
-    function renderCropPills() {
-      const recipes = getAllRecipes();
-      document.getElementById('crop-pills').innerHTML = CROPS.map(crop => {
-        const count = recipes.filter(r => (r.crops[crop] || 0) > 0).length;
-        const active = state.selectedCrop === crop;
-        const boosted = state.boostedCrops.includes(crop);
-        const cls = active ? 'active' : (boosted ? 'boosted-outline' : '');
-        return `
-          <button type="button" class="pill ${cls}" onclick="selectCrop('${crop}')">
-            <span>${crop}</span>
-            ${boosted ? '<span class="pill-boost-mini">+35%</span>' : ''}
-            <span class="pill-count tabular">${count}</span>
-          </button>
-        `;
-      }).join('');
-    }
-
     function selectCrop(crop) {
       state.selectedCrop = crop;
-      renderCropPills();
       renderCropTab();
     }
 
@@ -2199,120 +2133,115 @@
     }
 
     function renderCropTab() {
+      const recipes = getAllRecipes();
       const crop = state.selectedCrop;
       const soloOnly = document.getElementById('crop-solo-toggle').checked;
-      const recipes = getAllRecipes();
 
-      document.getElementById('chart-crop-title').textContent = `${crop} 1개당 코인 (코인/개)`;
-      document.getElementById('th-crop-qty').textContent = `${crop} 개수`;
+      // 상단 작물 선택 필
+      document.getElementById('crop-selector-pills').innerHTML = CROPS.map(c => {
+        const cnt = recipes.filter(r => Number(r.crops[c] || 0) > 0).length;
+        const active = c === crop;
+        const boosted = state.boostedCrops.includes(c);
+        return `
+          <button class="crop-select-pill ${boosted ? 'boosted' : ''} ${active ? 'active' : ''}" onclick="selectCrop('${c}')">
+            <span>${c}</span>
+            <span class="cnt tabular">${cnt}</span>
+            ${boosted ? '<span class="mini-boost-badge">+35%</span>' : ''}
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('chart-per-crop-title').textContent = `${crop} 1개당 코인`;
+      document.getElementById('crop-table-title').textContent = `${crop} 사용 레시피`;
+      document.getElementById('th-crop-qty').textContent = `${crop} 수량`;
       document.getElementById('th-crop-rate').textContent = `${crop}당 코인`;
 
       let items = recipes
-        .filter(r => (r.crops[crop] || 0) > 0 && (!soloOnly || r.isSolo))
-        .map(r => ({
-          ...r,
-          cropQty: r.crops[crop],
-          coinPerCrop: r.effectiveCoin / r.crops[crop]
-        }));
+        .filter(r => Number(r.crops[crop] || 0) > 0 && (!soloOnly || r.isSolo))
+        .map(r => {
+          const qty = Number(r.crops[crop]);
+          const eff = Number(r.effectiveCoin);
+          const hourly = Number(r.hourlyCoin);
+          const perCrop = qty > 0 ? eff / qty : 0;
+          return { ...r, cropQty: qty, effectiveCoin: eff, hourlyCoin: hourly, perCrop };
+        });
+
+      const metric = item => {
+        if (state.cropSort === 'perCrop') return Number(item.perCrop);
+        if (state.cropSort === 'coin') return Number(item.effectiveCoin);
+        return Number(item.hourlyCoin);
+      };
 
       items.sort((a, b) => {
-        if (state.cropSort === 'perHour') return (b.coinPerHour - a.coinPerHour) || (b.coinPerCrop - a.coinPerCrop);
-        if (state.cropSort === 'perCrop') return (b.coinPerCrop - a.coinPerCrop) || (b.coinPerHour - a.coinPerHour);
-        return (b.effectiveCoin - a.effectiveCoin) || (b.coinPerHour - a.coinPerHour);
+        const d1 = metric(b) - metric(a);
+        if (Math.abs(d1) > 1e-9) return d1;
+        const d2 = Number(b.hourlyCoin) - Number(a.hourlyCoin);
+        if (Math.abs(d2) > 1e-9) return d2;
+        return a.name.localeCompare(b.name, 'ko');
       });
 
-      const hourChart = document.getElementById('chart-per-hour');
-      const cropChart = document.getElementById('chart-per-crop');
+      const leftChart = document.getElementById('chart-hourly');
+      const rightChart = document.getElementById('chart-per-crop');
       const tbody = document.getElementById('crop-table-body');
 
       if (items.length === 0) {
-        const empty = '<div class="empty-state" style="padding:28px 12px;">조건에 해당하는 레시피가 없습니다.</div>';
-        hourChart.innerHTML = empty;
-        cropChart.innerHTML = empty;
-        tbody.innerHTML = '<tr><td colspan="7" class="empty-state">조건에 해당하는 레시피가 없습니다.</td></tr>';
+        leftChart.innerHTML = `<div class="empty-cell">해당 레시피가 없습니다.</div>`;
+        rightChart.innerHTML = `<div class="empty-cell">해당 레시피가 없습니다.</div>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="empty-cell">해당 레시피가 없습니다.</td></tr>`;
         return;
       }
 
-      const maxHour = Math.max(...items.map(i => i.coinPerHour));
-      const maxCrop = Math.max(...items.map(i => i.coinPerCrop));
+      const maxH = Math.max(...items.map(i => i.hourlyCoin), 1);
+      const maxC = Math.max(...items.map(i => i.perCrop), 1);
 
-      hourChart.innerHTML = items.map(item => {
-        const pct = Math.max(5, (item.coinPerHour / maxHour) * 100);
-        const fillCls = item.isBoosted ? 'boost' : 'primary';
-        const dotHtml = item.isBoosted
-          ? '<span class="dot boost"></span>'
-          : (item.isSolo ? '<span class="dot solo"></span>' : '');
+      leftChart.innerHTML = items.map(item => {
+        const pct = Math.max(2, (item.hourlyCoin / maxH) * 100);
         return `
-          <div class="bar-row">
-            <div class="bar-label" title="${escapeHtml(item.name)}">
-              ${dotHtml}
-              <span class="txt">${escapeHtml(item.name)}</span>
-            </div>
-            <div class="bar-track">
-              <div class="bar-fill ${fillCls}" style="width:${pct.toFixed(1)}%"></div>
-            </div>
-            <div class="bar-val tabular ${item.isBoosted ? 'boost' : ''}">${formatNum(item.coinPerHour, 1)}</div>
+          <div class="chart-row">
+            <div class="chart-name ${item.isSolo ? 'solo' : ''}" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</div>
+            <div class="bar-bg"><div class="bar-fill ${item.isSolo ? 'solo' : 'teal'}" style="width:${pct.toFixed(1)}%"></div></div>
+            <div class="chart-val tabular ${item.isBoosted ? 'boosted' : ''}">${formatDec(item.hourlyCoin, 1)}</div>
           </div>
         `;
       }).join('');
 
-      cropChart.innerHTML = items.map(item => {
-        const pct = Math.max(5, (item.coinPerCrop / maxCrop) * 100);
-        const fillCls = item.isBoosted ? 'boost' : 'steel';
-        const dotHtml = item.isBoosted
-          ? '<span class="dot boost"></span>'
-          : (item.isSolo ? '<span class="dot solo"></span>' : '');
+      rightChart.innerHTML = items.map(item => {
+        const pct = Math.max(2, (item.perCrop / maxC) * 100);
         return `
-          <div class="bar-row">
-            <div class="bar-label" title="${escapeHtml(item.name)}">
-              ${dotHtml}
-              <span class="txt">${escapeHtml(item.name)}</span>
-            </div>
-            <div class="bar-track">
-              <div class="bar-fill ${fillCls}" style="width:${pct.toFixed(1)}%"></div>
-            </div>
-            <div class="bar-val tabular ${item.isBoosted ? 'boost' : ''}">${formatNum(item.coinPerCrop, 2)}</div>
+          <div class="chart-row">
+            <div class="chart-name ${item.isSolo ? 'solo' : ''}" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</div>
+            <div class="bar-bg"><div class="bar-fill ${item.isSolo ? 'solo' : 'slate'}" style="width:${pct.toFixed(1)}%"></div></div>
+            <div class="chart-val tabular ${item.isBoosted ? 'boosted' : ''}">${formatDec(item.perCrop, 1)}</div>
           </div>
         `;
       }).join('');
 
       tbody.innerHTML = items.map(item => {
-        const otherCrops = Object.entries(item.crops)
-          .filter(([k]) => k !== crop)
-          .map(([k, v]) => {
-            const isB = state.boostedCrops.includes(k);
-            return isB
-              ? `<span style="color:var(--boost-text);font-weight:700;">${escapeHtml(k)} ${v}</span>`
-              : `${escapeHtml(k)} ${v}`;
-          })
-          .join(', ');
-
-        const extraParts = [];
-        if (otherCrops) extraParts.push(`<span style="color:var(--text);font-weight:500;">${otherCrops}</span>`);
-        if (item.extra) extraParts.push(`<span style="color:var(--text-muted);">${escapeHtml(item.extra)}</span>`);
-        const extraHtml = extraParts.length > 0
-          ? extraParts.join(' <span style="color:#cbd5e1;margin:0 4px;">/</span> ')
-          : '<span style="color:var(--text-faint);">-</span>';
-
         const badges = [
-          renderBoostBadge(item.boostPct),
-          item.isSolo ? '<span class="badge badge-solo">단독</span>' : '',
-          item.isCustom ? '<span class="badge badge-custom">추가</span>' : ''
+          item.isBoosted ? '<span class="pill-badge pill-boost">+35%</span>' : '',
+          item.isSolo ? '<span class="pill-badge pill-solo">단독</span>' : ''
         ].join('');
 
-        const rowCls = item.isBoosted ? 'boost-row' : (item.isSolo ? 'solo-row' : '');
+        const others = getCropEntries(item.crops)
+          .filter(([c]) => c !== crop)
+          .map(([c, q]) => `<span class="crop-chip ${state.boostedCrops.includes(c) ? 'boosted' : ''}">${c} ${q}</span>`)
+          .join('');
+        const extraSpan = item.extra ? `<span class="extra-text">${escapeHtml(item.extra)}</span>` : '';
+        const otherCol = (others || extraSpan)
+          ? `<div class="crop-chips">${others}${extraSpan}</div>`
+          : '<span class="extra-text">-</span>';
 
         return `
-          <tr class="${rowCls}">
-            <td><span class="food-name">${escapeHtml(item.name)}${badges}</span></td>
-            <td class="align-right nowrap tabular">${item.cropQty}</td>
-            <td class="align-right nowrap tabular" style="color:var(--text-muted);">${formatDuration(item.minutes)}</td>
+          <tr class="${item.isSolo ? 'solo-row' : (item.isBoosted ? 'boost-row' : '')}">
+            <td><div class="food-cell"><span class="food-title">${escapeHtml(item.name)}</span>${badges}</div></td>
+            <td class="align-right nowrap tabular" style="font-weight: 600;">${item.cropQty}</td>
+            <td class="align-right nowrap tabular" style="color: var(--text-muted);">${formatDuration(item.minutes)}</td>
             <td class="align-right nowrap">${renderCoinCell(item.coin, item.effectiveCoin, item.isBoosted)}</td>
-            <td class="align-right nowrap tabular">
-              <span class="${getHeatClass(item.coinPerHour, item.isBoosted)}">${formatNum(item.coinPerHour, 1)}</span>
+            <td class="align-center nowrap tabular">
+              <span class="${getHourlyBadgeClass(item.hourlyCoin, item.isBoosted)}">${formatDec(item.hourlyCoin, 1)}</span>
             </td>
-            <td class="align-right nowrap tabular" style="font-weight:700;color:${item.isBoosted ? 'var(--boost-text)' : 'var(--steel)'};">${formatNum(item.coinPerCrop, 2)}</td>
-            <td class="nowrap" style="font-size:12px;">${extraHtml}</td>
+            <td class="align-right nowrap tabular" style="font-weight: 700; color: ${item.isBoosted ? 'var(--orange-dark)' : (item.isSolo ? 'var(--solo-text)' : 'var(--text-sub)')};">${formatDec(item.perCrop, 2)}</td>
+            <td class="nowrap">${otherCol}</td>
           </tr>
         `;
       }).join('');
@@ -2322,51 +2251,39 @@
     // 8. TAB 3: 보유 작물 계산기
     // =========================================================================
     function renderCalcInputs() {
-      const grid = document.getElementById('calc-inputs-grid');
-      const activeId = document.activeElement ? document.activeElement.id : null;
-
-      grid.innerHTML = CROPS.map(crop => {
+      document.getElementById('calc-inputs').innerHTML = CROPS.map(crop => {
         const boosted = state.boostedCrops.includes(crop);
-        const val = state.ownedCrops[crop] || '';
+        const val = state.ownedCrops[crop] || 0;
         return `
-          <div class="crop-input-box ${boosted ? 'boosted' : ''}">
-            <label for="calc-in-${crop}" class="crop-input-label">
+          <div class="calc-input-card ${boosted ? 'boosted' : ''}">
+            <div class="calc-input-head">
               <span>${crop}</span>
-              ${boosted ? '<span class="pill-boost-mini">+35%</span>' : ''}
-            </label>
-            <input id="calc-in-${crop}" class="tabular" type="number" min="0" max="999999" inputmode="numeric"
-              value="${val}" placeholder="0" oninput="onCalcInput('${crop}', this.value)" />
+              ${boosted ? '<span class="mini-boost-badge">+35%</span>' : ''}
+            </div>
+            <input
+              type="number"
+              min="0"
+              step="1"
+              class="num-input tabular"
+              value="${val === 0 ? '' : val}"
+              placeholder="0"
+              oninput="onOwnedChange('${crop}', this.value)"
+            />
           </div>
         `;
       }).join('');
-
-      if (activeId && activeId.startsWith('calc-in-')) {
-        const el = document.getElementById(activeId);
-        if (el) el.focus();
-      }
     }
 
-    function onCalcInput(crop, val) {
-      state.ownedCrops[crop] = Math.max(0, parseInt(val, 10) || 0);
-      renderCalcTab();
+    function onOwnedChange(crop, val) {
+      const n = Math.floor(Number(val));
+      state.ownedCrops[crop] = Number.isFinite(n) && n > 0 ? n : 0;
+      saveOwned();
+      renderCalcResults();
     }
 
-    function fillSampleCrops() {
-      const sample = { 밀: 36, 감자: 24, 옥수수: 36, 당근: 12, 토마토: 12, 양배추: 6, 고추: 18, 수박: 4, 단호박: 4, 파파이: 6 };
-      CROPS.forEach(c => {
-        state.ownedCrops[c] = sample[c] || 0;
-        const el = document.getElementById(`calc-in-${c}`);
-        if (el) el.value = state.ownedCrops[c];
-      });
-      renderCalcTab();
-    }
-
-    function resetCalcInputs() {
-      CROPS.forEach(c => {
-        state.ownedCrops[c] = 0;
-        const el = document.getElementById(`calc-in-${c}`);
-        if (el) el.value = '';
-      });
+    function resetOwnedCrops() {
+      CROPS.forEach(c => { state.ownedCrops[c] = 0; });
+      saveOwned();
       renderCalcTab();
     }
 
@@ -2375,380 +2292,348 @@
       document.querySelectorAll('[data-calcsort]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.calcsort === sortKey);
       });
-      renderCalcTab();
+      renderCalcResults();
     }
 
     function renderCalcTab() {
-      const noExtraOnly = document.getElementById('calc-no-extra-toggle').checked;
+      renderCalcInputs();
+      renderCalcResults();
+    }
+
+    function renderCalcResults() {
       const recipes = getAllRecipes();
       const craftable = [];
 
-      for (const r of recipes) {
-        if (noExtraOnly && r.extra && r.extra.trim()) continue;
-        const entries = Object.entries(r.crops || {});
-        if (entries.length === 0) continue;
-
-        let maxCraft = Infinity;
-        for (const [crop, req] of entries) {
-          const owned = state.ownedCrops[crop] || 0;
-          maxCraft = Math.min(maxCraft, Math.floor(owned / req));
+      recipes.forEach(r => {
+        const entries = getCropEntries(r.crops);
+        if (entries.length === 0) return;
+        let maxCnt = Infinity;
+        for (const [c, req] of entries) {
+          const can = Math.floor((state.ownedCrops[c] || 0) / req);
+          if (can < maxCnt) maxCnt = can;
         }
-
-        if (maxCraft > 0 && maxCraft !== Infinity) {
+        if (maxCnt > 0 && Number.isFinite(maxCnt)) {
           craftable.push({
             ...r,
-            maxCraft,
-            totalBaseCoin: maxCraft * r.coin,
-            totalEffectiveCoin: maxCraft * r.effectiveCoin,
-            totalMinutes: maxCraft * r.minutes
+            craftCount: maxCnt,
+            totalMinutes: r.minutes * maxCnt,
+            totalCoin: +(r.effectiveCoin * maxCnt).toFixed(1),
+            totalExtra: multiplyExtra(r.extra, maxCnt)
           });
         }
-      }
+      });
 
-      const emptyEl = document.getElementById('calc-empty');
-      const wrapEl = document.getElementById('calc-table-wrap');
-      const summaryEl = document.getElementById('calc-summary-cards');
+      const summaryEl = document.getElementById('calc-summary');
+      const tbody = document.getElementById('calc-table-body');
+      document.getElementById('calc-count').textContent = `${craftable.length}종`;
 
       if (craftable.length === 0) {
-        emptyEl.classList.remove('hidden');
-        wrapEl.classList.add('hidden');
         summaryEl.classList.add('hidden');
-        const hasAny = Object.values(state.ownedCrops).some(v => v > 0);
-        emptyEl.textContent = hasAny
-          ? '입력한 보유 작물로 제작 가능한 레시피가 없습니다.'
-          : '보유 중인 작물 수량을 입력하면 제작 가능한 레시피와 오늘의 시세가 반영된 예상 코인을 계산합니다.';
+        tbody.innerHTML = `<tr><td colspan="6" class="empty-cell">보유 작물 수량을 입력하면 제작 가능한 레시피가 표시됩니다.</td></tr>`;
         return;
       }
 
-      emptyEl.classList.add('hidden');
-      wrapEl.classList.remove('hidden');
-
-      const bestHour = craftable.reduce((best, cur) => (cur.coinPerHour > best.coinPerHour ? cur : best), craftable[0]);
-      const bestTotal = craftable.reduce((best, cur) => (cur.totalEffectiveCoin > best.totalEffectiveCoin ? cur : best), craftable[0]);
+      const bestHourly = [...craftable].sort((a, b) => (b.hourlyCoin - a.hourlyCoin) || (b.totalCoin - a.totalCoin))[0];
+      const bestTotal = [...craftable].sort((a, b) => (b.totalCoin - a.totalCoin) || (b.hourlyCoin - a.hourlyCoin))[0];
 
       summaryEl.classList.remove('hidden');
       summaryEl.innerHTML = `
-        <div class="summary-card emerald">
-          <div>
-            <div class="summary-eyebrow">최고 시간당 코인</div>
-            <div class="summary-name">
-              <span>${escapeHtml(bestHour.name)}</span>
-              ${renderBoostBadge(bestHour.boostPct)}
-            </div>
-            <div class="summary-meta tabular">
-              제작 가능 ${formatNum(bestHour.maxCraft)}개 · 총 ${formatDuration(bestHour.totalMinutes)} · 총 ${formatCoin(bestHour.totalEffectiveCoin)} 코인
-            </div>
+        <div class="summary-card teal">
+          <span class="summary-label">최고 시간당 코인 추천 레시피</span>
+          <div class="summary-title">
+            <span>${escapeHtml(bestHourly.name)}</span>
+            ${bestHourly.isBoosted ? '<span class="pill-badge pill-boost">+35%</span>' : ''}
           </div>
-          <div class="summary-metric tabular">
-            <div class="summary-metric-val">${formatNum(bestHour.coinPerHour, 1)}</div>
-            <div class="summary-metric-unit">코인/h</div>
+          <div class="summary-meta tabular">
+            <span>시간당 <strong>${formatDec(bestHourly.hourlyCoin, 1)} 코인/h</strong></span>
+            <span>제작 <strong>${bestHourly.craftCount}개</strong></span>
+            <span>총 획득 <strong>${formatCoin(bestHourly.totalCoin)} 코인</strong></span>
+            <span>소요 <strong>${formatDuration(bestHourly.totalMinutes)}</strong></span>
           </div>
         </div>
 
-        <div class="summary-card amber">
-          <div>
-            <div class="summary-eyebrow">최고 총 수익</div>
-            <div class="summary-name">
-              <span>${escapeHtml(bestTotal.name)}</span>
-              ${renderBoostBadge(bestTotal.boostPct)}
-            </div>
-            <div class="summary-meta tabular">
-              제작 가능 ${formatNum(bestTotal.maxCraft)}개 · 총 ${formatDuration(bestTotal.totalMinutes)} · ${formatNum(bestTotal.coinPerHour, 1)} 코인/h
-            </div>
+        <div class="summary-card orange">
+          <span class="summary-label">최고 총 수익 추천 레시피</span>
+          <div class="summary-title">
+            <span>${escapeHtml(bestTotal.name)}</span>
+            ${bestTotal.isBoosted ? '<span class="pill-badge pill-boost">+35%</span>' : ''}
           </div>
-          <div class="summary-metric tabular">
-            <div class="summary-metric-val">${formatCoin(bestTotal.totalEffectiveCoin)}</div>
-            <div class="summary-metric-unit">총 예상 코인</div>
+          <div class="summary-meta tabular">
+            <span>총 획득 <strong>${formatCoin(bestTotal.totalCoin)} 코인</strong></span>
+            <span>제작 <strong>${bestTotal.craftCount}개</strong></span>
+            <span>시간당 <strong>${formatDec(bestTotal.hourlyCoin, 1)} 코인/h</strong></span>
+            <span>소요 <strong>${formatDuration(bestTotal.totalMinutes)}</strong></span>
           </div>
         </div>
       `;
 
       craftable.sort((a, b) => {
-        if (state.calcSort === 'totalCoin') return (b.totalEffectiveCoin - a.totalEffectiveCoin) || (b.coinPerHour - a.coinPerHour);
-        return (b.coinPerHour - a.coinPerHour) || (b.totalEffectiveCoin - a.totalEffectiveCoin);
+        const diff = state.calcSort === 'totalCoin'
+          ? (b.totalCoin - a.totalCoin)
+          : (b.hourlyCoin - a.hourlyCoin);
+        if (Math.abs(diff) > 1e-9) return diff;
+        const sub = b.hourlyCoin - a.hourlyCoin;
+        if (Math.abs(sub) > 1e-9) return sub;
+        return a.name.localeCompare(b.name, 'ko');
       });
 
-      document.getElementById('calc-table-body').innerHTML = craftable.map(item => {
+      tbody.innerHTML = craftable.map(item => {
         const badges = [
-          renderBoostBadge(item.boostPct),
-          item.id === bestTotal.id ? '<span class="badge badge-solo">최고 수익</span>' : '',
-          item.isCustom ? '<span class="badge badge-custom">추가</span>' : ''
+          item.isBoosted ? '<span class="pill-badge pill-boost">+35%</span>' : '',
+          item.isSolo ? '<span class="pill-badge pill-solo">단독</span>' : ''
         ].join('');
-
-        const extraHtml = item.extra
-          ? `<span style="color:var(--text);font-weight:600;">${escapeHtml(scaleExtraMaterials(item.extra, item.maxCraft))}</span> <span style="color:var(--text-faint);font-size:11px;">(개당 ${escapeHtml(item.extra)})</span>`
-          : '<span style="color:var(--text-faint);">-</span>';
 
         return `
           <tr class="${item.isBoosted ? 'boost-row' : ''}">
-            <td><span class="food-name">${escapeHtml(item.name)}${badges}</span></td>
-            <td class="align-right nowrap tabular" style="font-weight:700;">${formatNum(item.maxCraft)}개</td>
-            <td class="align-right nowrap tabular" style="color:var(--text-muted);">${formatDuration(item.totalMinutes)}</td>
-            <td class="align-right nowrap">${renderCoinCell(item.totalBaseCoin, item.totalEffectiveCoin, item.isBoosted)}</td>
-            <td class="align-right nowrap tabular">
-              <span class="${getHeatClass(item.coinPerHour, item.isBoosted)}">${formatNum(item.coinPerHour, 1)}</span>
+            <td><div class="food-cell"><span class="food-title">${escapeHtml(item.name)}</span>${badges}</div></td>
+            <td class="align-right nowrap tabular" style="font-weight: 700;">${item.craftCount.toLocaleString('ko-KR')}개</td>
+            <td class="align-right nowrap tabular" style="color: var(--text-muted);">${formatDuration(item.totalMinutes)}</td>
+            <td class="align-right nowrap tabular" style="font-weight: 800; color: ${item.isBoosted ? 'var(--orange-dark)' : 'var(--text)'};">${formatCoin(item.totalCoin)}</td>
+            <td class="align-center nowrap tabular">
+              <span class="${getHourlyBadgeClass(item.hourlyCoin, item.isBoosted)}">${formatDec(item.hourlyCoin, 1)}</span>
             </td>
-            <td class="nowrap" style="font-size:12px;">${extraHtml}</td>
+            <td class="nowrap extra-text">${escapeHtml(item.totalExtra)}</td>
           </tr>
         `;
       }).join('');
     }
 
     // =========================================================================
-    // 9. 음식 추가 / 수정 / 삭제 모달
+    // 9. 음식 추가 / 수정 / 삭제 & 기본 42종 복원 모달
     // =========================================================================
-    function renderModalCropInputs(cropsObj = {}) {
-      document.getElementById('modal-crops-grid').innerHTML = CROPS.map(crop => `
-        <div class="crop-input-box" style="padding:6px 8px;">
-          <label for="mc-${crop}" style="font-size:12px;font-weight:600;">${crop}</label>
-          <input id="mc-${crop}" class="tabular" type="number" min="0" max="9999" step="1"
-            value="${cropsObj[crop] || ''}" placeholder="0" style="width:46px;font-size:13px;" />
+    function renderModalCrops(map = {}) {
+      document.getElementById('modal-crop-grid').innerHTML = CROPS.map(c => `
+        <div class="modal-crop-cell">
+          <span>${c}</span>
+          <input type="number" min="0" step="1" data-mcrop="${c}" class="num-input tabular" value="${map[c] || ''}" placeholder="0" />
         </div>
       `).join('');
     }
 
+    function setTimeMode(mode) {
+      const input = document.getElementById('f-time');
+      const cur = Number(input.value);
+      if (state.timeMode !== mode && Number.isFinite(cur) && cur > 0) {
+        input.value = mode === 'min'
+          ? Math.round(cur * MINUTES_PER_WORK * 10) / 10
+          : Math.round((cur / MINUTES_PER_WORK) * 100) / 100;
+      }
+      state.timeMode = mode;
+      document.getElementById('mode-work').classList.toggle('active', mode === 'work');
+      document.getElementById('mode-min').classList.toggle('active', mode === 'min');
+      input.placeholder = mode === 'work' ? '예: 12' : '예: 180';
+      updateModalPreview();
+    }
+
+    function updateModalPreview() {
+      const coin = Number(document.getElementById('f-coin').value);
+      const rawT = Number(document.getElementById('f-time').value);
+      const mins = state.timeMode === 'work' ? rawT * MINUTES_PER_WORK : rawT;
+
+      const pvTime = document.getElementById('pv-time');
+      const pvHourly = document.getElementById('pv-hourly');
+      const pvBCoin = document.getElementById('pv-boost-coin');
+      const pvBHourly = document.getElementById('pv-boost-hourly');
+
+      if (!Number.isFinite(mins) || mins <= 0) {
+        pvTime.textContent = '-';
+        pvHourly.textContent = '-';
+        pvBHourly.textContent = '-';
+      } else {
+        pvTime.textContent = formatDuration(mins);
+        if (Number.isFinite(coin) && coin > 0) {
+          const hrs = mins / 60;
+          const bCoin = +(coin * BOOST_MULT).toFixed(1);
+          pvHourly.textContent = `${formatDec(coin / hrs, 1)} 코인/h`;
+          pvBHourly.textContent = `${formatDec(bCoin / hrs, 1)} 코인/h`;
+        } else {
+          pvHourly.textContent = '-';
+          pvBHourly.textContent = '-';
+        }
+      }
+
+      pvBCoin.textContent = Number.isFinite(coin) && coin > 0
+        ? `${formatCoin(+(coin * BOOST_MULT).toFixed(1))} 코인`
+        : '-';
+    }
+
     function openRecipeModal(editId = null) {
       state.editingId = editId;
-      document.getElementById('form-error').classList.add('hidden');
+      state.timeMode = 'work';
+      document.getElementById('mode-work').classList.add('active');
+      document.getElementById('mode-min').classList.remove('active');
+      document.getElementById('form-err').classList.add('hidden');
 
-      const titleEl = document.getElementById('recipe-modal-title');
-      const submitBtn = document.getElementById('recipe-submit-btn');
+      const title = document.getElementById('recipe-modal-title');
+      const delBtn = document.getElementById('btn-modal-delete');
+      const fName = document.getElementById('f-name');
+      const fCoin = document.getElementById('f-coin');
+      const fTime = document.getElementById('f-time');
+      const fExtra = document.getElementById('f-extra');
 
       if (editId) {
         const target = getAllRecipes().find(r => r.id === editId);
         if (!target) return;
-        titleEl.textContent = target.isCustom ? '추가한 음식 수정' : '기본 음식 수정';
-        submitBtn.textContent = '수정 저장';
-        document.getElementById('f-name').value = target.name;
-        document.getElementById('f-coin').value = target.coin;
-        document.getElementById('f-extra').value = target.extra || '';
-
-        const workVal = target.minutes / 15;
-        if (Math.abs(workVal * 2 - Math.round(workVal * 2)) < 1e-6) {
-          setTimeInputMode('work', false);
-          document.getElementById('f-time').value = cleanDecimal(workVal);
-        } else {
-          setTimeInputMode('min', false);
-          document.getElementById('f-time').value = cleanDecimal(target.minutes);
-        }
-        renderModalCropInputs(target.crops || {});
+        title.textContent = '음식 수정';
+        delBtn.classList.remove('hidden');
+        fName.value = target.name;
+        fCoin.value = target.coin;
+        fTime.value = Math.round(target.work * 100) / 100;
+        fExtra.value = target.extra;
+        renderModalCrops(target.crops);
       } else {
-        titleEl.textContent = '새 음식 추가';
-        submitBtn.textContent = '저장하기';
-        document.getElementById('recipe-form').reset();
-        setTimeInputMode('work', false);
-        renderModalCropInputs({});
+        title.textContent = '음식 추가';
+        delBtn.classList.add('hidden');
+        fName.value = '';
+        fCoin.value = '';
+        fTime.value = '';
+        fExtra.value = '';
+        renderModalCrops({});
       }
 
       updateModalPreview();
-      document.getElementById('recipe-modal-backdrop').classList.remove('hidden');
-      setTimeout(() => document.getElementById('f-name').focus(), 30);
+      document.getElementById('recipe-modal').classList.remove('hidden');
+      fName.focus();
     }
 
     function closeRecipeModal() {
-      document.getElementById('recipe-modal-backdrop').classList.add('hidden');
+      document.getElementById('recipe-modal').classList.add('hidden');
       state.editingId = null;
     }
 
-    function setTimeInputMode(mode, convertCurrent = true) {
-      const prevMode = state.timeInputMode;
-      const input = document.getElementById('f-time');
-      const curVal = parseFloat(input.value);
-
-      state.timeInputMode = mode;
-      document.getElementById('mode-work').classList.toggle('active', mode === 'work');
-      document.getElementById('mode-min').classList.toggle('active', mode === 'min');
-      input.placeholder = mode === 'work' ? '예: 6 (90분)' : '예: 90 (1시간 30분)';
-
-      if (convertCurrent && prevMode !== mode && !isNaN(curVal) && curVal > 0) {
-        input.value = mode === 'min' ? cleanDecimal(curVal * 15) : cleanDecimal(curVal / 15);
-      }
-      updateModalPreview();
-    }
-
-    function getModalMinutes() {
-      const val = parseFloat(document.getElementById('f-time').value);
-      if (isNaN(val) || val <= 0) return 0;
-      return state.timeInputMode === 'work' ? val * 15 : val;
-    }
-
-    function updateModalPreview() {
-      const coin = parseFloat(document.getElementById('f-coin').value);
-      const minutes = getModalMinutes();
-
-      const durEl = document.getElementById('preview-duration');
-      const rateEl = document.getElementById('preview-rate');
-      const boostEl = document.getElementById('preview-boost');
-
-      durEl.textContent = minutes > 0 ? `${formatDuration(minutes)} (${cleanDecimal(minutes)}분)` : '-';
-
-      if (minutes > 0 && !isNaN(coin) && coin > 0) {
-        const baseRate = coin / (minutes / 60);
-        const boostCoin = coin * 1.35;
-        const boostRate = boostCoin / (minutes / 60);
-        rateEl.textContent = `${formatNum(baseRate, 1)} 코인/h`;
-        boostEl.textContent = `${formatCoin(boostCoin)}코인 (${formatNum(boostRate, 1)}/h)`;
-      } else {
-        rateEl.textContent = '-';
-        boostEl.textContent = '-';
-      }
-    }
-
-    function submitRecipeForm(e) {
+    function saveRecipeForm(e) {
       e.preventDefault();
-      const errEl = document.getElementById('form-error');
+      const errEl = document.getElementById('form-err');
       const name = document.getElementById('f-name').value.trim();
-      const coin = parseFloat(document.getElementById('f-coin').value);
-      const minutes = getModalMinutes();
+      const coin = Number(document.getElementById('f-coin').value);
+      const rawT = Number(document.getElementById('f-time').value);
       const extra = document.getElementById('f-extra').value.trim();
+      const minutes = state.timeMode === 'work' ? rawT * MINUTES_PER_WORK : rawT;
 
-      if (!name) {
-        errEl.textContent = '음식명을 입력해주세요.';
-        errEl.classList.remove('hidden');
-        return;
-      }
-      if (isNaN(coin) || coin <= 0) {
-        errEl.textContent = '코인은 0보다 큰 숫자를 입력해주세요.';
-        errEl.classList.remove('hidden');
-        return;
-      }
-      if (minutes <= 0) {
-        errEl.textContent = '소요 시간은 0보다 큰 값을 입력해주세요.';
+      if (!name || !Number.isFinite(coin) || coin <= 0 || !Number.isFinite(minutes) || minutes <= 0) {
+        errEl.textContent = '음식명, 기본 판매 코인, 소요 시간을 올바르게 입력해 주세요.';
         errEl.classList.remove('hidden');
         return;
       }
 
       const crops = {};
-      CROPS.forEach(crop => {
-        const v = parseInt(document.getElementById(`mc-${crop}`).value, 10);
-        if (!isNaN(v) && v > 0) crops[crop] = v;
+      document.querySelectorAll('[data-mcrop]').forEach(el => {
+        const q = Math.floor(Number(el.value));
+        if (Number.isFinite(q) && q > 0) crops[el.dataset.mcrop] = q;
       });
 
-      const payload = {
-        name,
-        coin,
-        minutes: Math.round(minutes * 100) / 100,
-        crops,
-        extra
-      };
+      const payload = { name, coin, minutes, work: minutes / MINUTES_PER_WORK, crops, extra };
 
       if (state.editingId) {
-        if (state.editingId.startsWith('def_')) {
+        const isDef = DEFAULT_RECIPES.some(r => r.id === state.editingId);
+        if (isDef) {
           state.editedDefaults[state.editingId] = payload;
-          showToast(`'${name}' 레시피가 수정되었습니다.`);
         } else {
           const idx = state.customRecipes.findIndex(r => r.id === state.editingId);
-          if (idx !== -1) {
-            state.customRecipes[idx] = { ...state.customRecipes[idx], ...payload };
-            showToast(`'${name}' 레시피가 수정되었습니다.`);
-          }
+          if (idx >= 0) state.customRecipes[idx] = { ...state.customRecipes[idx], ...payload };
         }
+        showToast(`'${name}' 레시피를 수정했습니다.`);
       } else {
-        state.customRecipes.push({
-          id: `custom_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-          ...payload
-        });
-        showToast(`'${name}' 레시피가 추가되었습니다.`);
+        state.customRecipes.push({ id: `custom-${Date.now()}`, ...payload });
+        showToast(`'${name}' 레시피를 추가했습니다.`);
       }
 
-      saveRecipesData();
+      saveRecipes();
       closeRecipeModal();
-      renderEverything();
+      renderAll();
     }
 
-    // =========================================================================
-    // 10. 인앱 확인 다이얼로그 (삭제 / 복원 / 초기화)
-    // =========================================================================
-    function openConfirmModal(title, message, okLabel, onConfirm) {
+    function openConfirmModal(title, msg, okLabel, fn) {
       document.getElementById('confirm-title').textContent = title;
-      document.getElementById('confirm-message').textContent = message;
-      document.getElementById('confirm-ok-btn').textContent = okLabel;
-      state.confirmAction = onConfirm;
-      document.getElementById('confirm-modal-backdrop').classList.remove('hidden');
+      document.getElementById('confirm-msg').textContent = msg;
+      document.getElementById('confirm-ok').textContent = okLabel;
+      state.confirmFn = fn;
+      document.getElementById('confirm-modal').classList.remove('hidden');
     }
 
     function closeConfirmModal() {
-      document.getElementById('confirm-modal-backdrop').classList.add('hidden');
-      state.confirmAction = null;
+      document.getElementById('confirm-modal').classList.add('hidden');
+      state.confirmFn = null;
     }
 
-    function requestDeleteCustom(id) {
-      const target = state.customRecipes.find(r => r.id === id);
+    function executeConfirm() {
+      const fn = state.confirmFn;
+      closeConfirmModal();
+      if (typeof fn === 'function') fn();
+    }
+
+    function requestDeleteEditing() {
+      const id = state.editingId;
+      const target = getAllRecipes().find(r => r.id === id);
       if (!target) return;
+
       openConfirmModal(
-        '추가한 음식 삭제',
+        '레시피 삭제',
         `'${target.name}' 레시피를 삭제하시겠습니까?`,
         '삭제',
         () => {
-          state.customRecipes = state.customRecipes.filter(r => r.id !== id);
-          saveRecipesData();
-          renderEverything();
-          showToast(`'${target.name}' 레시피가 삭제되었습니다.`);
+          const isDef = DEFAULT_RECIPES.some(r => r.id === id);
+          if (isDef) {
+            if (!state.deletedDefaultIds.includes(id)) state.deletedDefaultIds.push(id);
+            delete state.editedDefaults[id];
+          } else {
+            state.customRecipes = state.customRecipes.filter(r => r.id !== id);
+          }
+          saveRecipes();
+          closeRecipeModal();
+          renderAll();
+          showToast(`'${target.name}' 레시피를 삭제했습니다.`);
         }
       );
     }
 
-    function requestRevertDefault(id) {
-      const orig = DEFAULT_RECIPES.find(r => r.id === id);
-      if (!orig) return;
+    function requestResetDefaults() {
       openConfirmModal(
-        '기본값 복원',
-        `'${orig.name}' 레시피의 수정 내용을 되돌리고 원래 값으로 복원하시겠습니까?`,
+        '기본 42종 복원',
+        '추가·수정·삭제한 내용을 모두 초기화하고 기본 42종 레시피로 복원하시겠습니까?',
         '복원',
-        () => {
-          delete state.editedDefaults[id];
-          saveRecipesData();
-          renderEverything();
-          showToast(`'${orig.name}' 레시피가 기본값으로 복원되었습니다.`);
-        }
-      );
-    }
-
-    function requestResetData() {
-      const customCount = state.customRecipes.length;
-      const editCount = Object.keys(state.editedDefaults).length;
-      openConfirmModal(
-        '기본 34종으로 초기화',
-        `추가한 음식 ${customCount}개와 수정한 기본 음식 ${editCount}개를 모두 초기화하시겠습니까?`,
-        '초기화',
         () => {
           state.customRecipes = [];
           state.editedDefaults = {};
-          saveRecipesData();
-          renderEverything();
-          showToast('기본 34종 레시피로 초기화되었습니다.');
+          state.deletedDefaultIds = [];
+          saveRecipes();
+          closeRecipeModal();
+          renderAll();
+          showToast('기본 42종 레시피로 복원했습니다.');
         }
       );
     }
 
-    function onBackdropClick(e, type) {
-      if (e.target !== e.currentTarget) return;
-      if (type === 'recipe') closeRecipeModal();
-      if (type === 'confirm') closeConfirmModal();
+    function onBackdropClick(e, modalId) {
+      if (e.target.id === modalId) {
+        if (modalId === 'recipe-modal') closeRecipeModal();
+        if (modalId === 'confirm-modal') closeConfirmModal();
+      }
     }
 
-    document.getElementById('confirm-ok-btn').addEventListener('click', () => {
-      if (typeof state.confirmAction === 'function') {
-        const fn = state.confirmAction;
-        closeConfirmModal();
-        fn();
-      }
-    });
-
-    window.addEventListener('keydown', e => {
+    document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
-        closeRecipeModal();
         closeConfirmModal();
+        closeRecipeModal();
       }
     });
 
     // =========================================================================
-    // 11. 초기화
+    // 10. 렌더링 초기화
     // =========================================================================
-    window.addEventListener('DOMContentLoaded', () => {
-      loadPersistedState();
-      renderEverything();
-    });
+    function renderActiveTab() {
+      if (state.activeTab === 'all') renderAllTab();
+      else if (state.activeTab === 'crop') renderCropTab();
+      else if (state.activeTab === 'calc') renderCalcTab();
+    }
+
+    function renderAll() {
+      renderHeaderAndBoost();
+      renderActiveTab();
+    }
+
+    loadState();
+    renderAll();
   </script>
 </body>
 </html>
