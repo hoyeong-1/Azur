@@ -1814,15 +1814,15 @@
     };
 
     const STORAGE_KEYS = {
-      recipes: 'ap_recipes_v2',
+      recipes: 'ap_recipes_v3',
       boost: 'ap_boosted_v2',
       owned: 'ap_owned_v2'
     };
 
     const DEFAULT_RECIPES = [
-      { id: 'def-1', name: '옥수수 팬케이크', crops: { 밀: 6, 옥수수: 6 }, work: 4.5, coin: 113, extra: '' },
-      { id: 'def-2', name: '팝콘', crops: { 옥수수: 6 }, work: 3, coin: 75, extra: '' },
-      { id: 'def-3', name: '새고기 케밥', crops: { 옥수수: 4 }, work: 2, coin: 65, extra: '새고기 1' },
+      { id: 'def-1', name: '옥수수 팬케이크', crops: { 밀: 6, 옥수수: 6 }, work: 4.5, coin: 84, extra: '' },
+      { id: 'def-2', name: '팝콘', crops: { 옥수수: 6 }, work: 3, coin: 56, extra: '' },
+      { id: 'def-3', name: '새고기 케밥', crops: { 옥수수: 4 }, work: 2, coin: 48, extra: '새고기 1' },
       { id: 'def-4', name: '자이언트 숯불 바비큐', crops: { 감자: 2 }, work: 2, coin: 60, extra: '고기 2' },
       { id: 'def-5', name: '달콤 절임반찬', crops: { 당근: 6 }, work: 4.5, coin: 83, extra: '설탕 1' },
       { id: 'def-6', name: '당근 갈비탕', crops: { 당근: 4 }, work: 3, coin: 81, extra: '우유 1 고기 2' },
@@ -1831,36 +1831,36 @@
       { id: 'def-9', name: '듀오 파파이 캔디', crops: { 수박: 2, 단호박: 2, 파파이: 2 }, work: 19, coin: 350, extra: '설탕 1' },
       { id: 'def-10', name: '우정 삼색경단', crops: { 밀: 4 }, work: 1, coin: 21, extra: '우유 1' },
       { id: 'def-11', name: '루루카표 영양식', crops: { 당근: 2 }, work: 1.5, coin: 46, extra: '고기 1 호손베리 3' },
-      { id: 'def-12', name: '성림자 비건 완자', crops: { 감자: 1, 토마토: 1, 고추: 1 }, work: 4.5, coin: 113, extra: '' },
-      { id: 'def-13', name: '토마토청', crops: { 토마토: 2 }, work: 4, coin: 103, extra: '꿀 1' },
+      { id: 'def-12', name: '성림자 비건 완자', crops: { 감자: 1, 토마토: 1, 고추: 1 }, work: 4.5, coin: 84, extra: '' },
+      { id: 'def-13', name: '토마토청', crops: { 토마토: 2 }, work: 4, coin: 76, extra: '꿀 1' },
       { id: 'def-14', name: '허니소스 반달 감자', crops: { 감자: 4 }, work: 4, coin: 76, extra: '꿀 1' },
       { id: 'def-15', name: '보보파이', crops: { 밀: 4 }, work: 1, coin: 18, extra: '' },
       { id: 'def-16', name: '크림 매쉬드 포테이토', crops: { 감자: 12 }, work: 12, coin: 365, extra: '우유 2' },
       { id: 'def-17', name: '반달 고기 스튜', crops: { 감자: 12 }, work: 12, coin: 385, extra: '고기 2' },
       { id: 'def-18', name: '매운 감자 튀김', crops: { 감자: 4, 고추: 6 }, work: 13, coin: 350, extra: '' },
       { id: 'def-19', name: '샤루루퐁 꼬치구이', crops: { 고추: 6 }, work: 9, coin: 298, extra: '꿀 1 고기 2' },
-      { id: 'def-20', name: '밀밭 파이', crops: { 옥수수: 18, 토마토: 4 }, work: 13, coin: 507, extra: '고기 2' },
-      { id: 'def-21', name: '통통 호박빵', crops: { 옥수수: 12, 단호박: 2 }, work: 14, coin: 497, extra: '우유 1 고기 2' },
-      { id: 'def-22', name: '럭키 디저트', crops: { 옥수수: 18, 토마토: 2 }, work: 11, coin: 421, extra: '설탕 1' },
+      { id: 'def-20', name: '밀밭 파이', crops: { 옥수수: 18, 토마토: 4 }, work: 13, coin: 376, extra: '고기 2' },
+      { id: 'def-21', name: '통통 호박빵', crops: { 옥수수: 12, 단호박: 2 }, work: 14, coin: 368, extra: '우유 1 고기 2' },
+      { id: 'def-22', name: '럭키 디저트', crops: { 옥수수: 18, 토마토: 2 }, work: 11, coin: 313, extra: '설탕 1' },
       { id: 'def-23', name: '육즙 스튜', crops: { 고추: 6 }, work: 9, coin: 308, extra: '제비꽃 1' },
       { id: 'def-24', name: '스피드런', crops: { 고추: 6 }, work: 9, coin: 298, extra: '새고기 2 꿀 1' },
       { id: 'def-25', name: '칠리칠리 호손베리', crops: { 고추: 8 }, work: 12, coin: 338, extra: '호손베리 2 꿀 1' },
-      { id: 'def-26', name: '풍성한 곡창', crops: { 밀: 4, 감자: 4, 옥수수: 4, 단호박: 2 }, work: 15, coin: 405, extra: '' },
+      { id: 'def-26', name: '풍성한 곡창', crops: { 밀: 4, 감자: 4, 옥수수: 4, 단호박: 2 }, work: 15, coin: 300, extra: '' },
       { id: 'def-27', name: '황금밀 우유', crops: { 밀: 2, 감자: 3 }, work: 3.5, coin: 106, extra: '설탕 2 우유 2' },
       { id: 'def-28', name: '황금 밀빵', crops: { 밀: 18 }, work: 4.5, coin: 135, extra: '' },
       { id: 'def-29', name: '에그롤', crops: { 밀: 18 }, work: 4.5, coin: 140, extra: '소금 1 알 1' },
-      { id: 'def-30', name: '토마토소스 스테이크', crops: { 토마토: 6 }, work: 12, coin: 520, extra: '고기 2' },
-      { id: 'def-31', name: '계란빵', crops: { 밀: 6, 토마토: 6 }, work: 13.5, coin: 410, extra: '알 2 제비꽃 1' },
+      { id: 'def-30', name: '토마토소스 스테이크', crops: { 토마토: 6 }, work: 12, coin: 385, extra: '고기 2' },
+      { id: 'def-31', name: '계란빵', crops: { 밀: 6, 토마토: 6 }, work: 13.5, coin: 304, extra: '알 2 제비꽃 1' },
       { id: 'def-32', name: '하베스트 파이', crops: { 밀: 18, 단호박: 2 }, work: 12.5, coin: 296, extra: '설탕 1' },
       { id: 'def-33', name: '파파이 쿠키', crops: { 밀: 18, 파파이: 6 }, work: 13.5, coin: 316, extra: '설탕 1' },
       { id: 'def-34', name: '하루 숙성 황금 밀', crops: { 밀: 4, 파파이: 3 }, work: 5.5, coin: 160, extra: '우유 2' },
-      { id: 'def-35', name: '토마토 주스', crops: { 토마토: 6, 고추: 6 }, work: 21, coin: 1025, extra: '설탕 1' },
-      { id: 'def-36', name: '토마토 미트볼', crops: { 토마토: 6, 양배추: 4 }, work: 16, coin: 823, extra: '소금 2 고기 5' },
-      { id: 'def-37', name: '토마토 스파게티', crops: { 밀: 18, 토마토: 6 }, work: 16.5, coin: 827, extra: '제비꽃 1 우유 1' },
-      { id: 'def-38', name: '수확 축제', crops: { 밀: 12, 토마토: 6, 양배추: 4 }, work: 19, coin: 900, extra: '새고기 2' },
-      { id: 'def-39', name: '잭 오 랜턴 케이크', crops: { 밀: 6, 옥수수: 6, 단호박: 2 }, work: 12.5, coin: 482, extra: '알 1' },
-      { id: 'def-40', name: '진주 매쉬드 포테이토', crops: { 감자: 18, 옥수수: 18 }, work: 27, coin: 1317, extra: '우유 1' },
-      { id: 'def-41', name: '따뜻한 스튜', crops: { 옥수수: 6, 토마토: 12, 양배추: 2, 고추: 6 }, work: 38, coin: 3024, extra: '' },
+      { id: 'def-35', name: '토마토 주스', crops: { 토마토: 6, 고추: 6 }, work: 21, coin: 759, extra: '설탕 1' },
+      { id: 'def-36', name: '토마토 미트볼', crops: { 토마토: 6, 양배추: 4 }, work: 16, coin: 610, extra: '소금 2 고기 5' },
+      { id: 'def-37', name: '토마토 스파게티', crops: { 밀: 18, 토마토: 6 }, work: 16.5, coin: 613, extra: '제비꽃 1 우유 1' },
+      { id: 'def-38', name: '수확 축제', crops: { 밀: 12, 토마토: 6, 양배추: 4 }, work: 19, coin: 667, extra: '새고기 2' },
+      { id: 'def-39', name: '잭 오 랜턴 케이크', crops: { 밀: 6, 옥수수: 6, 단호박: 2 }, work: 12.5, coin: 357, extra: '알 1' },
+      { id: 'def-40', name: '진주 매쉬드 포테이토', crops: { 감자: 18, 옥수수: 18 }, work: 27, coin: 976, extra: '우유 1' },
+      { id: 'def-41', name: '따뜻한 스튜', crops: { 옥수수: 6, 토마토: 12, 양배추: 2, 고추: 6 }, work: 38, coin: 2240, extra: '' },
       { id: 'def-42', name: '햄 샌드위치', crops: { 밀: 18, 감자: 12, 파파이: 12 }, work: 34.5, coin: 2829, extra: '고기 1' }
     ];
 
@@ -1964,9 +1964,9 @@
       const hours = minutes / 60;
       const baseCoin = Number(raw.coin || 0);
 
-      // 시세 상승: 선택된 작물 1종 이상 포함 시 1회(+35%)만 적용 (중복 불가)
+      // 시세 상승: 선택된 작물 1종 이상 포함 시 1회(+35%)만 적용 (중복 불가, 정수 반올림)
       const isBoosted = state.boostedCrops.some(c => (crops[c] || 0) > 0);
-      const effectiveCoin = isBoosted ? +(baseCoin * BOOST_MULT).toFixed(1) : baseCoin;
+      const effectiveCoin = isBoosted ? Math.round(baseCoin * BOOST_MULT) : baseCoin;
       const hourlyCoin = hours > 0 ? effectiveCoin / hours : 0;
 
       return {
@@ -2006,11 +2006,7 @@
     function formatCoin(val) {
       const n = Number(val);
       if (!Number.isFinite(n)) return '-';
-      const rounded = Math.round(n * 10) / 10;
-      if (Math.abs(rounded - Math.round(rounded)) < 1e-9) {
-        return Math.round(rounded).toLocaleString('ko-KR');
-      }
-      return rounded.toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      return Math.round(n).toLocaleString('ko-KR');
     }
 
     function formatDec(val, digits = 1) {
@@ -2497,7 +2493,7 @@
             ...r,
             craftCount: maxCnt,
             totalMinutes: r.minutes * maxCnt,
-            totalCoin: +(r.effectiveCoin * maxCnt).toFixed(1),
+            totalCoin: Math.round(r.effectiveCoin * maxCnt),
             totalExtra: multiplyExtra(r.extra, maxCnt)
           });
         }
@@ -2663,7 +2659,7 @@
       pvTime.textContent = formatDuration(mins);
       if (Number.isFinite(coin) && coin > 0) {
         const hrs = mins / 60;
-        const bCoin = +(coin * BOOST_MULT).toFixed(1);
+        const bCoin = Math.round(coin * BOOST_MULT);
         pvHourly.textContent = `${formatDec(coin / hrs, 1)} 코인/h`;
         pvBHourly.textContent = `${formatCoin(bCoin)} (${formatDec(bCoin / hrs, 1)}/h)`;
       } else {
