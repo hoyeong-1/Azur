@@ -1110,6 +1110,31 @@
       border-color: var(--orange-border);
     }
 
+    .calc-input-card.extra-limited {
+      background: #F0FDFA;
+      border-color: #99F6E4;
+    }
+
+    .calc-sub-section {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid #F1F5F9;
+    }
+
+    .calc-sub-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .calc-sub-hint {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
     .calc-input-head {
       display: flex;
       align-items: center;
@@ -1832,6 +1857,14 @@
           </div>
         </div>
         <div id="calc-inputs" class="calc-grid"></div>
+
+        <div class="calc-sub-section">
+          <div class="calc-sub-head">
+            <h3 class="card-head-title" style="font-size: 13px;">보유 추가 재료 입력</h3>
+            <span class="calc-sub-hint">비워두면 무제한 · 숫자 입력 시(0 포함) 해당 수량으로 제한</span>
+          </div>
+          <div id="calc-extra-inputs" class="calc-grid"></div>
+        </div>
       </div>
 
       <div id="calc-opt-section" class="card opt-card"></div>
@@ -1966,6 +1999,7 @@
     // 1. 상수 & 작물당 소요 시간(분) & 기본 42종 레시피
     // =========================================================================
     const CROPS = ['밀', '감자', '옥수수', '당근', '토마토', '양배추', '고추', '수박', '단호박', '파파이'];
+    const DEFAULT_EXTRA_ORDER = ['고기', '새고기', '우유', '알', '설탕', '꿀', '소금', '제비꽃', '호손베리'];
     const MINUTES_PER_WORK = 15;
     const BOOST_MULT = 1.35;
 
@@ -1986,7 +2020,8 @@
     const STORAGE_KEYS = {
       recipes: 'ap_recipes_v4',
       boost: 'ap_boosted_v2',
-      owned: 'ap_owned_v2'
+      owned: 'ap_owned_v2',
+      ownedExtras: 'ap_owned_extras_v1'
     };
 
     const DEFAULT_RECIPES = [
@@ -2049,6 +2084,7 @@
       selectedCrop: '밀',
       cropSort: 'hourly',
       ownedCrops: Object.fromEntries(CROPS.map(c => [c, 0])),
+      ownedExtras: {}, // 키가 없거나 null이면 무제한, 0 이상 정수면 해당 수량으로 제한
       calcSort: 'hourly',
       calcBoostedOnly: false,
       editingId: null,
@@ -2090,6 +2126,21 @@
           }
         }
       } catch (e) { console.error(e); }
+
+      try {
+        const rawE = localStorage.getItem(STORAGE_KEYS.ownedExtras);
+        if (rawE) {
+          const obj = JSON.parse(rawE);
+          if (obj && typeof obj === 'object') {
+            Object.entries(obj).forEach(([k, val]) => {
+              if (val !== null && val !== undefined && String(val).trim() !== '') {
+                const v = Math.floor(Number(val));
+                if (Number.isFinite(v) && v >= 0) state.ownedExtras[k] = v;
+              }
+            });
+          }
+        }
+      } catch (e) { console.error(e); }
     }
 
     function saveRecipes() {
@@ -2110,14 +2161,18 @@
       try { localStorage.setItem(STORAGE_KEYS.owned, JSON.stringify(state.ownedCrops)); } catch (e) { console.error(e); }
     }
 
+    function saveOwnedExtras() {
+      try { localStorage.setItem(STORAGE_KEYS.ownedExtras, JSON.stringify(state.ownedExtras)); } catch (e) { console.error(e); }
+    }
+
     // =========================================================================
-    // 4. 데이터 계산 및 포맷팅 유틸리티
+    // 4. 데이터 가공 & 포맷 유틸리티
     // =========================================================================
-    function getCropEntries(cropsObj) {
-      if (!cropsObj || typeof cropsObj !== 'object') return [];
+    function getCropEntries(crops) {
+      if (!crops || typeof crops !== 'object') return [];
       return CROPS
-        .map(c => [c, Number(cropsObj[c] || 0)])
-        .filter(([, qty]) => qty > 0);
+        .map(c => [c, Number(crops[c] || 0)])
+        .filter(([, qty]) => Number.isFinite(qty) && qty > 0);
     }
 
     function enrichRecipe(raw, isCustom) {
@@ -2239,6 +2294,38 @@
         }
       }
       return out.join(' ');
+    }
+
+    // 추가 재료 문자열("고기 2 제비꽃 1")을 { 고기: 2, 제비꽃: 1 } 맵으로 파싱
+    function parseExtraMap(extraStr) {
+      const map = {};
+      if (!extraStr || typeof extraStr !== 'string') return map;
+      const tokens = extraStr.trim().split(/\s+/).filter(Boolean);
+      for (let i = 0; i < tokens.length; i++) {
+        const cur = tokens[i];
+        const next = tokens[i + 1];
+        if (next !== undefined && /^\d+(\.\d+)?$/.test(next)) {
+          const qty = Number(next);
+          if (qty > 0) map[cur] = (map[cur] || 0) + qty;
+          i++;
+        } else {
+          map[cur] = (map[cur] || 0) + 1;
+        }
+      }
+      return map;
+    }
+
+    // 전체 레시피에 등장하는 추가 재료 목록 반환 (기본 순서 우선 + 신규 재료 가나다순)
+    function getAllExtraMaterials(recipes) {
+      const found = new Set();
+      recipes.forEach(r => {
+        Object.keys(parseExtraMap(r.extra)).forEach(name => found.add(name));
+      });
+      const ordered = DEFAULT_EXTRA_ORDER.filter(name => found.has(name));
+      const others = Array.from(found)
+        .filter(name => !DEFAULT_EXTRA_ORDER.includes(name))
+        .sort((a, b) => a.localeCompare(b, 'ko'));
+      return [...ordered, ...others];
     }
 
     // 여러 레시피의 추가 재료를 이름별로 합산
@@ -2642,15 +2729,22 @@
     // 8. TAB 3: 보유 작물 계산기 & 최대 코인 조합 최적화 (ILP Solver)
     // =========================================================================
 
-    // 지배 레시피 제거: 다른 단일 레시피의 정수배로 모든 작물 이하를 쓰면서 코인이 더 높으면 제거
-    function pruneDominatedRecipes(candidates) {
-      const indexed = candidates.map((r, idx) => ({
-        recipe: r,
-        idx,
-        vec: CROPS.map(c => Number(r.crops[c] || 0)),
-        coin: Number(r.effectiveCoin),
-        minutes: Number(r.minutes)
-      }));
+    // 지배 레시피 제거: 다른 단일 레시피의 정수배로 모든 제한 자원 이하를 쓰면서 코인이 더 높으면 제거
+    function pruneDominatedRecipes(candidates, resources) {
+      const numRes = resources.length;
+      const indexed = candidates.map((r, idx) => {
+        const extraMap = parseExtraMap(r.extra);
+        const vec = resources.map((res, rIdx) =>
+          rIdx < CROPS.length ? Number(r.crops[res] || 0) : Number(extraMap[res] || 0)
+        );
+        return {
+          recipe: r,
+          idx,
+          vec,
+          coin: Number(r.effectiveCoin),
+          minutes: Number(r.minutes)
+        };
+      });
 
       return indexed.filter(b => {
         for (let i = 0; i < indexed.length; i++) {
@@ -2658,7 +2752,7 @@
           if (a === b) continue;
           let minK = Infinity;
           let subset = true;
-          for (let c = 0; c < CROPS.length; c++) {
+          for (let c = 0; c < numRes; c++) {
             if (a.vec[c] > 0) {
               if (b.vec[c] < a.vec[c]) {
                 subset = false;
@@ -2685,6 +2779,7 @@
 
     // Primal Simplex LP 완화 (y_j = x_j - l_j >= 0, 모든 제약은 <= 이며 RHS >= 0)
     function solveLPRelaxation(items, remB, lower, upper) {
+      const numRes = remB.length;
       const nAll = items.length;
       const activeIdx = [];
       const uDiffs = [];
@@ -2692,7 +2787,7 @@
       for (let j = 0; j < nAll; j++) {
         const vec = items[j].vec;
         let implied = Infinity;
-        for (let c = 0; c < CROPS.length; c++) {
+        for (let c = 0; c < numRes; c++) {
           if (vec[c] > 0) {
             const cap = Math.floor(remB[c] / vec[c]);
             if (cap < implied) implied = cap;
@@ -2710,9 +2805,9 @@
         return { objVal: 0, yFull: new Float64Array(nAll), converged: true };
       }
 
-      // 실제로 사용되는 작물 제약만 포함
-      const activeCrops = [];
-      for (let c = 0; c < CROPS.length; c++) {
+      // 실제로 사용되는 자원 제약만 포함
+      const activeRes = [];
+      for (let c = 0; c < numRes; c++) {
         if (remB[c] <= 0) continue;
         let used = false;
         for (let k = 0; k < n; k++) {
@@ -2721,7 +2816,7 @@
             break;
           }
         }
-        if (used) activeCrops.push(c);
+        if (used) activeRes.push(c);
       }
 
       // 분기 상한 제약 행
@@ -2730,15 +2825,15 @@
         if (uDiffs[k] < Infinity) boundRows.push({ col: k, limit: uDiffs[k] });
       }
 
-      const m = activeCrops.length + boundRows.length;
+      const m = activeRes.length + boundRows.length;
       const totalCols = n + m + 1;
       const rhsCol = n + m;
       const tab = new Array(m + 1);
       for (let r = 0; r <= m; r++) tab[r] = new Float64Array(totalCols);
 
-      // 작물 제약 행 채우기
-      for (let i = 0; i < activeCrops.length; i++) {
-        const c = activeCrops[i];
+      // 자원 제약 행 채우기
+      for (let i = 0; i < activeRes.length; i++) {
+        const c = activeRes[i];
         const row = tab[i];
         for (let k = 0; k < n; k++) row[k] = items[activeIdx[k]].vec[c];
         row[n + i] = 1;
@@ -2747,7 +2842,7 @@
 
       // 분기 상한 제약 행 채우기
       for (let b = 0; b < boundRows.length; b++) {
-        const rIdx = activeCrops.length + b;
+        const rIdx = activeRes.length + b;
         const row = tab[rIdx];
         row[boundRows[b].col] = 1;
         row[n + rIdx] = 1;
@@ -2837,19 +2932,40 @@
       return { objVal: tab[m][rhsCol], yFull, converged };
     }
 
-    // 주어진 보유 작물 내 최대 코인 요리 조합 최적화 (Branch-and-Bound ILP)
-    function optimizeRecipeCombination(recipes, ownedMap) {
-      const owned = CROPS.map(c => Math.max(0, Math.floor(Number(ownedMap[c] || 0))));
+    // 주어진 보유 작물 및 제한된 추가 재료 내 최대 코인 요리 조합 최적화 (Branch-and-Bound ILP)
+    function optimizeRecipeCombination(recipes, ownedMap, ownedExtrasMap = {}) {
+      const limitedExtras = Object.keys(ownedExtrasMap).filter(k => {
+        const v = ownedExtrasMap[k];
+        return v !== null && v !== undefined && Number.isFinite(Number(v)) && Number(v) >= 0;
+      });
+      const resources = [...CROPS, ...limitedExtras];
+      const numRes = resources.length;
+      const owned = resources.map((res, idx) =>
+        idx < CROPS.length
+          ? Math.max(0, Math.floor(Number(ownedMap[res] || 0)))
+          : Math.max(0, Math.floor(Number(ownedExtrasMap[res] || 0)))
+      );
+
       const candidates = recipes.filter(r => {
         if (r.effectiveCoin <= 0) return false;
         const entries = getCropEntries(r.crops);
         if (entries.length === 0) return false;
-        return entries.every(([c, req]) => (ownedMap[c] || 0) >= req);
+        if (!entries.every(([c, req]) => (ownedMap[c] || 0) >= req)) return false;
+
+        if (limitedExtras.length > 0 && r.extra) {
+          const extraMap = parseExtraMap(r.extra);
+          for (const [m, req] of Object.entries(extraMap)) {
+            if (ownedExtrasMap[m] !== undefined && ownedExtrasMap[m] !== null) {
+              if (ownedExtrasMap[m] < req) return false;
+            }
+          }
+        }
+        return true;
       });
 
       if (candidates.length === 0) return null;
 
-      const items = pruneDominatedRecipes(candidates);
+      const items = pruneDominatedRecipes(candidates, resources);
       const n = items.length;
 
       let bestCoin = -1;
@@ -2858,16 +2974,16 @@
 
       const tryUpdateBest = counts => {
         // 실현 가능성 검증 및 점수 계산
-        const used = new Int32Array(CROPS.length);
+        const used = new Float64Array(numRes);
         let coin = 0;
         let minutes = 0;
         for (let j = 0; j < n; j++) {
           const cnt = counts[j];
           if (cnt <= 0) continue;
           const vec = items[j].vec;
-          for (let c = 0; c < CROPS.length; c++) {
+          for (let c = 0; c < numRes; c++) {
             used[c] += vec[c] * cnt;
-            if (used[c] > owned[c]) return;
+            if (used[c] > owned[c] + 1e-9) return;
           }
           coin += items[j].coin * cnt;
           minutes += items[j].minutes * cnt;
@@ -2879,16 +2995,16 @@
         }
       };
 
-      // 잔여 작물로 그리디 채우기 (초기 하한선 확보용)
+      // 잔여 자원으로 그리디 채우기 (초기 하한선 확보용)
       const greedyFill = (baseCounts, scoreFn) => {
         const counts = Int32Array.from(baseCounts);
-        const rem = Int32Array.from(owned);
+        const rem = Float64Array.from(owned);
         for (let j = 0; j < n; j++) {
           if (counts[j] > 0) {
             const vec = items[j].vec;
-            for (let c = 0; c < CROPS.length; c++) {
+            for (let c = 0; c < numRes; c++) {
               rem[c] -= vec[c] * counts[j];
-              if (rem[c] < 0) return;
+              if (rem[c] < -1e-9) return;
             }
           }
         }
@@ -2898,15 +3014,15 @@
         for (const j of order) {
           const vec = items[j].vec;
           let cap = Infinity;
-          for (let c = 0; c < CROPS.length; c++) {
+          for (let c = 0; c < numRes; c++) {
             if (vec[c] > 0) {
-              const k = Math.floor(rem[c] / vec[c]);
+              const k = Math.floor((rem[c] + 1e-9) / vec[c]);
               if (k < cap) cap = k;
             }
           }
           if (cap > 0 && Number.isFinite(cap)) {
             counts[j] += cap;
-            for (let c = 0; c < CROPS.length; c++) rem[c] -= vec[c] * cap;
+            for (let c = 0; c < numRes; c++) rem[c] -= vec[c] * cap;
           }
         }
         tryUpdateBest(counts);
@@ -2916,7 +3032,7 @@
       // 1) 정규화 소모 대비 코인 그리디
       greedyFill(zeroCounts, (it, rem) => {
         let norm = 0;
-        for (let c = 0; c < CROPS.length; c++) {
+        for (let c = 0; c < numRes; c++) {
           if (it.vec[c] > 0 && rem[c] > 0) norm += it.vec[c] / rem[c];
         }
         return norm > 0 ? it.coin / norm : 0;
@@ -2928,7 +3044,7 @@
       // 4) 단일 레시피 최고 수익
       for (let j = 0; j < n; j++) {
         let cap = Infinity;
-        for (let c = 0; c < CROPS.length; c++) {
+        for (let c = 0; c < numRes; c++) {
           if (items[j].vec[c] > 0) cap = Math.min(cap, Math.floor(owned[c] / items[j].vec[c]));
         }
         if (cap > 0 && Number.isFinite(cap)) {
@@ -2958,9 +3074,9 @@
 
         const { lower, upper } = stack.pop();
 
-        // 하한선 적용 후 잔여 작물 계산
-        const remB = new Float64Array(CROPS.length);
-        for (let c = 0; c < CROPS.length; c++) remB[c] = owned[c];
+        // 하한선 적용 후 잔여 자원 계산
+        const remB = new Float64Array(numRes);
+        for (let c = 0; c < numRes; c++) remB[c] = owned[c];
         let baseCoin = 0;
         let feasible = true;
 
@@ -2972,9 +3088,9 @@
           if (lower[j] > 0) {
             baseCoin += items[j].coin * lower[j];
             const vec = items[j].vec;
-            for (let c = 0; c < CROPS.length; c++) {
+            for (let c = 0; c < numRes; c++) {
               remB[c] -= vec[c] * lower[j];
-              if (remB[c] < 0) {
+              if (remB[c] < -1e-9) {
                 feasible = false;
                 break;
               }
@@ -3040,9 +3156,9 @@
         }
       }
 
-      // 최종 선택 조합 및 잔여 작물 정리
+      // 최종 선택 조합 및 잔여 자원 정리
       const chosen = [];
-      const usedCrops = new Int32Array(CROPS.length);
+      const usedRes = new Float64Array(numRes);
       let totalCount = 0;
 
       for (let j = 0; j < n; j++) {
@@ -3050,7 +3166,7 @@
         if (cnt <= 0) continue;
         totalCount += cnt;
         const it = items[j];
-        for (let c = 0; c < CROPS.length; c++) usedCrops[c] += it.vec[c] * cnt;
+        for (let c = 0; c < numRes; c++) usedRes[c] += it.vec[c] * cnt;
         chosen.push({
           recipe: it.recipe,
           count: cnt,
@@ -3065,8 +3181,14 @@
 
       const remainingCrops = [];
       for (let c = 0; c < CROPS.length; c++) {
-        const rem = owned[c] - usedCrops[c];
+        const rem = Math.round((owned[c] - usedRes[c]) * 10) / 10;
         if (rem > 0) remainingCrops.push([CROPS[c], rem]);
+      }
+
+      const remainingExtras = [];
+      for (let c = CROPS.length; c < numRes; c++) {
+        const rem = Math.round((owned[c] - usedRes[c]) * 10) / 10;
+        if (rem > 0) remainingExtras.push([resources[c], rem]);
       }
 
       return {
@@ -3077,6 +3199,7 @@
         avgHourlyCoin: bestMinutes > 0 ? bestCoin / (bestMinutes / 60) : 0,
         totalExtras: aggregateExtras(chosen),
         remainingCrops,
+        remainingExtras,
         exact
       };
     }
@@ -3097,15 +3220,15 @@
         return;
       }
 
-      const result = optimizeRecipeCombination(recipes, state.ownedCrops);
+      const result = optimizeRecipeCombination(recipes, state.ownedCrops, state.ownedExtras);
 
       if (!result) {
         const hasOwned = CROPS.some(c => (state.ownedCrops[c] || 0) > 0);
         const msg = state.calcBoostedOnly
           ? (hasOwned
-            ? '보유 작물로 제작 가능한 시세 상승(+35%) 조합이 없습니다.'
-            : '보유 작물 수량을 입력하면 시세 상승(+35%) 요리 중 최대 코인 조합을 자동으로 계산합니다.')
-          : '보유 작물 수량을 입력하면 최대 코인을 얻을 수 있는 최적의 요리 조합과 개수를 자동으로 계산합니다.';
+            ? '보유 재료로 제작 가능한 시세 상승(+35%) 조합이 없습니다.'
+            : '보유 재료 수량을 입력하면 시세 상승(+35%) 요리 중 최대 코인 조합을 자동으로 계산합니다.')
+          : '보유 재료 수량을 입력하면 최대 코인을 얻을 수 있는 최적의 요리 조합과 개수를 자동으로 계산합니다.';
         optEl.innerHTML = `
           <div class="opt-head">
             <div class="opt-head-left">
@@ -3144,9 +3267,10 @@
         ? result.totalExtras.map(([name, qty]) => `<span class="extra-chip tabular">${escapeHtml(name)} ${qty.toLocaleString('ko-KR')}</span>`).join('')
         : '<span class="extra-text">필요한 추가 재료 없음</span>';
 
-      const remHtml = result.remainingCrops.length > 0
-        ? result.remainingCrops.map(([crop, qty]) => `<span class="rem-chip tabular">${crop} ${qty.toLocaleString('ko-KR')}</span>`).join('')
-        : '<span class="extra-text">모든 보유 작물을 알뜰하게 사용함</span>';
+      const allRemaining = [...result.remainingCrops, ...result.remainingExtras];
+      const remHtml = allRemaining.length > 0
+        ? allRemaining.map(([name, qty]) => `<span class="rem-chip tabular">${escapeHtml(name)} ${qty.toLocaleString('ko-KR')}</span>`).join('')
+        : '<span class="extra-text">입력한 보유 재료를 모두 알뜰하게 사용함</span>';
 
       optEl.innerHTML = `
         <div class="opt-head">
@@ -3198,7 +3322,7 @@
             <div class="crop-chips">${extrasHtml}</div>
           </div>
           <div class="opt-footer-group">
-            <span class="opt-footer-label">남는 작물</span>
+            <span class="opt-footer-label">남는 재료</span>
             <div class="crop-chips">${remHtml}</div>
           </div>
         </div>
@@ -3227,6 +3351,30 @@
           </div>
         `;
       }).join('');
+
+      const extraList = getAllExtraMaterials(getAllRecipes());
+      document.getElementById('calc-extra-inputs').innerHTML = extraList.map(mat => {
+        const hasVal = state.ownedExtras[mat] !== undefined && state.ownedExtras[mat] !== null;
+        const val = hasVal ? state.ownedExtras[mat] : '';
+        const safeMat = escapeHtml(mat);
+        return `
+          <div class="calc-input-card ${hasVal ? 'extra-limited' : ''}">
+            <div class="calc-input-head">
+              <span>${safeMat}</span>
+            </div>
+            <input
+              type="number"
+              min="0"
+              step="1"
+              class="num-input tabular"
+              value="${val}"
+              placeholder="무제한"
+              data-owned-extra="${safeMat}"
+              oninput="onOwnedExtraChange(this)"
+            />
+          </div>
+        `;
+      }).join('');
     }
 
     function onOwnedChange(crop, val) {
@@ -3236,9 +3384,28 @@
       renderCalcResults();
     }
 
+    function onOwnedExtraChange(inputEl) {
+      const mat = inputEl.dataset.ownedExtra;
+      const raw = String(inputEl.value || '').trim();
+      const card = inputEl.closest('.calc-input-card');
+
+      if (raw === '') {
+        delete state.ownedExtras[mat];
+        if (card) card.classList.remove('extra-limited');
+      } else {
+        const n = Math.floor(Number(raw));
+        state.ownedExtras[mat] = Number.isFinite(n) && n >= 0 ? n : 0;
+        if (card) card.classList.add('extra-limited');
+      }
+      saveOwnedExtras();
+      renderCalcResults();
+    }
+
     function resetOwnedCrops() {
       CROPS.forEach(c => { state.ownedCrops[c] = 0; });
+      state.ownedExtras = {};
       saveOwned();
+      saveOwnedExtras();
       renderCalcTab();
     }
 
@@ -3285,6 +3452,15 @@
         for (const [c, req] of entries) {
           const can = Math.floor((state.ownedCrops[c] || 0) / req);
           if (can < maxCnt) maxCnt = can;
+        }
+        if (r.extra && maxCnt > 0) {
+          const extraMap = parseExtraMap(r.extra);
+          for (const [m, req] of Object.entries(extraMap)) {
+            if (state.ownedExtras[m] !== undefined && state.ownedExtras[m] !== null) {
+              const can = Math.floor(state.ownedExtras[m] / req);
+              if (can < maxCnt) maxCnt = can;
+            }
+          }
         }
         if (maxCnt > 0 && Number.isFinite(maxCnt)) {
           craftable.push({
