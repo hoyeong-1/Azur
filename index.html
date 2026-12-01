@@ -26,7 +26,6 @@
     .view-slider-thumb {
       transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     }
-    /* 숫자 입력 화살표 정리 */
     input[type="number"]::-webkit-inner-spin-button,
     input[type="number"]::-webkit-outer-spin-button {
       opacity: 1;
@@ -47,7 +46,7 @@
         </div>
       </div>
 
-      <!-- 3개 핵심 탭 -->
+      <!-- 3개 핵심 탭 (활성 시 #0F766E 초록색) -->
       <nav class="flex gap-1.5 overflow-x-auto" role="tablist">
         <button type="button" data-tab="recipes" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold bg-[#0F766E] text-[#FFFFFF] whitespace-nowrap transition-colors">
           1. 레시피 효율표
@@ -99,7 +98,7 @@
         <div class="pt-3 border-t border-[#E2E8F0] space-y-2">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <span class="text-xs font-semibold text-[#64748B]">오늘의 시세 상승 (+35%)</span>
+              <span class="text-xs font-semibold text-[#111111]">오늘의 시세 상승 (+35%)</span>
               <span id="surge-count-text" class="text-xs text-[#64748B]">0종 선택</span>
             </div>
             <button type="button" id="reset-surge-btn" class="text-xs font-medium text-[#111111] px-2.5 py-1 rounded-md bg-[#F1F5F9] hover:bg-[#E2E8F0] border border-[#E2E8F0] transition-colors">초기화</button>
@@ -107,30 +106,10 @@
           <div id="surge-crop-list" class="flex flex-wrap gap-1.5"></div>
         </div>
 
-        <!-- Row 3: 검색 · 정렬 · 코인/포만감 모드 슬라이더 -->
-        <div class="pt-3 border-t border-[#E2E8F0] flex flex-col lg:flex-row lg:items-center gap-2.5">
-          <div class="flex-1 min-w-[200px]">
-            <input id="search-input" type="text" placeholder="음식명 또는 재료 검색 (예: 토마토, 보보, 고기)"
-              class="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg text-[#111111] focus:outline-none focus:border-[#0F766E] focus:bg-[#FFFFFF] transition-colors" />
-          </div>
-
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-            <!-- 코인 효율 / 포만감 효율 슬라이더 스위치 -->
-            <div class="relative inline-grid grid-cols-2 bg-[#E2E8F0] p-1 rounded-lg w-full sm:w-52 shrink-0 select-none" role="group" aria-label="표 보기 모드">
-              <div id="view-slider-thumb" class="view-slider-thumb absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] bg-[#0F766E] rounded-md shadow-sm pointer-events-none"></div>
-              <button type="button" data-view="coin" class="view-toggle-btn relative z-10 py-1.5 text-xs font-bold text-[#FFFFFF] transition-colors">
-                코인 효율
-              </button>
-              <button type="button" data-view="satiety" class="view-toggle-btn relative z-10 py-1.5 text-xs font-medium text-[#64748B] transition-colors">
-                포만감 효율
-              </button>
-            </div>
-
-            <!-- 정렬 드롭다운 -->
-            <div class="w-full sm:w-60">
-              <select id="sort-select" class="w-full px-3 py-2 text-xs font-medium bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg text-[#111111] focus:outline-none focus:border-[#0F766E] focus:bg-[#FFFFFF] transition-colors"></select>
-            </div>
-          </div>
+        <!-- Row 3: 전체 너비 검색창 -->
+        <div class="pt-3 border-t border-[#E2E8F0]">
+          <input id="search-input" type="text" placeholder="음식명 또는 재료 검색 (예: 토마토, 보보, 고기)"
+            class="w-full px-3 py-2 text-sm bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg text-[#111111] focus:outline-none focus:border-[#0F766E] focus:bg-[#FFFFFF] transition-colors" />
         </div>
 
         <!-- Row 4: 작물 필터 바 -->
@@ -140,19 +119,37 @@
         </div>
       </div>
 
-      <!-- 테이블 상단 정보 바 (표시 수 + 재료 색상 범례) -->
-      <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-[#64748B]">
-        <span id="recipe-count-label" class="font-medium">총 43 / 43종 표시</span>
-        <div class="flex flex-wrap items-center gap-3.5">
-          <span class="inline-flex items-center gap-1.5">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#34D399] border border-[#059669] inline-block"></span>생작물
+      <!-- 테이블 상단 툴바: 좌측 재료 범례 + 우측 (코인/포만감 슬라이더 + 정렬 드롭다운) -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5 px-1">
+        <!-- 좌측: 생작물 / 1차 가공 / 기타 재료 / 시세 작물 범례 -->
+        <div class="flex flex-wrap items-center gap-3.5 text-xs text-[#64748B]">
+          <span class="inline-flex items-center gap-1.5 font-medium">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#A7F3D0] border border-[#10B981] inline-block"></span>생작물
           </span>
-          <span class="inline-flex items-center gap-1.5">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#FBBF24] border border-[#D97706] inline-block"></span>1차 가공
+          <span class="inline-flex items-center gap-1.5 font-medium">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#FDE047] border border-[#EAB308] inline-block"></span>1차 가공
           </span>
-          <span class="inline-flex items-center gap-1.5">
+          <span class="inline-flex items-center gap-1.5 font-medium">
             <span class="w-2.5 h-2.5 rounded-full bg-[#CBD5E1] border border-[#64748B] inline-block"></span>기타 재료
           </span>
+          <span class="inline-flex items-center gap-1.5 font-medium">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#FFEDD5] border-[1.5px] border-[#EA580C] inline-block"></span>시세 작물
+          </span>
+        </div>
+
+        <!-- 우측: 코인 효율 / 포만감 효율 슬라이더 (#0F766E 초록색 활성) + 바로 오른쪽 정렬 드롭다운 -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative inline-grid grid-cols-2 bg-[#E2E8F0] p-1 rounded-lg w-48 shrink-0 select-none" role="group" aria-label="표 보기 모드">
+            <div id="view-slider-thumb" class="view-slider-thumb absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] bg-[#0F766E] rounded-md shadow-sm pointer-events-none"></div>
+            <button type="button" data-view="coin" class="view-toggle-btn relative z-10 py-1.5 text-xs font-bold text-[#FFFFFF] transition-colors">
+              코인 효율
+            </button>
+            <button type="button" data-view="satiety" class="view-toggle-btn relative z-10 py-1.5 text-xs font-medium text-[#111111] transition-colors">
+              포만감 효율
+            </button>
+          </div>
+
+          <select id="sort-select" class="px-3 py-2 text-xs font-medium bg-[#FFFFFF] border border-[#E2E8F0] rounded-lg text-[#111111] focus:outline-none focus:border-[#0F766E] transition-colors"></select>
         </div>
       </div>
 
@@ -181,7 +178,7 @@
           </div>
         </div>
 
-        <!-- 목표 선택 & 계산 버튼 -->
+        <!-- 목표 선택 & 계산 버튼 (#0F766E 초록색) -->
         <div class="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
           <div class="flex flex-wrap items-center gap-3">
             <span class="text-xs font-semibold text-[#64748B]">최적화 목표</span>
@@ -198,7 +195,7 @@
         <!-- 1. 보유 생작물 입력 (10종 × 5등급) -->
         <div>
           <div class="flex items-center gap-2 mb-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#34D399] border border-[#059669] inline-block"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#A7F3D0] border border-[#10B981] inline-block"></span>
             <h3 class="text-xs font-bold text-[#111111]">1. 보유 생작물 수량 (1~5성)</h3>
           </div>
           <div class="overflow-x-auto border border-[#E2E8F0] rounded-xl">
@@ -227,7 +224,7 @@
             </div>
             <label class="inline-flex items-center gap-2 text-xs font-medium text-[#64748B] cursor-pointer select-none px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
               <input id="opt-unlimited-extras" type="checkbox" checked class="rounded border-[#CBD5E1] accent-[#0F766E]" />
-              <span>기타 추가 재료 무제한</span>
+              <span>기타 추가 재료 무제한 가정</span>
             </label>
           </div>
           <div id="opt-extra-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2"></div>
@@ -242,11 +239,11 @@
             <p id="opt-meta-text" class="text-xs text-[#64748B] mt-0.5">-</p>
           </div>
           <div class="flex items-center gap-3">
-            <div class="px-3.5 py-2 rounded-xl bg-[#CCFBF1] border border-[#99F6E4] text-right">
+            <div class="px-3.5 py-2 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] text-right">
               <div class="text-[11px] font-medium text-[#64748B]">총 예상 수익</div>
               <div id="opt-res-coin" class="text-base font-bold tabular-nums text-[#111111]">0 코인</div>
             </div>
-            <div class="px-3.5 py-2 rounded-xl bg-[#F3E8FF] border border-[#E9D5FF] text-right">
+            <div class="px-3.5 py-2 rounded-xl bg-[#F3E8FF] border border-[#D8B4FE] text-right">
               <div class="text-[11px] font-medium text-[#64748B]">총 예상 포만감</div>
               <div id="opt-res-satiety" class="text-base font-bold tabular-nums text-[#111111]">+0</div>
             </div>
@@ -268,7 +265,7 @@
       <div class="clean-card rounded-xl overflow-hidden">
         <div class="px-4 py-3 border-b border-[#E2E8F0] bg-[#F8FAFC]">
           <h2 class="text-sm font-bold text-[#111111]">1. 원재료 (생작물 10종) 1~5성 가격표</h2>
-          <p class="text-xs text-[#64748B] mt-0.5">15분당 8코인 (시간당 32코인)</p>
+          <p class="text-xs text-[#64748B] mt-0.5">1성 기준: 15분당 8코인 (시간당 32코인)</p>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-sm text-left border-collapse text-[#111111]">
@@ -292,7 +289,7 @@
       <div class="clean-card rounded-xl overflow-hidden">
         <div class="px-4 py-3 border-b border-[#E2E8F0] bg-[#F8FAFC]">
           <h2 class="text-sm font-bold text-[#111111]">2. 연마소 1차 가공재료 1~5성 가격표</h2>
-          <p class="text-xs text-[#64748B] mt-0.5">ROUND(투입 원재료 3개 가격 × 1.5)</p>
+          <p class="text-xs text-[#64748B] mt-0.5">공식: ROUND(투입 원재료 3개 가격 × 1.5)</p>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-sm text-left border-collapse text-[#111111]">
@@ -368,7 +365,7 @@
       sugar:    { id: 'sugar',    name: '설탕',          price: 1 },
       milk:     { id: 'milk',     name: '진한 우유',     price: 1 },
       egg:      { id: 'egg',      name: '신선한 알',     price: 1 },
-      honey:    { id: 'honey',    name: '허니소스',      price: 1 },
+      honey:    { id: 'honey',    name: '허니소스(꿀)',  price: 1 },
       hawthorn: { id: 'hawthorn', name: '호손베리',      price: 1 },
       meat:     { id: 'meat',     name: '신선한 고기',   price: 5 },
       poultry:  { id: 'poultry',  name: '신선한 새고기', price: 5 },
@@ -377,7 +374,7 @@
 
     const TIER_MULT = { 1: 2.3, 2: 2.5, 3: 3.0, 4: 5.0 };
 
-    // 검증된 43종 레시피 (세꽃이슬, 제비꽃 수플레, 윈드 블라썸 제외)
+    // 검증된 43종 레시피 (세꽃이슬, 제비꽃 수플레 제외)
     const RECIPES = [
       // 1티어 (14종)
       { id: 'giant_bbq',       name: '자이언트 숯불 바비큐', tier: 1, crops: { potato: 2 }, proc: {}, extras: { meat: 2 } },
@@ -560,7 +557,6 @@
       const lowRes = calcAtGrade(recipe, lowG, isSurge);
       const highRes = lowG === highG ? lowRes : calcAtGrade(recipe, highG, isSurge);
 
-      // 작물별 개별 등급(소수점 포함) 반영 실제 원가
       let actualCost = 0;
       for (const [cId, qty] of Object.entries(recipe.crops)) {
         actualCost += getCropUnitPrice(cId, state.cropGrades[cId]) * qty;
@@ -604,13 +600,13 @@
             { value: 'coinPerHour', label: '정렬: 시간당 코인 높은 순' },
             { value: 'price',       label: '정렬: 기대 판매가 높은 순' },
             { value: 'cost',        label: '정렬: 원가 높은 순' },
-            { value: 'time',        label: '정렬: 소요 시간 짧은 순' }
+            { value: 'time',        label: '정렬: 소요시간 짧은 순' }
           ]
         : [
             { value: 'satietyPerHour', label: '정렬: 시간당 포만감 높은 순' },
             { value: 'satiety',        label: '정렬: 포만감 높은 순' },
             { value: 'satietyPerCoin', label: '정렬: 포만감/판매가 높은 순' },
-            { value: 'time',           label: '정렬: 소요 시간 짧은 순' }
+            { value: 'time',           label: '정렬: 소요시간 짧은 순' }
           ];
 
       if (!options.some(o => o.value === state.sortBy)) {
@@ -622,7 +618,7 @@
     }
 
     function renderControls() {
-      // 일괄 등급 버튼 (활성 시 #0F766E 배경 + #FFFFFF 글씨, 비활성 시 #111111 글씨)
+      // 일괄 등급 버튼 (활성 시 #0F766E 초록색 배경 + #FFFFFF 흰색 글씨)
       document.querySelectorAll('.grade-btn').forEach(btn => {
         const g = parseInt(btn.dataset.grade, 10);
         const active = Object.values(state.cropGrades).every(v => Math.abs(v - g) < 1e-6);
@@ -631,7 +627,7 @@
           : 'grade-btn px-3 py-1 rounded-md text-xs font-medium text-[#111111] hover:bg-[#E2E8F0] transition-colors';
       });
 
-      // 작물별 개별 등급 설정 (1.0 ~ 5.0 소수점 입력)
+      // 작물별 개별 등급 설정
       document.getElementById('per-crop-grade-grid').innerHTML = CROP_ORDER.map(id => {
         const c = CROPS[id];
         return `
@@ -647,27 +643,27 @@
         `;
       }).join('');
 
-      // 오늘의 시세 상승 (+35%) 버튼 (활성 시 #111111 배경 + #FFFFFF 글씨)
+      // 오늘의 시세 상승 (+35%) 버튼 (선택 시 진한 오렌지 #EA580C 단색 배경 + #C2410C 테두리 + #FFFFFF 굵은 글씨)
       document.getElementById('surge-count-text').textContent = `${state.surgeCrops.size}종 선택`;
       document.getElementById('surge-crop-list').innerHTML = CROP_ORDER.map(id => {
         const c = CROPS[id];
         const active = state.surgeCrops.has(id);
         return `
           <button type="button" data-surge-crop="${id}"
-            class="px-3 py-1 rounded-full text-xs font-semibold border transition-colors ${active
-              ? 'bg-[#111111] text-[#FFFFFF] border-[#111111] shadow-sm'
-              : 'bg-[#FFFFFF] text-[#111111] border-[#E2E8F0] hover:bg-[#F1F5F9]'}">
-            ${c.name}${active ? ' +35%' : ''}
+            class="px-3 py-1 rounded-full text-xs font-bold border transition-colors ${active
+              ? 'bg-[#EA580C] text-[#FFFFFF] border-[#C2410C] shadow-sm'
+              : 'bg-[#FFFFFF] text-[#111111] border-[#E2E8F0] hover:bg-[#F1F5F9] font-semibold'}">
+            ${c.name}${active ? ' <span class="ml-0.5 px-1.5 py-0.2 rounded-full bg-[#FFFFFF]/20 text-[#FFFFFF] text-[10px] font-bold">+35%</span>' : ''}
           </button>
         `;
       }).join('');
 
-      // 작물 필터 바 ('전체' + 10종, 시세 상승 작물은 연주황 배경 + '+35%' 표기 + 검은색 #111111 글씨)
+      // 작물 필터 바 ('전체' + 10종, 활성 시 #0F766E 배경 + #FFFFFF 글씨, '· 시세' 문구 제거)
       const allBtnActive = state.cropFilter === 'all';
       const cropFilterHtml = [
         `<button type="button" data-filter-crop="all"
           class="px-2.5 py-1 rounded-full text-xs font-semibold border transition-colors ${allBtnActive
-            ? 'bg-[#111111] text-[#FFFFFF] border-[#111111] shadow-sm'
+            ? 'bg-[#0F766E] text-[#FFFFFF] border-[#0F766E] shadow-sm'
             : 'bg-[#FFFFFF] text-[#111111] border-[#E2E8F0] hover:bg-[#F1F5F9]'}">전체</button>`,
         ...CROP_ORDER.map(id => {
           const c = CROPS[id];
@@ -675,25 +671,23 @@
           const isSurge = state.surgeCrops.has(id);
 
           let cls = 'bg-[#FFFFFF] text-[#111111] border-[#E2E8F0] hover:bg-[#F1F5F9]';
-          if (isSurge) {
-            cls = active
-              ? 'bg-[#FFEDD5] text-[#111111] border-[#111111] ring-1 ring-[#111111] shadow-sm'
-              : 'bg-[#FFEDD5] text-[#111111] border-[#FB923C]';
-          } else if (active) {
+          if (active) {
             cls = 'bg-[#0F766E] text-[#FFFFFF] border-[#0F766E] shadow-sm';
+          } else if (isSurge) {
+            cls = 'bg-[#FFEDD5] text-[#111111] border-[#EA580C]';
           }
 
           return `
             <button type="button" data-filter-crop="${id}"
               class="px-2.5 py-1 rounded-full text-xs font-semibold border transition-colors ${cls}">
-              ${c.name}${isSurge ? ' +35%' : ''}
+              ${c.name}
             </button>
           `;
         })
       ].join('');
       document.getElementById('crop-filter-list').innerHTML = cropFilterHtml;
 
-      // 코인 / 포만감 슬라이더 토글
+      // 코인 / 포만감 슬라이더 토글 (활성 pill #0F766E 초록색)
       const thumb = document.getElementById('view-slider-thumb');
       thumb.style.transform = state.tableView === 'coin' ? 'translateX(0%)' : 'translateX(100%)';
       document.querySelectorAll('.view-toggle-btn').forEach(btn => {
@@ -707,7 +701,7 @@
       const surgeNames = [...state.surgeCrops].map(id => CROPS[id].name);
       const badgeEl = document.getElementById('header-surge-badge');
       if (surgeNames.length > 0) {
-        badgeEl.className = 'text-xs text-[#64748B] bg-[#FFEDD5] border border-[#FB923C] rounded-full px-3 py-1.5 self-start sm:self-auto';
+        badgeEl.className = 'text-xs text-[#64748B] bg-[#FFF7ED] border border-[#FDBA74] rounded-full px-3 py-1.5 self-start sm:self-auto';
         badgeEl.innerHTML = `오늘의 시세 (+35%): <span class="font-bold text-[#111111]">${surgeNames.join(', ')}</span>`;
       } else {
         badgeEl.className = 'text-xs text-[#64748B] bg-[#F8FAFC] border border-[#E2E8F0] rounded-full px-3 py-1.5 self-start sm:self-auto';
@@ -717,31 +711,28 @@
       syncSortOptions();
     }
 
-    // 단일 '투입 재료' 열 칩 렌더링 (글씨는 모두 #111111, 배경/테두리로만 구분)
+    // 단일 '투입 재료' 열 칩 렌더링 (생작물 #ECFDF5/#6EE7B7, 1차가공 #FEF3C7/#FCD34D, 기타 #F1F5F9/#CBD5E1, 시세 #FFEDD5/#EA580C, 글씨 모두 #111111)
     function formatIngredientChips(recipe) {
       const chips = [];
 
-      // 1차 가공품 (연앰버 #FEF3C7 / #FCD34D, 시세 상승 시 연오렌지 #FFEDD5 / #FB923C)
       for (const [pId, qty] of Object.entries(recipe.proc)) {
         const p = PROCESSED[pId];
         const isBoosted = state.surgeCrops.has(p.crop);
         const style = isBoosted
-          ? 'background:#FFEDD5; border:1px solid #FB923C; color:#111111; font-weight:600;'
+          ? 'background:#FFEDD5; border:1.5px solid #EA580C; color:#111111; font-weight:600;'
           : 'background:#FEF3C7; border:1px solid #FCD34D; color:#111111; font-weight:500;';
         chips.push(`<span class="px-2 py-0.5 rounded-md text-[11px] whitespace-nowrap" style="${style}">${p.name} ${qty}</span>`);
       }
 
-      // 생작물 (연초록 #DCFCE7 / #86EFAC, 시세 상승 시 연오렌지 #FFEDD5 / #FB923C)
       for (const [cId, qty] of Object.entries(recipe.crops)) {
         const c = CROPS[cId];
         const isBoosted = state.surgeCrops.has(cId);
         const style = isBoosted
-          ? 'background:#FFEDD5; border:1px solid #FB923C; color:#111111; font-weight:600;'
-          : 'background:#DCFCE7; border:1px solid #86EFAC; color:#111111; font-weight:500;';
+          ? 'background:#FFEDD5; border:1.5px solid #EA580C; color:#111111; font-weight:600;'
+          : 'background:#ECFDF5; border:1px solid #6EE7B7; color:#111111; font-weight:500;';
         chips.push(`<span class="px-2 py-0.5 rounded-md text-[11px] whitespace-nowrap" style="${style}">${c.name} ${qty}</span>`);
       }
 
-      // 기타 추가 재료 (연회색 #F1F5F9 / #CBD5E1)
       for (const [eId, qty] of Object.entries(recipe.extras)) {
         const ex = EXTRAS[eId];
         const style = 'background:#F1F5F9; border:1px solid #CBD5E1; color:#111111; font-weight:500;';
@@ -776,16 +767,13 @@
         return vb !== va ? vb - va : b.price - a.price;
       });
 
-      document.getElementById('recipe-count-label').textContent = `총 ${list.length} / ${RECIPES.length}종 표시`;
-
-      // 테이블 열 제목 (#64748B 회색)
       const thead = document.getElementById('recipe-thead');
       thead.innerHTML = isCoinView
         ? `<tr class="bg-[#F8FAFC] border-b border-[#E2E8F0] text-xs text-[#64748B]">
              <th class="py-2.5 px-4 font-semibold whitespace-nowrap">음식명</th>
              <th class="py-2.5 px-2 font-semibold text-center whitespace-nowrap">티어</th>
              <th class="py-2.5 px-3 font-semibold min-w-[220px] whitespace-nowrap">투입 재료</th>
-             <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">소요 시간</th>
+             <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">시간(분)</th>
              <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">원가</th>
              <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">기대 판매가</th>
              <th class="py-2.5 px-4 font-semibold text-right whitespace-nowrap">시간당 코인</th>
@@ -794,7 +782,8 @@
              <th class="py-2.5 px-4 font-semibold whitespace-nowrap">음식명</th>
              <th class="py-2.5 px-2 font-semibold text-center whitespace-nowrap">티어</th>
              <th class="py-2.5 px-3 font-semibold min-w-[220px] whitespace-nowrap">투입 재료</th>
-             <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">소요 시간</th>
+             <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">시간(분)</th>
+             <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">기대 판매가</th>
              <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">포만감</th>
              <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">시간당 포만감</th>
              <th class="py-2.5 px-4 font-semibold text-right whitespace-nowrap">포만감/판매가</th>
@@ -802,11 +791,10 @@
 
       const tbody = document.getElementById('recipe-tbody');
       if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="py-10 text-center text-[#64748B] text-sm">조건에 맞는 레시피가 없습니다.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="${isCoinView ? 7 : 8}" class="py-10 text-center text-[#64748B] text-sm">조건에 맞는 레시피가 없습니다.</td></tr>`;
         return;
       }
 
-      // 티어 배지 (1T 연초록 / 2T 연파랑 / 3T 연보라 / 4T 연노랑, 글씨 모두 #111111)
       const tierBadgeStyle = {
         1: 'background:#DCFCE7; border:1px solid #86EFAC; color:#111111;',
         2: 'background:#DBEAFE; border:1px solid #93C5FD; color:#111111;',
@@ -830,13 +818,14 @@
             <td class="py-2.5 px-3 text-right tabular-nums text-xs text-[#64748B]">${e.cost.toLocaleString()}</td>
             <td class="py-2.5 px-3 text-right tabular-nums">${priceCell}</td>
             <td class="py-2.5 px-4 text-right tabular-nums whitespace-nowrap">
-              <span class="inline-block px-2 py-0.5 rounded-md text-xs font-bold" style="background:#CCFBF1; color:#111111;">${e.coinPerHour.toFixed(1)}</span>
+              <span class="inline-block px-2 py-0.5 rounded-md text-xs font-bold" style="background:#ECFDF5; border:1px solid #A7F3D0; color:#111111;">${e.coinPerHour.toFixed(1)}</span>
             </td>
           `
           : `
+            <td class="py-2.5 px-3 text-right tabular-nums">${priceCell}</td>
             <td class="py-2.5 px-3 text-right tabular-nums font-bold text-[#111111]">+${e.satiety}</td>
             <td class="py-2.5 px-3 text-right tabular-nums whitespace-nowrap">
-              <span class="inline-block px-2 py-0.5 rounded-md text-xs font-bold" style="background:#F3E8FF; color:#111111;">${e.satietyPerHour.toFixed(2)}</span>
+              <span class="inline-block px-2 py-0.5 rounded-md text-xs font-bold" style="background:#F3E8FF; border:1px solid #D8B4FE; color:#111111;">${e.satietyPerHour.toFixed(2)}</span>
             </td>
             <td class="py-2.5 px-4 text-right tabular-nums text-xs text-[#64748B]">${e.satietyPerCoin.toFixed(4)}</td>
           `;
@@ -1041,7 +1030,7 @@
       for (const id of CROP_ORDER) {
         for (let g = 0; g < 5; g++) {
           if (availCrops[id][g] > 0) {
-            remTags.push(`<span class="px-2 py-1 rounded-md border" style="background:#DCFCE7; border-color:#86EFAC; color:#111111;">${CROPS[id].name}(${g + 1}성) ${availCrops[id][g]}</span>`);
+            remTags.push(`<span class="px-2 py-1 rounded-md border" style="background:#ECFDF5; border-color:#A7F3D0; color:#111111;">${CROPS[id].name}(${g + 1}성) ${availCrops[id][g]}</span>`);
           }
         }
       }
@@ -1102,7 +1091,7 @@
     // 7. 이벤트 바인딩
     // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
-      // 탭 전환
+      // 탭 전환 (#0F766E 초록색 활성)
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const target = btn.dataset.tab;
@@ -1190,7 +1179,7 @@
         });
       });
 
-      // 최적화 목표 전환
+      // 최적화 목표 전환 (#0F766E 초록색 활성)
       document.querySelectorAll('.opt-goal-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.optGoal = btn.dataset.goal;
