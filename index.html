@@ -180,16 +180,31 @@
 
         <!-- 목표 선택 & 계산 버튼 (#0F766E 초록색) -->
         <div class="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
-          <div class="flex flex-wrap items-center gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
             <span class="text-xs font-semibold text-[#64748B]">최적화 목표</span>
             <div class="inline-flex bg-[#E2E8F0] p-1 rounded-lg gap-1">
               <button type="button" data-goal="coin" class="opt-goal-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-[#0F766E] text-[#FFFFFF] shadow-sm">최대 코인 수익</button>
               <button type="button" data-goal="satiety" class="opt-goal-btn px-3 py-1.5 rounded-md text-xs font-semibold text-[#111111]">최대 키보 포만감</button>
             </div>
+            <button type="button" id="opt-surge-only-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#E2E8F0] bg-[#FFFFFF] text-[#111111] hover:bg-[#F1F5F9] transition-colors">
+              가격 상승 요리만 만들기
+            </button>
           </div>
           <button type="button" id="run-opt-btn" class="px-4 py-2 rounded-lg text-sm font-semibold bg-[#0F766E] hover:bg-[#115E59] text-[#FFFFFF] shadow-sm transition-colors">
             최적 조합 계산하기
           </button>
+        </div>
+
+        <!-- 오늘의 시세 상승 (+35%) 연동 바 (1번 탭과 동기화) -->
+        <div class="p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold text-[#111111]">오늘의 시세 상승 (+35%)</span>
+              <span id="opt-surge-count-text" class="text-xs text-[#64748B]">0종 선택</span>
+            </div>
+            <button type="button" id="opt-reset-surge-btn" class="text-xs font-medium text-[#111111] px-2.5 py-1 rounded-md bg-[#FFFFFF] hover:bg-[#E2E8F0] border border-[#E2E8F0] transition-colors">초기화</button>
+          </div>
+          <div id="opt-surge-crop-list" class="flex flex-wrap gap-1.5"></div>
         </div>
 
         <!-- 1. 보유 생작물 입력 (10종 × 5등급) -->
@@ -439,6 +454,7 @@
       tableView: 'coin',
       sortBy: 'coinPerHour',
       optGoal: 'coin',
+      optSurgeOnly: false,
       unlimitedExtras: true,
       inventory: {
         crops: Object.fromEntries(CROP_ORDER.map(k => [k, [0, 0, 0, 0, 0]])),
@@ -500,6 +516,21 @@
         totalTime += CROPS[cId].time * qty;
       }
       return { rawCrops, totalTime };
+    }
+
+    // 레시피의 개별 재료 슬롯 목록 반환 (같은 슬롯 내에서는 단일 등급만 투입 가능)
+    function getRecipeSlots(recipe) {
+      const slots = [];
+      for (const [pId, qty] of Object.entries(recipe.proc)) {
+        const p = PROCESSED[pId];
+        slots.push({ cropId: p.crop, reqQty: qty * p.cropQty });
+      }
+      for (const [cId, qty] of Object.entries(recipe.crops)) {
+        slots.push({ cropId: cId, reqQty: qty });
+      }
+      // 같은 작물이 2개 슬롯에 쓰이는 경우(예: 칠리칠리 호손베리) 큰 슬롯부터 등급을 확보하도록 정렬
+      slots.sort((a, b) => b.reqQty - a.reqQty);
+      return slots;
     }
 
     function getCropUnitPrice(cropId, avgGrade) {
@@ -644,8 +675,8 @@
       }).join('');
 
       // 오늘의 시세 상승 (+35%) 버튼 (선택 시 진한 오렌지 #EA580C 단색 배경 + #C2410C 테두리 + #FFFFFF 굵은 글씨)
-      document.getElementById('surge-count-text').textContent = `${state.surgeCrops.size}종 선택`;
-      document.getElementById('surge-crop-list').innerHTML = CROP_ORDER.map(id => {
+      const surgeCountLabel = `${state.surgeCrops.size}종 선택`;
+      const surgeButtonsHtml = CROP_ORDER.map(id => {
         const c = CROPS[id];
         const active = state.surgeCrops.has(id);
         return `
@@ -657,6 +688,24 @@
           </button>
         `;
       }).join('');
+
+      document.getElementById('surge-count-text').textContent = surgeCountLabel;
+      document.getElementById('surge-crop-list').innerHTML = surgeButtonsHtml;
+
+      const optSurgeCountEl = document.getElementById('opt-surge-count-text');
+      const optSurgeListEl = document.getElementById('opt-surge-crop-list');
+      if (optSurgeCountEl && optSurgeListEl) {
+        optSurgeCountEl.textContent = surgeCountLabel;
+        optSurgeListEl.innerHTML = surgeButtonsHtml;
+      }
+
+      // 2번 탭 '가격 상승 요리만 만들기' 토글 버튼 스타일 동기화
+      const optSurgeOnlyBtn = document.getElementById('opt-surge-only-btn');
+      if (optSurgeOnlyBtn) {
+        optSurgeOnlyBtn.className = state.optSurgeOnly
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold border border-[#C2410C] bg-[#EA580C] text-[#FFFFFF] shadow-sm transition-colors'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#E2E8F0] bg-[#FFFFFF] text-[#111111] hover:bg-[#F1F5F9] transition-colors';
+      }
 
       // 작물 필터 바 ('전체' + 10종, 활성 시 #0F766E 배경 + #FFFFFF 글씨, '· 시세' 문구 제거)
       const allBtnActive = state.cropFilter === 'all';
@@ -846,7 +895,7 @@
     }
 
     // =========================================================================
-    // 5. UI 렌더링 — 탭 2 (최적화 계산기 & Branch-and-Bound)
+    // 5. UI 렌더링 — 탭 2 (최적화 계산기 & 초고속 MILP 엔진)
     // =========================================================================
     function renderOptimizerInputs() {
       document.getElementById('opt-crop-tbody').innerHTML = CROP_ORDER.map(id => {
@@ -876,150 +925,772 @@
     }
 
     function runOptimizer() {
+      const t0 = performance.now();
       const goal = state.optGoal;
       const unlimited = state.unlimitedExtras;
+      const surgeOnly = state.optSurgeOnly;
+      const card = document.getElementById('opt-result-card');
 
-      const availCrops = {};
-      for (const id of CROP_ORDER) availCrops[id] = [...state.inventory.crops[id]];
-      const availExtras = { ...state.inventory.extras };
-
-      function getMaxCraftAtGrade(recipe, g, curCrops, curExtras) {
-        let maxCan = Infinity;
-        if (!unlimited) {
-          for (const [eId, qty] of Object.entries(recipe.extras)) {
-            maxCan = Math.min(maxCan, Math.floor((curExtras[eId] || 0) / qty));
-            if (maxCan <= 0) return 0;
-          }
-        }
-        const gi = g - 1;
-        const { rawCrops } = getRawRequirements(recipe);
-        for (const [cId, reqQty] of Object.entries(rawCrops)) {
-          maxCan = Math.min(maxCan, Math.floor(curCrops[cId][gi] / reqQty));
-          if (maxCan <= 0) return 0;
-        }
-        return Math.max(0, maxCan);
-      }
-
-      const actions = [];
-      for (const recipe of RECIPES) {
-        const { rawCrops, totalTime } = getRawRequirements(recipe);
-        const usedCrops = Object.keys(rawCrops);
-        const isSurge = usedCrops.some(id => state.surgeCrops.has(id));
-
-        for (let g = 5; g >= 1; g--) {
-          const maxCraft = getMaxCraftAtGrade(recipe, g, availCrops, availExtras);
-          if (maxCraft > 0) {
-            const res = calcAtGrade(recipe, g, isSurge);
-            const val = goal === 'coin' ? res.finalPrice : res.satiety;
-            actions.push({
-              recipe, rawCrops, grade: g, coin: res.finalPrice, satiety: res.satiety,
-              value: val, maxCraft, density: val / Math.max(1, totalTime)
-            });
-          }
-        }
-      }
-
-      if (actions.length === 0) {
-        showToast('현재 보유 재료로 제작 가능한 요리가 없습니다.');
-        document.getElementById('opt-result-card').classList.add('hidden');
+      // '가격 상승 요리만 만들기' 활성화 시 시세 작물 미선택 예외 처리
+      if (surgeOnly && state.surgeCrops.size === 0) {
+        showToast('오늘의 시세 상승 (+35%) 작물을 1개 이상 선택해 주세요.');
+        card.classList.add('hidden');
         return;
       }
 
-      actions.sort((a, b) => b.density - a.density || b.value - a.value);
-      const pool = actions.slice(0, 35);
-      const t0 = performance.now();
-      const TIME_LIMIT = 220;
+      const availCrops = {};
+      for (const id of CROP_ORDER) {
+        availCrops[id] = [...state.inventory.crops[id]];
+      }
+      const availExtras = { ...state.inventory.extras };
 
+      // 1회 제작 시 모든 재료 슬롯을 각각 '단일 등급(5성→1성)'으로 채울 수 있는지 검사
+      function findCraftAllocation(slots, cropPool) {
+        const picks = [];
+        const tempUsed = {};
+        for (const slot of slots) {
+          let pickedG = -1;
+          for (let gi = 4; gi >= 0; gi--) {
+            const key = `${slot.cropId}:${gi}`;
+            const rem = cropPool[slot.cropId][gi] - (tempUsed[key] || 0);
+            if (rem >= slot.reqQty) {
+              pickedG = gi;
+              tempUsed[key] = (tempUsed[key] || 0) + slot.reqQty;
+              break;
+            }
+          }
+          if (pickedG === -1) return null;
+          picks.push({ cropId: slot.cropId, gi: pickedG, reqQty: slot.reqQty });
+        }
+        return picks;
+      }
+
+      // 1단계: 후보 필터링 (각 재료 슬롯별 단일 등급 제작 가능 여부 & 가격 상승 요리만 만들기 옵션 적용)
+      const rawActions = [];
+      for (const recipe of RECIPES) {
+        const { rawCrops, totalTime } = getRawRequirements(recipe);
+        const slots = getRecipeSlots(recipe);
+        const usedCrops = Object.keys(rawCrops);
+        const isSurge = usedCrops.some(id => state.surgeCrops.has(id));
+        if (surgeOnly && !isSurge) continue;
+
+        let maxCan = Infinity;
+        if (!unlimited) {
+          for (const [eId, qty] of Object.entries(recipe.extras)) {
+            maxCan = Math.min(maxCan, Math.floor((availExtras[eId] || 0) / qty));
+            if (maxCan <= 0) break;
+          }
+        }
+        if (maxCan <= 0) continue;
+
+        let weightedGradeSum = 0;
+        let totalCropQty = 0;
+        for (const slot of slots) {
+          let slotCount = 0;
+          let slotGradeSum = 0;
+          for (let gi = 0; gi < 5; gi++) {
+            const cntG = Math.floor(availCrops[slot.cropId][gi] / slot.reqQty);
+            if (cntG > 0) {
+              slotCount += cntG;
+              slotGradeSum += cntG * (gi + 1);
+            }
+          }
+          maxCan = Math.min(maxCan, slotCount);
+          if (maxCan <= 0) break;
+          const slotAvgG = slotGradeSum / slotCount;
+          weightedGradeSum += slotAvgG * slot.reqQty;
+          totalCropQty += slot.reqQty;
+        }
+        if (maxCan <= 0 || !findCraftAllocation(slots, availCrops)) continue;
+
+        const base1 = calcAtGrade(recipe, 1, isSurge);
+        const avgG = totalCropQty > 0 ? weightedGradeSum / totalCropQty : 1;
+        const lowG = Math.floor(avgG);
+        const highG = Math.ceil(avgG);
+        const probHigh = avgG - lowG;
+        const probLow = 1 - probHigh;
+        const lowR = calcAtGrade(recipe, lowG, isSurge);
+        const highR = lowG === highG ? lowR : calcAtGrade(recipe, highG, isSurge);
+        const estCoin = lowR.finalPrice * probLow + highR.finalPrice * probHigh;
+        const estSatiety = lowR.satiety * probLow + highR.satiety * probHigh;
+        // 정수 상한(MILP B&B) 정확도를 위해 소수 둘째 자리 고정소수점 정수로 스케일링
+        const val = Math.round((goal === 'coin' ? estCoin : estSatiety) * 100);
+        const hours = totalTime / 60;
+
+        rawActions.push({
+          recipe,
+          rawCrops,
+          slots,
+          isSurge,
+          totalTime,
+          maxCraft: maxCan,
+          value: val,
+          density: val / Math.max(1, totalTime),
+          baseCoin1: base1.finalPrice,
+          baseSatiety1: base1.satiety,
+          baseCoinPerHour: hours > 0 ? base1.finalPrice / hours : 0,
+          baseSatietyPerHour: hours > 0 ? base1.satiety / hours : 0
+        });
+      }
+
+      if (rawActions.length === 0) {
+        showToast(surgeOnly
+          ? '선택된 시세 상승 작물로 제작 가능한 요리가 없습니다.'
+          : '현재 보유 재료로 제작 가능한 요리가 없습니다.');
+        card.classList.add('hidden');
+        return;
+      }
+
+      // 2단계: 동일 슬롯 단일 등급 제약을 반영한 자원 제약식 생성 & 지배 레시피 제거
+      const constraints = [];
+      for (const cId of CROP_ORDER) {
+        const sizeSet = new Set();
+        for (const act of rawActions) {
+          for (const slot of act.slots) {
+            if (slot.cropId === cId) sizeSet.add(slot.reqQty);
+          }
+        }
+        if (sizeSet.size === 0) continue;
+        const sizes = [...sizeSet].sort((a, b) => a - b);
+        for (const T of sizes) {
+          let countCap = 0;
+          let volCap = 0;
+          for (let gi = 0; gi < 5; gi++) {
+            const q = availCrops[cId][gi];
+            if (q >= T) {
+              countCap += Math.floor(q / T);
+              volCap += q;
+            }
+          }
+          // 임계값 T 이상 슬롯의 최대 제작 가능 횟수 제약 (예: 3성 3개+4성 1개 → T=4일 때 0)
+          constraints.push({ type: 'cropCount', cId, T, cap: countCap });
+          // T보다 큰 슬롯이 함께 존재할 때만 부피 제약 추가
+          if (sizes.some(s => s > T)) {
+            constraints.push({ type: 'cropVol', cId, T, cap: volCap });
+          }
+        }
+      }
+      if (!unlimited) {
+        const usedExtras = new Set();
+        for (const act of rawActions) {
+          for (const eId of Object.keys(act.recipe.extras)) usedExtras.add(eId);
+        }
+        for (const eId of usedExtras) {
+          constraints.push({ type: 'extra', eId, cap: availExtras[eId] || 0 });
+        }
+      }
+
+      const m = constraints.length;
+      const bVec = constraints.map(c => c.cap);
+      const reqCols = rawActions.map(act => {
+        const col = new Int32Array(m);
+        for (let r = 0; r < m; r++) {
+          const con = constraints[r];
+          if (con.type === 'cropCount') {
+            let cnt = 0;
+            for (const slot of act.slots) {
+              if (slot.cropId === con.cId && slot.reqQty >= con.T) cnt++;
+            }
+            col[r] = cnt;
+          } else if (con.type === 'cropVol') {
+            let vol = 0;
+            for (const slot of act.slots) {
+              if (slot.cropId === con.cId && slot.reqQty >= con.T) vol += slot.reqQty;
+            }
+            col[r] = vol;
+          } else if (con.type === 'extra') {
+            col[r] = act.recipe.extras[con.eId] || 0;
+          }
+        }
+        return col;
+      });
+
+      const dominated = new Uint8Array(rawActions.length);
+      for (let i = 0; i < rawActions.length; i++) {
+        if (dominated[i]) continue;
+        for (let j = 0; j < rawActions.length; j++) {
+          if (i === j || dominated[j]) continue;
+          if (rawActions[i].value < rawActions[j].value) continue;
+          if (rawActions[i].value === rawActions[j].value && i > j) continue;
+          let leAll = true;
+          for (let r = 0; r < m; r++) {
+            if (reqCols[i][r] > reqCols[j][r]) { leAll = false; break; }
+          }
+          if (leAll) dominated[j] = 1;
+        }
+      }
+
+      const actions = [];
+      const cols = [];
+      for (let i = 0; i < rawActions.length; i++) {
+        if (!dominated[i]) {
+          actions.push(rawActions[i]);
+          cols.push(reqCols[i]);
+        }
+      }
+
+      const n = actions.length;
+      const cVec = actions.map(a => a.value);
+      const orderByDensity = actions.map((_, i) => i).sort((a, b) =>
+        actions[b].density - actions[a].density || actions[b].value - actions[a].value
+      );
+
+      // 엄격한 정수 타당성 검사 (Ax <= b)
+      function isFeasibleInt(xInt) {
+        for (let j = 0; j < n; j++) {
+          if (xInt[j] < 0) return false;
+        }
+        for (let r = 0; r < m; r++) {
+          let used = 0;
+          for (let j = 0; j < n; j++) {
+            if (xInt[j] > 0 && cols[j][r] > 0) used += cols[j][r] * xInt[j];
+          }
+          if (used > bVec[r]) return false;
+        }
+        return true;
+      }
+
+      function evalInt(xInt) {
+        let total = 0;
+        for (let j = 0; j < n; j++) total += xInt[j] * cVec[j];
+        return total;
+      }
+
+      // 4단계용 유틸: 남은 재고 그리디 채우기 + 1-Swap 로컬 폴리시
+      function greedyFillAndPolish(baseX) {
+        const x = new Int32Array(baseX);
+        const rem = new Int32Array(bVec);
+        for (let j = 0; j < n; j++) {
+          if (x[j] > 0) {
+            for (let r = 0; r < m; r++) rem[r] -= cols[j][r] * x[j];
+          }
+        }
+        // 남은 재고를 효율 순으로 채우기
+        for (const j of orderByDensity) {
+          let can = Infinity;
+          for (let r = 0; r < m; r++) {
+            const req = cols[j][r];
+            if (req > 0) {
+              can = Math.min(can, Math.floor(rem[r] / req));
+              if (can <= 0) break;
+            }
+          }
+          if (can > 0 && Number.isFinite(can)) {
+            x[j] += can;
+            for (let r = 0; r < m; r++) rem[r] -= cols[j][r] * can;
+          }
+        }
+
+        // 1-Swap 로컬 폴리시: 활성 요리를 1개 빼고 다른 요리로 채워 가치가 오르면 갱신
+        let curVal = evalInt(x);
+        let improved = true;
+        let guard = 0;
+        while (improved && guard < 30) {
+          improved = false;
+          guard++;
+          for (let drop = 0; drop < n; drop++) {
+            if (x[drop] <= 0) continue;
+            const trialRem = new Int32Array(rem);
+            for (let r = 0; r < m; r++) trialRem[r] += cols[drop][r];
+            let gain = -cVec[drop];
+            const adds = [];
+            for (const addIdx of orderByDensity) {
+              if (addIdx === drop) continue;
+              let can = Infinity;
+              for (let r = 0; r < m; r++) {
+                const req = cols[addIdx][r];
+                if (req > 0) {
+                  can = Math.min(can, Math.floor(trialRem[r] / req));
+                  if (can <= 0) break;
+                }
+              }
+              if (can > 0 && Number.isFinite(can)) {
+                adds.push([addIdx, can]);
+                gain += can * cVec[addIdx];
+                for (let r = 0; r < m; r++) trialRem[r] -= cols[addIdx][r] * can;
+              }
+            }
+            if (gain > 0) {
+              x[drop] -= 1;
+              for (const [addIdx, can] of adds) x[addIdx] += can;
+              rem.set(trialRem);
+              curVal += gain;
+              improved = true;
+              break;
+            }
+          }
+        }
+        return { x, val: curVal };
+      }
+
+      // 3단계: 루트 LP 완화 (Primal Simplex)
+      const EPS = 1e-9;
+      function pivotTableau(tab, basis, pRow, pCol) {
+        const rows = tab.length;
+        const colsLen = tab[0].length;
+        const pVal = tab[pRow][pCol];
+        const rowP = tab[pRow];
+        for (let j = 0; j < colsLen; j++) rowP[j] /= pVal;
+        for (let i = 0; i < rows; i++) {
+          if (i === pRow) continue;
+          const factor = tab[i][pCol];
+          if (Math.abs(factor) < EPS) continue;
+          const rowI = tab[i];
+          for (let j = 0; j < colsLen; j++) rowI[j] -= factor * rowP[j];
+        }
+        basis[pRow] = pCol;
+      }
+
+      function rootSimplex() {
+        const totalVars = n + m;
+        const tab = [];
+        const basis = new Int32Array(m);
+        for (let r = 0; r < m; r++) {
+          const row = new Float64Array(totalVars + 1);
+          for (let j = 0; j < n; j++) row[j] = cols[j][r];
+          row[n + r] = 1;
+          row[totalVars] = bVec[r];
+          tab.push(row);
+          basis[r] = n + r;
+        }
+        const obj = new Float64Array(totalVars + 1);
+        for (let j = 0; j < n; j++) obj[j] = -cVec[j];
+        tab.push(obj);
+
+        let iter = 0;
+        const MAX_ITER = 400;
+        while (iter < MAX_ITER) {
+          iter++;
+          const objRow = tab[m];
+          let pCol = -1;
+          let minCoeff = -EPS;
+          for (let j = 0; j < totalVars; j++) {
+            if (objRow[j] < minCoeff) {
+              minCoeff = objRow[j];
+              pCol = j;
+            }
+          }
+          if (pCol === -1) break;
+
+          let pRow = -1;
+          let minRatio = Infinity;
+          for (let r = 0; r < m; r++) {
+            const a = tab[r][pCol];
+            if (a > EPS) {
+              const ratio = tab[r][totalVars] / a;
+              if (ratio < minRatio - EPS) {
+                minRatio = ratio;
+                pRow = r;
+              }
+            }
+          }
+          if (pRow === -1) break;
+          pivotTableau(tab, basis, pRow, pCol);
+        }
+        return { tab, basis, totalVars };
+      }
+
+      function extractSolution(tab, basis, totalVars) {
+        const x = new Float64Array(n);
+        const rows = basis.length;
+        for (let r = 0; r < rows; r++) {
+          const bVar = basis[r];
+          if (bVar < n) x[bVar] = Math.max(0, tab[r][totalVars]);
+        }
+        const objVal = tab[rows][totalVars];
+        return { x, objVal };
+      }
+
+      // 5단계용: 쌍대 심플렉스 컷 추가 및 재최적화 (Dual Simplex)
+      function dualSimplexAddCut(parentTab, parentBasis, parentTotalVars, varIdx, isUpper, boundVal) {
+        const oldRows = parentBasis.length;
+        const newTotalVars = parentTotalVars + 1;
+        const newTab = new Array(oldRows + 2);
+        const newBasis = new Int32Array(oldRows + 1);
+
+        for (let r = 0; r < oldRows; r++) {
+          const row = new Float64Array(newTotalVars + 1);
+          row.set(parentTab[r].subarray(0, parentTotalVars), 0);
+          row[newTotalVars] = parentTab[r][parentTotalVars];
+          newTab[r] = row;
+          newBasis[r] = parentBasis[r];
+        }
+
+        // 새 제약 행: x_j <= boundVal (isUpper=true) 또는 -x_j <= -boundVal (isUpper=false)
+        const cutRow = new Float64Array(newTotalVars + 1);
+        const sign = isUpper ? 1 : -1;
+        cutRow[varIdx] = sign;
+        cutRow[parentTotalVars] = 1; // 새 슬랙 변수
+        cutRow[newTotalVars] = sign * boundVal;
+
+        // varIdx가 기존 기저 변수라면 해당 기저 행을 소거
+        for (let r = 0; r < oldRows; r++) {
+          if (newBasis[r] === varIdx) {
+            const factor = cutRow[varIdx];
+            const baseRow = newTab[r];
+            for (let j = 0; j <= newTotalVars; j++) {
+              cutRow[j] -= factor * baseRow[j];
+            }
+            break;
+          }
+        }
+        newTab[oldRows] = cutRow;
+        newBasis[oldRows] = parentTotalVars;
+
+        // 목적함수 행 복사
+        const newObj = new Float64Array(newTotalVars + 1);
+        newObj.set(parentTab[oldRows].subarray(0, parentTotalVars), 0);
+        newObj[newTotalVars] = parentTab[oldRows][parentTotalVars];
+        newTab[oldRows + 1] = newObj;
+
+        // 쌍대 심플렉스 반복
+        const numRows = oldRows + 1;
+        let iter = 0;
+        const MAX_DUAL_ITER = 150;
+        while (iter < MAX_DUAL_ITER) {
+          iter++;
+          let pRow = -1;
+          let minRhs = -EPS;
+          for (let r = 0; r < numRows; r++) {
+            const rhs = newTab[r][newTotalVars];
+            if (rhs < minRhs) {
+              minRhs = rhs;
+              pRow = r;
+            }
+          }
+          if (pRow === -1) return { feasible: true, tab: newTab, basis: newBasis, totalVars: newTotalVars };
+
+          let pCol = -1;
+          let minRatio = Infinity;
+          const rowP = newTab[pRow];
+          const objRow = newTab[numRows];
+          for (let j = 0; j < newTotalVars; j++) {
+            if (rowP[j] < -EPS) {
+              const ratio = Math.abs(objRow[j] / rowP[j]);
+              if (ratio < minRatio - EPS) {
+                minRatio = ratio;
+                pCol = j;
+              }
+            }
+          }
+          if (pCol === -1) return { feasible: false };
+          pivotTableau(newTab, newBasis, pRow, pCol);
+        }
+        // 반복 한도 내 미수렴 시 타당성 재확인
+        for (let r = 0; r < numRows; r++) {
+          if (newTab[r][newTotalVars] < -1e-6) return { feasible: false };
+        }
+        return { feasible: true, tab: newTab, basis: newBasis, totalVars: newTotalVars };
+      }
+
+      // 4단계: 루트 LP 완화 실행 및 초기 정수해 (LP 내림 + 그리디 + 1-Swap 폴리시)
+      const root = rootSimplex();
+      const rootSol = extractSolution(root.tab, root.basis, root.totalVars);
+      const rootUB = Math.floor(rootSol.objVal + 1e-6);
+
+      function makeCandidateFromLP(xLP) {
+        const floored = new Int32Array(n);
+        for (let j = 0; j < n; j++) floored[j] = Math.max(0, Math.floor(xLP[j] + 1e-7));
+        if (!isFeasibleInt(floored)) {
+          for (let j = 0; j < n; j++) floored[j] = Math.max(0, Math.floor(xLP[j]));
+          if (!isFeasibleInt(floored)) return null;
+        }
+        return greedyFillAndPolish(floored);
+      }
+
+      let bestX = new Int32Array(n);
       let bestVal = -1;
-      let bestCounts = new Int32Array(pool.length);
-      const curCounts = new Int32Array(pool.length);
-      let nodes = 0;
 
-      function applyConsume(act, k) {
-        if (!unlimited) {
-          for (const [eId, qty] of Object.entries(act.recipe.extras)) availExtras[eId] -= qty * k;
-        }
-        const gi = act.grade - 1;
-        for (const [cId, qty] of Object.entries(act.rawCrops)) availCrops[cId][gi] -= qty * k;
+      const initFromLP = makeCandidateFromLP(rootSol.x);
+      if (initFromLP && initFromLP.val > bestVal) {
+        bestVal = initFromLP.val;
+        bestX = initFromLP.x;
+      }
+      const initPureGreedy = greedyFillAndPolish(new Int32Array(n));
+      if (initPureGreedy.val > bestVal) {
+        bestVal = initPureGreedy.val;
+        bestX = initPureGreedy.x;
       }
 
-      function revertConsume(act, k) {
-        if (!unlimited) {
-          for (const [eId, qty] of Object.entries(act.recipe.extras)) availExtras[eId] += qty * k;
+      // 5단계: 쌍대 심플렉스 기반 분기 한정법 (Best-First Branch-and-Bound)
+      let exploredNodes = 1;
+      const MAX_NODES = 250;
+      const MAX_DEPTH = 18;
+
+      if (rootUB > bestVal) {
+        const queue = [{ ub: rootUB, depth: 0, tab: root.tab, basis: root.basis, totalVars: root.totalVars, x: rootSol.x }];
+
+        while (queue.length > 0 && exploredNodes < MAX_NODES) {
+          let bestIdx = 0;
+          for (let i = 1; i < queue.length; i++) {
+            if (queue[i].ub > queue[bestIdx].ub) bestIdx = i;
+          }
+          const node = queue.splice(bestIdx, 1)[0];
+          if (node.ub <= bestVal) continue;
+
+          let branchVar = -1;
+          let maxScore = 0;
+          for (let j = 0; j < n; j++) {
+            const v = node.x[j];
+            const frac = v - Math.floor(v);
+            if (frac > 1e-5 && frac < 1 - 1e-5) {
+              const score = cVec[j] * Math.min(frac, 1 - frac);
+              if (score > maxScore) {
+                maxScore = score;
+                branchVar = j;
+              }
+            }
+          }
+
+          if (branchVar === -1) {
+            const intX = new Int32Array(n);
+            for (let j = 0; j < n; j++) intX[j] = Math.max(0, Math.round(node.x[j]));
+            if (isFeasibleInt(intX)) {
+              const v = evalInt(intX);
+              if (v > bestVal) {
+                bestVal = v;
+                bestX = intX;
+              }
+            }
+            continue;
+          }
+
+          if (node.depth >= MAX_DEPTH) continue;
+
+          const fv = node.x[branchVar];
+          const loLim = Math.floor(fv);
+          const hiLim = Math.ceil(fv);
+
+          const branches = [
+            { isUpper: false, bound: hiLim },
+            { isUpper: true,  bound: loLim }
+          ];
+
+          for (const br of branches) {
+            if (exploredNodes >= MAX_NODES) break;
+            exploredNodes++;
+            const child = dualSimplexAddCut(node.tab, node.basis, node.totalVars, branchVar, br.isUpper, br.bound);
+            if (!child.feasible) continue;
+
+            const cSol = extractSolution(child.tab, child.basis, child.totalVars);
+            const cUB = Math.floor(cSol.objVal + 1e-6);
+            if (cUB <= bestVal) continue;
+
+            const cand = makeCandidateFromLP(cSol.x);
+            if (cand && cand.val > bestVal) {
+              bestVal = cand.val;
+              bestX = cand.x;
+            }
+            if (cUB > bestVal) {
+              queue.push({ ub: cUB, depth: node.depth + 1, tab: child.tab, basis: child.basis, totalVars: child.totalVars, x: cSol.x });
+            }
+          }
         }
-        const gi = act.grade - 1;
-        for (const [cId, qty] of Object.entries(act.rawCrops)) availCrops[cId][gi] += qty * k;
       }
 
-      function upperBound(idx) {
-        let b = 0;
-        for (let i = idx; i < pool.length; i++) {
-          const act = pool[i];
-          const can = getMaxCraftAtGrade(act.recipe, act.grade, availCrops, availExtras);
-          if (can > 0) b += can * act.value;
-        }
-        return b;
+      // 6단계: 효율 높은 음식부터 고등급(5성→1성) 우선 배정 (동일 재료 슬롯 내 등급 혼합 절대 금지)
+      const selected = [];
+      for (let j = 0; j < n; j++) {
+        const cnt = bestX[j];
+        if (cnt > 0) selected.push({ act: actions[j], cnt });
       }
 
-      function dfs(idx, curVal) {
-        nodes++;
-        if (curVal > bestVal) {
-          bestVal = curVal;
-          bestCounts.set(curCounts);
+      function comparePriority(actA, actB) {
+        if (goal === 'coin') {
+          return (actB.baseCoinPerHour - actA.baseCoinPerHour)
+            || (actB.recipe.tier - actA.recipe.tier)
+            || (actB.baseCoin1 - actA.baseCoin1);
         }
-        if (idx >= pool.length) return;
-        if ((nodes & 1023) === 0 && performance.now() - t0 > TIME_LIMIT) return;
-        if (curVal + upperBound(idx) <= bestVal) return;
-
-        const act = pool[idx];
-        const maxCan = getMaxCraftAtGrade(act.recipe, act.grade, availCrops, availExtras);
-
-        for (let k = maxCan; k >= 0; k--) {
-          if (k > 0) applyConsume(act, k);
-          curCounts[idx] = k;
-          dfs(idx + 1, curVal + k * act.value);
-          if (k > 0) revertConsume(act, k);
-        }
-        curCounts[idx] = 0;
+        const aCapped = actA.baseSatiety1 >= 100 ? 1 : 0;
+        const bCapped = actB.baseSatiety1 >= 100 ? 1 : 0;
+        if (aCapped !== bCapped) return aCapped - bCapped;
+        return (actB.baseSatietyPerHour - actA.baseSatietyPerHour)
+          || (actB.baseSatiety1 - actA.baseSatiety1);
       }
 
-      dfs(0, 0);
+      selected.sort((a, b) => comparePriority(a.act, b.act));
+
+      const chosenMap = new Map();
+
+      function allocateForAction(act, targetCnt) {
+        const { recipe, slots, rawCrops, isSurge } = act;
+        const cropIds = Object.keys(rawCrops);
+        const totalCropUnitsPerDish = Object.values(rawCrops).reduce((a, b) => a + b, 0);
+        const gradeRes = [1, 2, 3, 4, 5].map(g => calcAtGrade(recipe, g, isSurge));
+
+        let entry = chosenMap.get(recipe.id);
+        let remCrafts = targetCnt;
+
+        while (remCrafts > 0) {
+          let extraCap = remCrafts;
+          if (!unlimited) {
+            for (const [eId, qty] of Object.entries(recipe.extras)) {
+              extraCap = Math.min(extraCap, Math.floor((availExtras[eId] || 0) / qty));
+              if (extraCap <= 0) break;
+            }
+          }
+          if (extraCap <= 0) break;
+
+          // 각 슬롯별로 단일 등급(5성→1성) 배정 (부족 시 혼합하지 않고 중단)
+          const picks = findCraftAllocation(slots, availCrops);
+          if (!picks) break;
+
+          const needByKey = new Map();
+          let dishGradeSum = 0;
+          for (const p of picks) {
+            const key = `${p.cropId}:${p.gi}`;
+            needByKey.set(key, (needByKey.get(key) || 0) + p.reqQty);
+            dishGradeSum += p.reqQty * (p.gi + 1);
+          }
+
+          let batchCount = extraCap;
+          for (const [key, perCraftNeed] of needByKey.entries()) {
+            const [cId, giStr] = key.split(':');
+            const gi = parseInt(giStr, 10);
+            const can = Math.floor(availCrops[cId][gi] / perCraftNeed);
+            if (can < batchCount) batchCount = can;
+          }
+          if (batchCount <= 0) break;
+
+          if (!entry) {
+            const usedByCrop = {};
+            for (const cId of cropIds) usedByCrop[cId] = [0, 0, 0, 0, 0];
+            entry = {
+              act,
+              cnt: 0,
+              usedByCrop,
+              recipeExpCoin: 0,
+              recipeExpSatiety: 0,
+              totalWeightedGrade: 0,
+              totalCropUnitsPerDish
+            };
+            chosenMap.set(recipe.id, entry);
+          }
+
+          for (const [key, perCraftNeed] of needByKey.entries()) {
+            const [cId, giStr] = key.split(':');
+            const gi = parseInt(giStr, 10);
+            const take = perCraftNeed * batchCount;
+            availCrops[cId][gi] -= take;
+            entry.usedByCrop[cId][gi] += take;
+          }
+          if (!unlimited) {
+            for (const [eId, qty] of Object.entries(recipe.extras)) {
+              availExtras[eId] -= qty * batchCount;
+            }
+          }
+
+          const avgG = totalCropUnitsPerDish > 0 ? dishGradeSum / totalCropUnitsPerDish : 1;
+          const lowG = Math.floor(avgG);
+          const highG = Math.ceil(avgG);
+          const probHigh = avgG - lowG;
+          const probLow = 1 - probHigh;
+          const lowR = gradeRes[lowG - 1];
+          const highR = gradeRes[highG - 1];
+
+          entry.cnt += batchCount;
+          entry.recipeExpCoin += (lowR.finalPrice * probLow + highR.finalPrice * probHigh) * batchCount;
+          entry.recipeExpSatiety += (lowR.satiety * probLow + highR.satiety * probHigh) * batchCount;
+          entry.totalWeightedGrade += dishGradeSum * batchCount;
+          remCrafts -= batchCount;
+        }
+      }
+
+      // 6-1. MILP 추천 수량 배정
+      for (const { act, cnt } of selected) {
+        allocateForAction(act, cnt);
+      }
+
+      // 6-2. 등급 경계로 남은 단일 등급 자투리 재고 추가 활용
+      const residualOrder = [...rawActions].sort(comparePriority);
+      for (const act of residualOrder) {
+        allocateForAction(act, act.maxCraft);
+      }
 
       let totalCoin = 0;
       let totalSatiety = 0;
       const chosen = [];
-      for (let i = 0; i < pool.length; i++) {
-        const cnt = bestCounts[i];
-        if (cnt > 0) {
-          const act = pool[i];
-          chosen.push({ act, cnt });
-          totalCoin += act.coin * cnt;
-          totalSatiety += act.satiety * cnt;
-          applyConsume(act, cnt);
+
+      for (const entry of chosenMap.values()) {
+        const { act, cnt, usedByCrop, recipeExpCoin, recipeExpSatiety, totalWeightedGrade, totalCropUnitsPerDish } = entry;
+        if (cnt <= 0) continue;
+
+        const avgGrade = totalCropUnitsPerDish > 0
+          ? totalWeightedGrade / (totalCropUnitsPerDish * cnt)
+          : 1;
+        const roundedCoin = Math.round(recipeExpCoin);
+        const roundedSatiety = Math.round(recipeExpSatiety);
+        const totalHours = (act.totalTime * cnt) / 60;
+        const coinPerHour = totalHours > 0 ? roundedCoin / totalHours : 0;
+        const satietyPerHour = totalHours > 0 ? roundedSatiety / totalHours : 0;
+        const satietyPerCoin = roundedCoin > 0 ? roundedSatiety / roundedCoin : 0;
+
+        const usedGradeSet = new Set();
+        for (const arr of Object.values(usedByCrop)) {
+          for (let gi = 0; gi < 5; gi++) {
+            if (arr[gi] > 0) usedGradeSet.add(gi + 1);
+          }
         }
+        const isSingleGrade = usedGradeSet.size === 1;
+        const singleGradeVal = isSingleGrade ? [...usedGradeSet][0] : null;
+
+        chosen.push({
+          act, cnt, usedByCrop, avgGrade, isSingleGrade, singleGradeVal,
+          totalRecipeCoin: roundedCoin, totalRecipeSatiety: roundedSatiety,
+          coinPerHour, satietyPerHour, satietyPerCoin
+        });
+        totalCoin += roundedCoin;
+        totalSatiety += roundedSatiety;
       }
 
-      const card = document.getElementById('opt-result-card');
+      // 목표 효율 높은 순으로 정렬 (하단 저효율 항목 식별 용이)
+      chosen.sort((a, b) => goal === 'coin'
+        ? (b.coinPerHour - a.coinPerHour || b.totalRecipeCoin - a.totalRecipeCoin)
+        : (b.satietyPerHour - a.satietyPerHour || b.totalRecipeSatiety - a.totalRecipeSatiety)
+      );
+
+      const elapsed = (performance.now() - t0).toFixed(1);
       card.classList.remove('hidden');
       document.getElementById('opt-meta-text').textContent =
-        `목표: ${goal === 'coin' ? '최대 코인 수익' : '최대 키보 포만감'}${unlimited ? ' · 기타 추가 재료 무제한' : ''} · 탐색 ${nodes.toLocaleString()}회 (${(performance.now() - t0).toFixed(0)}ms)`;
+        `목표: ${goal === 'coin' ? '최대 코인 수익' : '최대 키보 포만감'}${surgeOnly ? ' · 가격 상승 요리만' : ''}${unlimited ? ' · 기타 추가 재료 무제한' : ''} · 동일 재료 단일 등급 · 고등급 우선 배정 · MILP 탐색 ${exploredNodes}노드 (${elapsed}ms)`;
       document.getElementById('opt-res-coin').textContent = `${totalCoin.toLocaleString()} 코인`;
       document.getElementById('opt-res-satiety').textContent = `+${totalSatiety.toLocaleString()}`;
 
-      document.getElementById('opt-res-list').innerHTML = chosen.map(({ act, cnt }) => {
-        const usedSummary = Object.entries(act.rawCrops)
-          .map(([cId, q]) => `${CROPS[cId].name}(${act.grade}성) ${q * cnt}개`)
-          .join(', ');
+      document.getElementById('opt-res-list').innerHTML = chosen.map(({
+        act, cnt, usedByCrop, avgGrade, isSingleGrade, singleGradeVal,
+        totalRecipeCoin, totalRecipeSatiety, coinPerHour, satietyPerHour, satietyPerCoin
+      }) => {
+        const usedSummary = Object.entries(usedByCrop).map(([cId, arr]) => {
+          const parts = [];
+          for (let gi = 4; gi >= 0; gi--) {
+            if (arr[gi] > 0) parts.push(`${gi + 1}성 ${arr[gi]}개`);
+          }
+          if (parts.length === 1) {
+            const gi = arr.findIndex(q => q > 0);
+            return `${CROPS[cId].name}(${gi + 1}성) ${arr[gi]}개`;
+          }
+          return `${CROPS[cId].name}(${parts.join(' · ')})`;
+        }).join(', ');
+
+        const gradeLabel = isSingleGrade ? `${singleGradeVal}성` : `평균 ${avgGrade.toFixed(2)}성`;
+        const effHtml = goal === 'coin'
+          ? `<div class="inline-block px-2.5 py-1 rounded-md text-xs font-bold tabular-nums" style="background:#E6F7F1; border:1px solid #A7F3D0; color:#111111;">시간당 ${coinPerHour.toFixed(1)}</div>`
+          : `<div class="inline-block px-2.5 py-1 rounded-md text-xs font-bold tabular-nums" style="background:#F3E8FF; border:1px solid #D8B4FE; color:#111111;">시간당 ${satietyPerHour.toFixed(2)}</div>
+             <div class="text-[11px] text-[#64748B] tabular-nums mt-1">포만/판매 ${satietyPerCoin.toFixed(4)}</div>`;
+
         return `
-          <div class="p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between gap-2">
-            <div>
+          <div class="p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between gap-3">
+            <div class="min-w-0">
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="font-bold text-sm text-[#111111]">${act.recipe.name}</span>
-                <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-[#E2E8F0] text-[#111111]">${act.grade}성</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-[#E2E8F0] text-[#111111]">${gradeLabel}</span>
                 <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-[#0F766E] text-[#FFFFFF]">× ${cnt}</span>
               </div>
               <div class="text-xs text-[#64748B] mt-1">투입: ${usedSummary}</div>
-              <div class="text-xs text-[#64748B] mt-0.5">수익 ${(act.coin * cnt).toLocaleString()}코인 · 포만감 +${(act.satiety * cnt).toLocaleString()}</div>
+              <div class="text-xs text-[#64748B] mt-0.5">수익 ${totalRecipeCoin.toLocaleString()}코인 · 포만감 +${totalRecipeSatiety.toLocaleString()}</div>
+            </div>
+            <div class="text-right shrink-0">
+              ${effHtml}
             </div>
           </div>
         `;
@@ -1122,18 +1793,20 @@
       });
 
       document.getElementById('per-crop-grade-grid').addEventListener('change', e => {
-        const inp = e.target.closest('input[data-crop-grade]');
-        if (!inp) return;
-        let val = parseFloat(inp.value);
+        const input = e.target.closest('input[data-crop-grade]');
+        if (!input) return;
+        const id = input.dataset.cropGrade;
+        let val = parseFloat(input.value);
         if (Number.isNaN(val)) val = 1.0;
-        val = Math.min(5, Math.max(1, Math.round(val * 10) / 10));
-        state.cropGrades[inp.dataset.cropGrade] = val;
+        val = Math.min(5.0, Math.max(1.0, Math.round(val * 10) / 10));
+        state.cropGrades[id] = val;
+        input.value = val;
         renderControls();
         renderRecipeTable();
       });
 
-      // 시세 상승 작물 토글 & 초기화
-      document.getElementById('surge-crop-list').addEventListener('click', e => {
+      // 시세 상승 작물 토글 & 초기화 (1번 탭 · 2번 탭 동기화)
+      function handleSurgeToggle(e) {
         const btn = e.target.closest('button[data-surge-crop]');
         if (!btn) return;
         const id = btn.dataset.surgeCrop;
@@ -1141,12 +1814,22 @@
         else state.surgeCrops.add(id);
         renderControls();
         renderRecipeTable();
-      });
-
-      document.getElementById('reset-surge-btn').addEventListener('click', () => {
+      }
+      function handleSurgeReset() {
         state.surgeCrops.clear();
         renderControls();
         renderRecipeTable();
+      }
+
+      document.getElementById('surge-crop-list').addEventListener('click', handleSurgeToggle);
+      document.getElementById('reset-surge-btn').addEventListener('click', handleSurgeReset);
+      document.getElementById('opt-surge-crop-list').addEventListener('click', handleSurgeToggle);
+      document.getElementById('opt-reset-surge-btn').addEventListener('click', handleSurgeReset);
+
+      // 2번 탭 '가격 상승 요리만 만들기' 토글
+      document.getElementById('opt-surge-only-btn').addEventListener('click', () => {
+        state.optSurgeOnly = !state.optSurgeOnly;
+        renderControls();
       });
 
       // 작물 필터 바
