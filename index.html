@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>아주르 프로밀리아 요리 효율 계산기</title>
+  <title>아즈르 프로밀리아 요리 효율 계산기</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
@@ -40,7 +40,7 @@
   <header class="bg-[#FFFFFF] border-b border-[#E2E8F0] sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-3.5 pb-3 space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <h1 class="text-lg sm:text-xl font-bold text-[#111111] tracking-tight">아주르 프로밀리아 요리 효율 계산기</h1>
+        <h1 class="text-lg sm:text-xl font-bold text-[#111111] tracking-tight">아즈르 프로밀리아 요리 효율 계산기</h1>
         <div id="header-surge-badge" class="text-xs text-[#64748B] bg-[#F8FAFC] border border-[#E2E8F0] rounded-full px-3 py-1.5 self-start sm:self-auto">
           오늘의 시세 (+35%): <span class="font-semibold text-[#111111]">미적용</span>
         </div>
@@ -391,13 +391,13 @@
       { id: 'poultry_kebab',   name: '새고기 케밥',          tier: 1, crops: { corn: 4 }, proc: {}, extras: { poultry: 1 } },
       { id: 'fresh_salad',     name: '산뜻 샐러드',          tier: 1, crops: { cabbage: 6 }, proc: {}, extras: { sugar: 1 } },
       { id: 'honey_potato',    name: '허니소스 반달 감자',   tier: 1, crops: { potato: 4 }, proc: {}, extras: { honey: 1 } },
+      { id: 'duo_papai_candy', name: '듀오 파파이 캔디',     tier: 1, crops: { pumpkin: 2, melon: 2, papai: 2 }, proc: {}, extras: { sugar: 1 } },
 
-      // 2티어 (21종)
+      // 2티어 (20종)
       { id: 'wheat_bread',     name: '황금 밀빵',            tier: 2, crops: {}, proc: { flour: 6 }, extras: {} },
       { id: 'egg_roll',        name: '에그롤',               tier: 2, crops: {}, proc: { flour: 6 }, extras: { salt: 1, egg: 1 } },
       { id: 'papai_cookie',    name: '파파이 쿠키',          tier: 2, crops: { papai: 6 }, proc: { flour: 6 }, extras: { sugar: 1 } },
       { id: 'honey_pancake',   name: '꿀 팬케이크',          tier: 2, crops: {}, proc: { flour: 5 }, extras: { honey: 2, egg: 2, milk: 1 } },
-      { id: 'duo_papai_candy', name: '듀오 파파이 캔디',     tier: 2, crops: { pumpkin: 2, melon: 2, papai: 2 }, proc: {}, extras: { sugar: 1 } },
       { id: 'cream_mashed',    name: '크림 매쉬드 포테이토', tier: 2, crops: {}, proc: { mashed: 4 }, extras: { milk: 2 } },
       { id: 'tomato_steak',    name: '토마토소스 스테이크',  tier: 2, crops: {}, proc: { tomatosauce: 2 }, extras: { meat: 2 } },
       { id: 'moon_meat_stew',  name: '반달 고기 스튜',       tier: 2, crops: {}, proc: { mashed: 4 }, extras: { meat: 2 } },
@@ -416,16 +416,16 @@
       { id: 'wheat_milk',      name: '황금 밀 우유',         tier: 2, crops: { wheat: 2 }, proc: { mashed: 1 }, extras: { sugar: 2, milk: 2 } },
 
       // 3티어 (6종)
-      { id: 'tomato_juice',    name: '토마토 주스',          tier: 3, crops: {}, proc: { tomatosauce: 2, papaipowder: 2 }, extras: { sugar: 1 } },
-      { id: 'tomato_meatball', name: '토마토 미트볼',        tier: 3, crops: { potato: 4 }, proc: { tomatosauce: 2 }, extras: { salt: 2, meat: 5 } },
-      { id: 'tomato_spaghetti',name: '토마토스파게티',       tier: 3, crops: {}, proc: { flour: 6, tomatosauce: 2 }, extras: { milk: 1, salt: 1 } },
-      { id: 'harvest_fest',    name: '수확 축제',            tier: 3, crops: {}, proc: { tomatosauce: 2, cornmeal: 4, flour: 4 }, extras: { poultry: 2 } },
+      { id: 'tomato_juice',    name: '토마토 주스',          tier: 3, crops: {}, proc: { tomatosauce: 2, chilipowder: 2 }, extras: { sugar: 1 } },
+      { id: 'tomato_meatball', name: '토마토 미트볼',        tier: 3, crops: { cabbage: 4 }, proc: { tomatosauce: 2 }, extras: { salt: 2, meat: 5 } },
+      { id: 'tomato_spaghetti',name: '토마토스파게티',       tier: 3, crops: {}, proc: { flour: 6, tomatosauce: 2 }, extras: { milk: 1, violet: 1 } },
+      { id: 'harvest_fest',    name: '수확 축제',            tier: 3, crops: { cabbage: 4 }, proc: { tomatosauce: 2, flour: 4 }, extras: { poultry: 2 } },
       { id: 'jack_o_cake',     name: '잭 오 랜턴 케이크',    tier: 3, crops: { pumpkin: 2 }, proc: { flour: 2, cornmeal: 2 }, extras: { milk: 1 } },
       { id: 'pearl_mashed',    name: '진주 매쉬드 포테이토', tier: 3, crops: {}, proc: { mashed: 6, cornmeal: 6 }, extras: { milk: 1 } },
 
       // 4티어 (2종)
-      { id: 'warm_stew',       name: '따뜻한 스튜',          tier: 4, crops: { cabbage: 2 }, proc: { mashed: 1, tomatosauce: 4, papaipowder: 2 }, extras: {} },
-      { id: 'ham_sandwich',    name: '햄 샌드위치',          tier: 4, crops: {}, proc: { flour: 6, mashed: 4, chilipowder: 4 }, extras: { meat: 1 } }
+      { id: 'warm_stew',       name: '따뜻한 스튜',          tier: 4, crops: { cabbage: 2 }, proc: { cornmeal: 2, tomatosauce: 4, chilipowder: 2 }, extras: {} },
+      { id: 'ham_sandwich',    name: '햄 샌드위치',          tier: 4, crops: {}, proc: { flour: 6, papaipowder: 4, mashed: 4 }, extras: { meat: 1 } }
     ];
 
     // =========================================================================
@@ -599,13 +599,13 @@
         ? [
             { value: 'coinPerHour', label: '정렬: 시간당 코인 높은 순' },
             { value: 'price',       label: '정렬: 기대 판매가 높은 순' },
-            { value: 'cost',        label: '정렬: 원가 높은 순' },
-            { value: 'time',        label: '정렬: 소요시간 짧은 순' }
+            { value: 'time',        label: '정렬: 소요시간 짧은 순' },
+            { value: 'tier',        label: '정렬: 티어 높은 순' }
           ]
         : [
             { value: 'satietyPerHour', label: '정렬: 시간당 포만감 높은 순' },
-            { value: 'satiety',        label: '정렬: 포만감 높은 순' },
             { value: 'satietyPerCoin', label: '정렬: 포만감/판매가 높은 순' },
+            { value: 'satiety',        label: '정렬: 포만감 높은 순' },
             { value: 'time',           label: '정렬: 소요시간 짧은 순' }
           ];
 
@@ -711,7 +711,7 @@
       syncSortOptions();
     }
 
-    // 단일 '투입 재료' 열 칩 렌더링 (생작물 #ECFDF5/#6EE7B7, 1차가공 #FEF3C7/#FCD34D, 기타 #F1F5F9/#CBD5E1, 시세 #FFEDD5/#EA580C, 글씨 모두 #111111)
+    // 단일 '투입 재료' 열 칩 렌더링 (생작물 #ECFDF5/#A7F3D0, 1차가공 #FEFCE8/#FDE047, 기타 #F1F5F9/#CBD5E1, 시세 #FFEDD5/#EA580C, 글씨 모두 #111111)
     function formatIngredientChips(recipe) {
       const chips = [];
 
@@ -720,7 +720,7 @@
         const isBoosted = state.surgeCrops.has(p.crop);
         const style = isBoosted
           ? 'background:#FFEDD5; border:1.5px solid #EA580C; color:#111111; font-weight:600;'
-          : 'background:#FEF3C7; border:1px solid #FCD34D; color:#111111; font-weight:500;';
+          : 'background:#FEFCE8; border:1px solid #FDE047; color:#111111; font-weight:500;';
         chips.push(`<span class="px-2 py-0.5 rounded-md text-[11px] whitespace-nowrap" style="${style}">${p.name} ${qty}</span>`);
       }
 
@@ -729,7 +729,7 @@
         const isBoosted = state.surgeCrops.has(cId);
         const style = isBoosted
           ? 'background:#FFEDD5; border:1.5px solid #EA580C; color:#111111; font-weight:600;'
-          : 'background:#ECFDF5; border:1px solid #6EE7B7; color:#111111; font-weight:500;';
+          : 'background:#ECFDF5; border:1px solid #A7F3D0; color:#111111; font-weight:500;';
         chips.push(`<span class="px-2 py-0.5 rounded-md text-[11px] whitespace-nowrap" style="${style}">${c.name} ${qty}</span>`);
       }
 
@@ -762,6 +762,7 @@
       list.sort((a, b) => {
         const k = state.sortBy;
         if (k === 'time') return a.totalTime - b.totalTime || b.price - a.price;
+        if (k === 'tier') return b.recipe.tier - a.recipe.tier || b.coinPerHour - a.coinPerHour;
         const va = Number.isFinite(a[k]) ? a[k] : -1;
         const vb = Number.isFinite(b[k]) ? b[k] : -1;
         return vb !== va ? vb - va : b.price - a.price;
@@ -783,7 +784,6 @@
              <th class="py-2.5 px-2 font-semibold text-center whitespace-nowrap">티어</th>
              <th class="py-2.5 px-3 font-semibold min-w-[220px] whitespace-nowrap">투입 재료</th>
              <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">시간(분)</th>
-             <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">기대 판매가</th>
              <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">포만감</th>
              <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">시간당 포만감</th>
              <th class="py-2.5 px-4 font-semibold text-right whitespace-nowrap">포만감/판매가</th>
@@ -791,7 +791,7 @@
 
       const tbody = document.getElementById('recipe-tbody');
       if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="${isCoinView ? 7 : 8}" class="py-10 text-center text-[#64748B] text-sm">조건에 맞는 레시피가 없습니다.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="py-10 text-center text-[#64748B] text-sm">조건에 맞는 레시피가 없습니다.</td></tr>`;
         return;
       }
 
@@ -818,11 +818,10 @@
             <td class="py-2.5 px-3 text-right tabular-nums text-xs text-[#64748B]">${e.cost.toLocaleString()}</td>
             <td class="py-2.5 px-3 text-right tabular-nums">${priceCell}</td>
             <td class="py-2.5 px-4 text-right tabular-nums whitespace-nowrap">
-              <span class="inline-block px-2 py-0.5 rounded-md text-xs font-bold" style="background:#ECFDF5; border:1px solid #A7F3D0; color:#111111;">${e.coinPerHour.toFixed(1)}</span>
+              <span class="inline-block px-2 py-0.5 rounded-md text-xs font-bold" style="background:#E6F7F1; border:1px solid #A7F3D0; color:#111111;">${e.coinPerHour.toFixed(1)}</span>
             </td>
           `
           : `
-            <td class="py-2.5 px-3 text-right tabular-nums">${priceCell}</td>
             <td class="py-2.5 px-3 text-right tabular-nums font-bold text-[#111111]">+${e.satiety}</td>
             <td class="py-2.5 px-3 text-right tabular-nums whitespace-nowrap">
               <span class="inline-block px-2 py-0.5 rounded-md text-xs font-bold" style="background:#F3E8FF; border:1px solid #D8B4FE; color:#111111;">${e.satietyPerHour.toFixed(2)}</span>
